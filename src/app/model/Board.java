@@ -1,0 +1,95 @@
+package app.model;
+
+import app.model.piece.Piece;
+import app.model.piece.impl.Advisor;
+import app.model.piece.impl.General;
+
+/**
+ * 维护棋盘状态，并提供走子的校验与执行。每枚棋子存储在一个按（行，列）索引的二维数组中。
+ */
+public class Board {
+
+    // 棋盘尺寸（交叉点数量）
+    public static final int ROWS = 10;
+    public static final int COLS = 9;
+
+    // 棋子存储，按 [行][列] 索引
+    private final Piece[][] pieces = new Piece[ROWS][COLS];
+
+    /**
+     * 创建棋盘并摆放初始棋子。
+     */
+    public Board() {
+        initializePieces();
+    }
+
+    /**
+     * 摆放起始棋子。目前仅设置了红方底线棋子。
+     */
+    private void initializePieces() {
+        pieces[9][3] = new Advisor();
+        pieces[9][4] = new General();
+        pieces[9][5] = new Advisor();
+    }
+
+    /**
+     * 判断给定坐标是否在棋盘范围内。
+     *
+     * @param row 行索引
+     * @param col 列索引
+     * @return 若坐标合法则返回 true
+     */
+    public boolean isInside(int row, int col) {
+        return row >= 0 && row < ROWS && col >= 0 && col < COLS;
+    }
+
+    /**
+     * 返回指定坐标上的棋子；若为空或越界则返回 null。
+     *
+     * @param row 行索引
+     * @param col 列索引
+     * @return （row, col）处的棋子，或 null
+     */
+    public Piece getPieceAt(int row, int col) {
+        if (!isInside(row, col)) {
+            return null;
+        }
+        return pieces[row][col];
+    }
+
+    /**
+     * 校验并在合法时执行一次走子：将走法几何校验委托给棋子，然后更新棋盘数组。
+     *
+     * @param fromRow 起点行
+     * @param fromCol 起点列
+     * @param toRow   终点行
+     * @param toCol   终点列
+     * @return 若走子已执行则返回 true
+     */
+    public boolean tryMove(int fromRow, int fromCol, int toRow, int toCol) {
+        if (!isInside(fromRow, fromCol) || !isInside(toRow, toCol)) {
+            return false;
+        }
+        if (fromRow == toRow && fromCol == toCol) {
+            return false;
+        }
+
+        Piece piece = getPieceAt(fromRow, fromCol);
+        if (piece == null) {
+            return false;
+        }
+
+        // TODO: 加入回合检查，只允许当前一方移动自己的棋子。
+        // 己方占用已由 Piece.canMove 内部统一拦截，敌方棋子此处允许吃子。
+        if (!piece.canMove(this, fromRow, fromCol, toRow, toCol)) {
+            return false;
+        }
+
+        // TODO: 检查走完后己方将帅是否安全。
+        pieces[fromRow][fromCol] = null;
+        pieces[toRow][toCol] = piece;
+
+        // TODO: 仅在成功移动后切换回合，并判断将军、胜负等状态。
+        return true;
+    }
+}
