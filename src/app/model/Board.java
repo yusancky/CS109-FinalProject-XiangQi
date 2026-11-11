@@ -32,7 +32,17 @@ public class Board {
         pieces[0][8] = new Chariot(false);
         pieces[2][1] = new Cannon(false);
         pieces[2][7] = new Cannon(false);
+        pieces[3][0] = new Soldier(false);
+        pieces[3][2] = new Soldier(false);
+        pieces[3][4] = new Soldier(false);
+        pieces[3][6] = new Soldier(false);
+        pieces[3][8] = new Soldier(false);
 
+        pieces[6][0] = new Soldier(true);
+        pieces[6][2] = new Soldier(true);
+        pieces[6][4] = new Soldier(true);
+        pieces[6][6] = new Soldier(true);
+        pieces[6][8] = new Soldier(true);
         pieces[7][1] = new Cannon(true);
         pieces[7][7] = new Cannon(true);
         pieces[9][0] = new Chariot(true);

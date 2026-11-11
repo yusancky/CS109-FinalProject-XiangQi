@@ -7,6 +7,7 @@ import app.model.piece.Piece;
  * 俥。每次走直线，不能隔子。
  */
 public class Chariot extends Piece {
+
     /**
      * 创建一个俥（車）。
      *
