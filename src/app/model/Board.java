@@ -1,8 +1,7 @@
 package app.model;
 
 import app.model.piece.Piece;
-import app.model.piece.impl.Advisor;
-import app.model.piece.impl.General;
+import app.model.piece.impl.*;
 
 /**
  * 维护棋盘状态，并提供走子的校验与执行。每枚棋子存储在一个按（行，列）索引的二维数组中。
@@ -27,12 +26,30 @@ public class Board {
      * 摆放起始棋子。
      */
     private void initializePieces() {
+        pieces[0][0] = new Chariot(false);
         pieces[0][3] = new Advisor(false);
         pieces[0][5] = new Advisor(false);
+        pieces[0][8] = new Chariot(false);
+        pieces[2][1] = new Cannon(false);
+        pieces[2][7] = new Cannon(false);
+        pieces[3][0] = new Soldier(false);
+        pieces[3][2] = new Soldier(false);
+        pieces[3][4] = new Soldier(false);
+        pieces[3][6] = new Soldier(false);
+        pieces[3][8] = new Soldier(false);
 
+        pieces[6][0] = new Soldier(true);
+        pieces[6][2] = new Soldier(true);
+        pieces[6][4] = new Soldier(true);
+        pieces[6][6] = new Soldier(true);
+        pieces[6][8] = new Soldier(true);
+        pieces[7][1] = new Cannon(true);
+        pieces[7][7] = new Cannon(true);
+        pieces[9][0] = new Chariot(true);
         pieces[9][3] = new Advisor(true);
         pieces[9][4] = new General(true);
         pieces[9][5] = new Advisor(true);
+        pieces[9][8] = new Chariot(true);
     }
 
     /**

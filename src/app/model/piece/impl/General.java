@@ -18,7 +18,7 @@ public class General extends Piece {
     }
 
     /**
-     * 判断将的走法几何是否合法。
+     * 校验将的走法几何。
      *
      * @param board   棋盘模型
      * @param fromRow 起点行
