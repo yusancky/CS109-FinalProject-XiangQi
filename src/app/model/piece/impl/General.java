@@ -4,19 +4,21 @@ import app.model.Board;
 import app.model.piece.Piece;
 
 /**
- * 红帅。其走子规则尚未实现，因此当前不能移动。
+ * 将。其走子规则尚未实现，因此当前不能移动。
  */
 public class General extends Piece {
 
     /**
-     * 创建一个红帅。
+     * 创建一个将（帅）。
+     *
+     * @param isRed 若为 true 表示属于红方
      */
-    public General() {
-        super("帅", true);
+    public General(boolean isRed) {
+        super(isRed ? "将" : "帅", isRed);
     }
 
     /**
-     * 判断红帅的走法几何是否合法。
+     * 判断将的走法几何是否合法。
      *
      * @param board   棋盘模型
      * @param fromRow 起点行
@@ -27,7 +29,7 @@ public class General extends Piece {
      */
     @Override
     protected boolean canReach(Board board, int fromRow, int fromCol, int toRow, int toCol) {
-        // TODO: 实现帅的走子规则。
+        // TODO: 实现将的走子规则。
         return false;
     }
 }
