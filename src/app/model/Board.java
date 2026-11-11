@@ -24,12 +24,15 @@ public class Board {
     }
 
     /**
-     * 摆放起始棋子。目前仅设置了红方底线棋子。
+     * 摆放起始棋子。
      */
     private void initializePieces() {
-        pieces[9][3] = new Advisor();
-        pieces[9][4] = new General();
-        pieces[9][5] = new Advisor();
+        pieces[0][3] = new Advisor(false);
+        pieces[0][5] = new Advisor(false);
+
+        pieces[9][3] = new Advisor(true);
+        pieces[9][4] = new General(true);
+        pieces[9][5] = new Advisor(true);
     }
 
     /**
