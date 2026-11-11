@@ -17,7 +17,7 @@ public class Chariot extends Piece {
     }
 
     /**
-     * 校验俥的走法几何：沿直线行进，且路径上不能有棋子阻挡。
+     * 校验俥的走法几何。
      *
      * @param board   棋盘模型
      * @param fromRow 起点行

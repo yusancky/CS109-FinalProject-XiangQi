@@ -26,7 +26,7 @@ public class Advisor extends Piece {
     }
 
     /**
-     * 校验仕的走法几何：恰好斜走一格，且停留在己方九宫内。
+     * 校验仕的走法几何。
      *
      * @param board   棋盘模型
      * @param fromRow 起点行
