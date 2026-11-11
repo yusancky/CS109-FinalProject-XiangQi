@@ -1,0 +1,51 @@
+package app.model.piece.impl;
+
+import app.model.Board;
+import app.model.piece.Piece;
+
+/**
+ * 俥。每次走直线，不能隔子。
+ */
+public class Chariot extends Piece {
+    /**
+     * 创建一个俥（車）。
+     *
+     * @param isRed 若为 true 表示属于红方
+     */
+    public Chariot(boolean isRed) {
+        super(isRed ? "俥" : "車", isRed);
+    }
+
+    /**
+     * 校验俥的走法几何：沿直线行进，且路径上不能有棋子阻挡。
+     *
+     * @param board   棋盘模型
+     * @param fromRow 起点行
+     * @param fromCol 起点列
+     * @param toRow   终点行
+     * @param toCol   终点列
+     * @return 若走法几何合法则返回 true
+     */
+    @Override
+    protected boolean canReach(Board board, int fromRow, int fromCol, int toRow, int toCol) {
+        if (toRow == fromRow) {
+            int step = toCol > fromCol ? 1 : -1;
+            for (int col = fromCol + step; col != toCol; col += step) {
+                if (board.getPieceAt(fromRow, col) != null) {
+                    return false;
+                }
+            }
+            return true;
+        }
+        if (toCol == fromCol) {
+            int step = toRow > fromRow ? 1 : -1;
+            for (int row = fromRow + step; row != toRow; row += step) {
+                if (board.getPieceAt(row, fromCol) != null) {
+                    return false;
+                }
+            }
+            return true;
+        }
+        return false;
+    }
+}
