@@ -30,7 +30,11 @@ public class Board {
         pieces[0][3] = new Advisor(false);
         pieces[0][5] = new Advisor(false);
         pieces[0][8] = new Chariot(false);
+        pieces[2][1] = new Cannon(false);
+        pieces[2][7] = new Cannon(false);
 
+        pieces[7][1] = new Cannon(true);
+        pieces[7][7] = new Cannon(true);
         pieces[9][0] = new Chariot(true);
         pieces[9][3] = new Advisor(true);
         pieces[9][4] = new General(true);
