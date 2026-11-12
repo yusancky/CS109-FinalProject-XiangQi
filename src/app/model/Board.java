@@ -1,11 +1,7 @@
 package app.model;
 
 import app.model.piece.Piece;
-import app.model.piece.impl.Advisor;
-import app.model.piece.impl.Cannon;
-import app.model.piece.impl.Chariot;
-import app.model.piece.impl.General;
-import app.model.piece.impl.Soldier;
+import app.model.piece.impl.*;
 
 /**
  * 维护棋盘状态，并提供走子的校验与执行。每枚棋子存储在一个按（行，列）索引的二维数组中。
