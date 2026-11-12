@@ -38,7 +38,9 @@ public class General extends Piece {
     @Override
     protected boolean canReach(Board board, int fromRow, int fromCol,
             int toRow, int toCol) {
-        if (Math.abs(toRow - fromRow) > 1 || Math.abs(toCol - fromCol) > 1 | (Math.abs(toRow - fromRow) == 1 && Math.abs(toCol - fromCol) == 1)) {
+        int dRow = Math.abs(toRow - fromRow);
+        int dCol = Math.abs(toCol - fromCol);
+        if (dRow > 1 || dCol > 1 || (dRow == 1 && dCol == 1)) {
             return false;
         }
 

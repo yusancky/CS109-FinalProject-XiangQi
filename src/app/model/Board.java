@@ -124,9 +124,7 @@ public class Board {
             return false;
         }
 
-        // public boolean isGeneralFacing(){
-
-        // }
+        // TODO: 检查走完后己方将帅是否安全。
         pieces[fromRow][fromCol] = null;
         pieces[toRow][toCol] = piece;
 

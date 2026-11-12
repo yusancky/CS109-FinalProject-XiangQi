@@ -29,12 +29,12 @@ public class Horse extends Piece {
     @Override
     protected boolean canReach(Board board, int fromRow, int fromCol,
             int toRow, int toCol) {
-        int dr = Math.abs(toRow - fromRow);
-        int dc = Math.abs(toCol - fromCol);
-        if (!(((dr == 2) && (dc == 1))
-                | ((dr == 1) && (dc == 2)))) {
+        int dRow = Math.abs(toRow - fromRow);
+        int dCol = Math.abs(toCol - fromCol);
+        if (!(((dRow == 2) && (dCol == 1))
+                || ((dRow == 1) && (dCol == 2)))) {
             return false;
         }
-        return dr == 1 ? board.getPieceAt(fromRow, (fromCol + toCol) / 2) == null : board.getPieceAt((fromRow + toRow) / 2, fromCol) == null;
+        return dRow == 1 ? board.getPieceAt(fromRow, (fromCol + toCol) / 2) == null : board.getPieceAt((fromRow + toRow) / 2, fromCol) == null;
     }
 }
