@@ -31,8 +31,13 @@ public class Board {
      */
     private void initializePieces() {
         pieces[0][0] = new Chariot(false);
+        pieces[0][1] = new Horse(false);
+        pieces[0][2] = new Elephant(false);
         pieces[0][3] = new Advisor(false);
+        pieces[0][4] = new General(false);
         pieces[0][5] = new Advisor(false);
+        pieces[0][6] = new Elephant(false);
+        pieces[0][7] = new Horse(false);
         pieces[0][8] = new Chariot(false);
         pieces[2][1] = new Cannon(false);
         pieces[2][7] = new Cannon(false);
@@ -50,9 +55,13 @@ public class Board {
         pieces[7][1] = new Cannon(true);
         pieces[7][7] = new Cannon(true);
         pieces[9][0] = new Chariot(true);
+        pieces[9][1] = new Horse(true);
+        pieces[9][2] = new Elephant(true);
         pieces[9][3] = new Advisor(true);
         pieces[9][4] = new General(true);
         pieces[9][5] = new Advisor(true);
+        pieces[9][6] = new Elephant(true);
+        pieces[9][7] = new Horse(true);
         pieces[9][8] = new Chariot(true);
     }
 
@@ -113,7 +122,9 @@ public class Board {
             return false;
         }
 
-        // TODO: 检查走完后己方将帅是否安全。
+        // public boolean isGeneralFacing(){
+
+        // }
         pieces[fromRow][fromCol] = null;
         pieces[toRow][toCol] = piece;
 
