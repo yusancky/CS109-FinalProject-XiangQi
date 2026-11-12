@@ -4,7 +4,7 @@ import app.model.Board;
 import app.model.piece.Piece;
 
 /**
- * 将。每次平走一格，且必须停留在己方九宫内。
+ * 帥。每次平走一格，且必须停留在己方九宫内。
  */
 public class General extends Piece {
 
@@ -17,16 +17,16 @@ public class General extends Piece {
     private static final int BLACK_PALACE_ROW_MAX = 2;
 
     /**
-     * 创建一个将（帅）。
+     * 创建一个帥（將）。
      *
      * @param isRed 若为 true 表示属于红方
      */
     public General(boolean isRed) {
-        super(isRed ? "将" : "帅", isRed);
+        super(isRed ? "帥" : "將", isRed);
     }
 
     /**
-     * 校验将的走法几何。
+     * 校验帥的走法几何。
      *
      * @param board   棋盘模型
      * @param fromRow 起点行
@@ -37,7 +37,8 @@ public class General extends Piece {
      */
     @Override
     protected boolean canReach(Board board, int fromRow, int fromCol, int toRow, int toCol) {
-        if (Math.abs(toRow - fromRow) > 1 || Math.abs(toCol - fromCol) > 1|(Math.abs(toRow - fromRow) == 1 && Math.abs(toCol - fromCol) == 1)) {
+        if (Math.abs(toRow - fromRow) > 1
+                || Math.abs(toCol - fromCol) > 1 | (Math.abs(toRow - fromRow) == 1 && Math.abs(toCol - fromCol) == 1)) {
             return false;
         }
 

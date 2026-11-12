@@ -8,16 +8,16 @@ import app.model.piece.Piece;
  */
 public class Horse extends Piece {
     /**
-     * 创建一个傌（马）。
+     * 创建一个傌（馬）。
      *
      * @param isRed 若为 true 表示属于红方
      */
     public Horse(boolean isRed) {
-        super(isRed ? "傌" : "马", isRed);
+        super(isRed ? "傌" : "馬", isRed);
     }
 
     /**
-     * 校验仕的走法几何。
+     * 校验傌的走法几何。
      *
      * @param board   棋盘模型
      * @param fromRow 起点行
@@ -28,13 +28,13 @@ public class Horse extends Piece {
      */
     @Override
     protected boolean canReach(Board board, int fromRow, int fromCol, int toRow, int toCol) {
-        int dr=Math.abs(toRow - fromRow);int dc=Math.abs(toCol - fromCol);
-        if (!(((dr==2)&&(dc==1))|((dr==1)&&(dc==2)))) {
+        int dr = Math.abs(toRow - fromRow);
+        int dc = Math.abs(toCol - fromCol);
+        if (!(((dr == 2) && (dc == 1)) | ((dr == 1) && (dc == 2)))) {
             return false;
         }
-        return dr==1?
-            board.getPieceAt(fromRow, (fromCol+toCol)/2)==null:
-            board.getPieceAt((fromRow+toRow)/2, fromCol)==null;
+        return dr == 1 ? board.getPieceAt(fromRow, (fromCol + toCol) / 2) == null
+                : board.getPieceAt((fromRow + toRow) / 2, fromCol) == null;
 
     }
 }

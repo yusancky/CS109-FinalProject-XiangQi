@@ -4,25 +4,25 @@ import app.model.Board;
 import app.model.piece.Piece;
 
 /**
- * 像。每次斜走田字，且不能蹩脚。
+ * 相。每次斜走田字，且不能蹩脚。
  */
 public class Elephant extends Piece {
 
-    //楚河汉界
+    // 楚河汉界
     private static final int BLACK_RIVER_ROW = 4;
     private static final int RED_RIVER_ROW = 5;
 
     /**
-     * 创建一个仕（士）。
+     * 创建一个相（象）。
      *
      * @param isRed 若为 true 表示属于红方
      */
     public Elephant(boolean isRed) {
-        super(isRed ? "像" : "象", isRed);
+        super(isRed ? "相" : "象", isRed);
     }
 
     /**
-     * 校验仕的走法几何。
+     * 校验相的走法几何。
      *
      * @param board   棋盘模型
      * @param fromRow 起点行
@@ -36,7 +36,8 @@ public class Elephant extends Piece {
         if (Math.abs(toRow - fromRow) != 2 || Math.abs(toCol - fromCol) != 2) {
             return false;
         }
-        if(board.getPieceAt((toRow+fromRow)/2, (toCol+fromCol)/2)!=null)return false;
-         return  isRed() ? toRow>=RED_RIVER_ROW : toRow<=BLACK_RIVER_ROW;
+        if (board.getPieceAt((toRow + fromRow) / 2, (toCol + fromCol) / 2) != null)
+            return false;
+        return isRed() ? toRow >= RED_RIVER_ROW : toRow <= BLACK_RIVER_ROW;
     }
 }
