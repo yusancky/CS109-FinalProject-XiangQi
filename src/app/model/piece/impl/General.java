@@ -28,7 +28,8 @@ public class General extends Piece {
      * @return 若走法几何合法则返回 true
      */
     @Override
-    protected boolean canReach(Board board, int fromRow, int fromCol, int toRow, int toCol) {
+    protected boolean canReach(Board board, int fromRow, int fromCol,
+            int toRow, int toCol) {
         // TODO: 实现将的走子规则。
         return false;
     }

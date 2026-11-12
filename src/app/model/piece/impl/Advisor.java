@@ -36,7 +36,8 @@ public class Advisor extends Piece {
      * @return 若走法几何合法则返回 true
      */
     @Override
-    protected boolean canReach(Board board, int fromRow, int fromCol, int toRow, int toCol) {
+    protected boolean canReach(Board board, int fromRow, int fromCol,
+            int toRow, int toCol) {
         if (Math.abs(toRow - fromRow) != 1 || Math.abs(toCol - fromCol) != 1) {
             return false;
         }
@@ -45,7 +46,6 @@ public class Advisor extends Piece {
             return false;
         }
 
-        return toRow >= (isRed() ? RED_PALACE_ROW_MIN : BLACK_PALACE_ROW_MIN)
-                && toRow <= (isRed() ? RED_PALACE_ROW_MAX : BLACK_PALACE_ROW_MAX);
+        return toRow >= (isRed() ? RED_PALACE_ROW_MIN : BLACK_PALACE_ROW_MIN) && toRow <= (isRed() ? RED_PALACE_ROW_MAX : BLACK_PALACE_ROW_MAX);
     }
 }
