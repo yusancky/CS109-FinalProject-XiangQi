@@ -40,7 +40,9 @@ public class General extends Piece {
             int toRow, int toCol) {
         int dRow = Math.abs(toRow - fromRow);
         int dCol = Math.abs(toCol - fromCol);
-        if (dRow > 1 || dCol > 1 || (dRow == 1 && dCol == 1)) {
+        if (dRow > 1
+                || dCol > 1
+                || (dRow == 1 && dCol == 1)) {
             return false;
         }
 
