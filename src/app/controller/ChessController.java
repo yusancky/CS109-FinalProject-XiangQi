@@ -1,28 +1,21 @@
 package app.controller;
-
 import java.awt.Point;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import javax.swing.SwingUtilities;
-
 import app.model.Board;
 import app.model.piece.Piece;
 import app.view.BoardPanel;
-
 /**
  * 将棋盘上的鼠标点击转换为选子与走子操作。它记录当前选中的棋子，并请求棋盘对走子进行校验与执行。
  */
 public class ChessController extends MouseAdapter {
-
     // 未选中任何棋子时使用的哨兵值
     private static final int NO_SELECTION = -1;
-
     private final Board board;
     private final BoardPanel boardPanel;
-
     private int selectedRow = NO_SELECTION;
     private int selectedCol = NO_SELECTION;
-
     /**
      * 创建一个绑定到指定棋盘与视图的控制器。
      *
@@ -33,7 +26,6 @@ public class ChessController extends MouseAdapter {
         this.board = board;
         this.boardPanel = boardPanel;
     }
-
     /**
      * 处理鼠标点击事件：忽略非左键点击，将点击位置映射到棋盘交叉点，并委托给 {@link #handleClick(int, int)} 处理。
      *
@@ -44,7 +36,6 @@ public class ChessController extends MouseAdapter {
         if (!SwingUtilities.isLeftMouseButton(event)) {
             return;
         }
-
         Point hit = boardPanel.getIntersectionAt(event.getX(), event.getY());
         if (hit != null) {
             int col = hit.x;
@@ -52,7 +43,6 @@ public class ChessController extends MouseAdapter {
             handleClick(row, col);
         }
     }
-
     /**
      * 实现点击交叉点时的选子与走子逻辑：再次点击已选中的棋子则取消选择；未选中棋子或点击另一枚己方棋子时选中该棋子；否则尝试走子。
      *
@@ -64,7 +54,6 @@ public class ChessController extends MouseAdapter {
             clearSelection();
             return;
         }
-
         Piece clickedPiece = board.getPieceAt(row, col);
         if (selectedRow == NO_SELECTION) {
             if (clickedPiece != null) {
@@ -72,19 +61,16 @@ public class ChessController extends MouseAdapter {
             }
             return;
         }
-
         Piece selectedPiece = board.getPieceAt(selectedRow, selectedCol);
         if (clickedPiece != null && selectedPiece != null && clickedPiece.isRed() == selectedPiece.isRed()) {
             select(row, col);
             return;
         }
-
         if (board.tryMove(selectedRow, selectedCol, row, col)) {
             boardPanel.syncPieces();
             clearSelection();
         }
     }
-
     /**
      * 将指定交叉点上的棋子标记为已选中。
      *
@@ -96,7 +82,6 @@ public class ChessController extends MouseAdapter {
         selectedCol = col;
         boardPanel.showSelection(row, col);
     }
-
     /**
      * 清除当前选择，并通知视图移除高亮。
      */

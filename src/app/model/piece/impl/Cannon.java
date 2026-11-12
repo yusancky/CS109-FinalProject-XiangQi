@@ -1,13 +1,10 @@
 package app.model.piece.impl;
-
 import app.model.Board;
 import app.model.piece.Piece;
-
 /**
  * 炮。每次走直线，非吃子时不能隔子，吃子时隔且只隔一颗棋子。
  */
 public class Cannon extends Piece {
-
     /**
      * 创建一个炮（砲）。
      *
@@ -16,7 +13,6 @@ public class Cannon extends Piece {
     public Cannon(boolean isRed) {
         super(isRed ? "炮" : "砲", isRed);
     }
-
     /**
      * 校验炮的走法几何。
      *
