@@ -32,7 +32,8 @@ public class Soldier extends Piece {
      * @return 若走法几何合法则返回 true
      */
     @Override
-    protected boolean canReach(Board board, int fromRow, int fromCol, int toRow, int toCol) {
+    protected boolean canReach(Board board, int fromRow, int fromCol,
+            int toRow, int toCol) {
         int stepRow = isRed() ? -1 : 1;
         if (toRow == fromRow + stepRow && toCol == fromCol) {
             return true;

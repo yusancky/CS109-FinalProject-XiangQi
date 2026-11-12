@@ -1,7 +1,11 @@
 package app.model;
 
 import app.model.piece.Piece;
-import app.model.piece.impl.*;
+import app.model.piece.impl.Advisor;
+import app.model.piece.impl.Cannon;
+import app.model.piece.impl.Chariot;
+import app.model.piece.impl.General;
+import app.model.piece.impl.Soldier;
 
 /**
  * 维护棋盘状态，并提供走子的校验与执行。每枚棋子存储在一个按（行，列）索引的二维数组中。
@@ -60,7 +64,10 @@ public class Board {
      * @return 若坐标合法则返回 true
      */
     public boolean isInside(int row, int col) {
-        return row >= 0 && row < ROWS && col >= 0 && col < COLS;
+        return row >= 0
+                && row < ROWS
+                && col >= 0
+                && col < COLS;
     }
 
     /**
@@ -86,7 +93,8 @@ public class Board {
      * @param toCol   终点列
      * @return 若走子已执行则返回 true
      */
-    public boolean tryMove(int fromRow, int fromCol, int toRow, int toCol) {
+    public boolean tryMove(int fromRow, int fromCol, int toRow,
+                           int toCol) {
         if (!isInside(fromRow, fromCol) || !isInside(toRow, toCol)) {
             return false;
         }

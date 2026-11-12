@@ -1,8 +1,8 @@
 package app.view;
 
-import app.model.Board;
-
 import javax.swing.JFrame;
+
+import app.model.Board;
 
 /**
  * 应用程序窗口。它将 {@link BoardPanel} 作为内容面板托管。

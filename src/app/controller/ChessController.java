@@ -1,13 +1,13 @@
 package app.controller;
 
-import app.model.Board;
-import app.model.piece.Piece;
-import app.view.BoardPanel;
-
-import javax.swing.SwingUtilities;
 import java.awt.Point;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
+import javax.swing.SwingUtilities;
+
+import app.model.Board;
+import app.model.piece.Piece;
+import app.view.BoardPanel;
 
 /**
  * 将棋盘上的鼠标点击转换为选子与走子操作。它记录当前选中的棋子，并请求棋盘对走子进行校验与执行。
@@ -74,8 +74,7 @@ public class ChessController extends MouseAdapter {
         }
 
         Piece selectedPiece = board.getPieceAt(selectedRow, selectedCol);
-        if (clickedPiece != null && selectedPiece != null
-                && clickedPiece.isRed() == selectedPiece.isRed()) {
+        if (clickedPiece != null && selectedPiece != null && clickedPiece.isRed() == selectedPiece.isRed()) {
             select(row, col);
             return;
         }

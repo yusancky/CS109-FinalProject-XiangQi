@@ -28,7 +28,8 @@ public class Chariot extends Piece {
      * @return 若走法几何合法则返回 true
      */
     @Override
-    protected boolean canReach(Board board, int fromRow, int fromCol, int toRow, int toCol) {
+    protected boolean canReach(Board board, int fromRow, int fromCol,
+            int toRow, int toCol) {
         if (toRow == fromRow) {
             int step = toCol > fromCol ? 1 : -1;
             for (int col = fromCol + step; col != toCol; col += step) {

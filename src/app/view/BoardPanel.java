@@ -1,10 +1,5 @@
 package app.view;
 
-import app.model.Board;
-import app.model.piece.Piece;
-
-import javax.swing.JComponent;
-import javax.swing.JPanel;
 import java.awt.BasicStroke;
 import java.awt.Color;
 import java.awt.Component;
@@ -15,6 +10,11 @@ import java.awt.Graphics;
 import java.awt.Graphics2D;
 import java.awt.Point;
 import java.awt.RenderingHints;
+import javax.swing.JComponent;
+import javax.swing.JPanel;
+
+import app.model.Board;
+import app.model.piece.Piece;
 
 /**
  * 主棋盘视图。它绘制棋盘背景（网格、九宫斜线、河界文字），并为每枚棋子托管一个 {@link PieceView}
@@ -52,8 +52,7 @@ public final class BoardPanel extends JPanel {
     private static final Font PIECE_FONT = new Font(Font.SERIF, Font.BOLD, 28);
 
     // 单个棋子组件的尺寸；需足够大以容纳其选中圈
-    private static final int PIECE_VIEW_DIAMETER = 2 * (PIECE_RADIUS + SELECTION_RING_PADDING)
-            + (int) SELECTION_RING_WIDTH + 2;
+    private static final int PIECE_VIEW_DIAMETER = 2 * (PIECE_RADIUS + SELECTION_RING_PADDING) + (int) SELECTION_RING_WIDTH + 2;
 
     private final Board board;
     private int highlightedRow = -1;
@@ -69,9 +68,7 @@ public final class BoardPanel extends JPanel {
         this.board = board;
         setBackground(BOARD_BACKGROUND);
         setLayout(null);
-        setPreferredSize(new Dimension(
-                MARGIN * 2 + CELL_SIZE * (Board.COLS - 1),
-                MARGIN * 2 + CELL_SIZE * (Board.ROWS - 1)));
+        setPreferredSize(new Dimension(MARGIN * 2 + CELL_SIZE * (Board.COLS - 1), MARGIN * 2 + CELL_SIZE * (Board.ROWS - 1)));
         syncPieces();
     }
 
@@ -104,8 +101,7 @@ public final class BoardPanel extends JPanel {
      * @param col 要高亮棋子的列，或负数以清除
      */
     public void showSelection(int row, int col) {
-        if (highlightedRow != -1 && highlightedCol != -1
-                && pieceViews[highlightedRow][highlightedCol] != null) {
+        if (highlightedRow != -1 && highlightedCol != -1 && pieceViews[highlightedRow][highlightedCol] != null) {
             pieceViews[highlightedRow][highlightedCol].setSelected(false);
         }
         highlightedRow = row;
@@ -140,9 +136,7 @@ public final class BoardPanel extends JPanel {
                 PieceView view = new PieceView(piece);
                 int centerX = screenX(col);
                 int centerY = screenY(row);
-                view.setBounds(centerX - PIECE_VIEW_DIAMETER / 2,
-                        centerY - PIECE_VIEW_DIAMETER / 2,
-                        PIECE_VIEW_DIAMETER, PIECE_VIEW_DIAMETER);
+                view.setBounds(centerX - PIECE_VIEW_DIAMETER / 2, centerY - PIECE_VIEW_DIAMETER / 2, PIECE_VIEW_DIAMETER, PIECE_VIEW_DIAMETER);
                 if (row == highlightedRow && col == highlightedCol) {
                     view.setSelected(true);
                 }
@@ -209,8 +203,10 @@ public final class BoardPanel extends JPanel {
      * @param toRow   结束行
      * @param toCol   结束列
      */
-    private void drawGridLine(Graphics2D g, int fromRow, int fromCol, int toRow, int toCol) {
-        g.drawLine(screenX(fromCol), screenY(fromRow), screenX(toCol), screenY(toRow));
+    private void drawGridLine(Graphics2D g, int fromRow, int fromCol,
+            int toRow, int toCol) {
+        g.drawLine(screenX(fromCol), screenY(fromRow), screenX(toCol),
+                screenY(toRow));
     }
 
     /**
@@ -221,7 +217,8 @@ public final class BoardPanel extends JPanel {
      * @param x    水平中心的像素坐标
      * @param y    垂直中心的像素坐标
      */
-    private static void drawCenteredText(Graphics2D g, String text, int x, int y) {
+    private static void drawCenteredText(Graphics2D g, String text, int x,
+            int y) {
         FontMetrics metrics = g.getFontMetrics();
         int baseline = y + (metrics.getAscent() - metrics.getDescent()) / 2;
         g.drawString(text, x - metrics.stringWidth(text) / 2, baseline);
@@ -306,14 +303,17 @@ public final class BoardPanel extends JPanel {
                 g.setColor(SELECTION_HIGHLIGHT);
                 g.setStroke(new BasicStroke(SELECTION_RING_WIDTH));
                 int r = PIECE_RADIUS + SELECTION_RING_PADDING;
-                g.drawOval(cx - r, cy - r, r * 2, r * 2);
+                g.drawOval(cx - r, cy - r, r * 2,
+                        r * 2);
             }
 
             g.setColor(PIECE_FACE);
-            g.fillOval(cx - PIECE_RADIUS, cy - PIECE_RADIUS, PIECE_RADIUS * 2, PIECE_RADIUS * 2);
+            g.fillOval(cx - PIECE_RADIUS, cy - PIECE_RADIUS, PIECE_RADIUS * 2,
+                    PIECE_RADIUS * 2);
             g.setColor(PIECE_BORDER);
             g.setStroke(new BasicStroke(PIECE_BORDER_WIDTH));
-            g.drawOval(cx - PIECE_RADIUS, cy - PIECE_RADIUS, PIECE_RADIUS * 2, PIECE_RADIUS * 2);
+            g.drawOval(cx - PIECE_RADIUS, cy - PIECE_RADIUS, PIECE_RADIUS * 2,
+                    PIECE_RADIUS * 2);
             g.setColor(piece.isRed() ? RED_PIECE_TEXT : BLACK_PIECE_TEXT);
             g.setFont(PIECE_FONT);
             drawCenteredText(g, piece.getName(), cx, cy);

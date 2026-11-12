@@ -49,7 +49,8 @@ public abstract class Piece {
      * @param toCol   终点列
      * @return 若允许移动则返回 true
      */
-    public final boolean canMove(Board board, int fromRow, int fromCol, int toRow, int toCol) {
+    public final boolean canMove(Board board, int fromRow, int fromCol,
+            int toRow, int toCol) {
         Piece target = board.getPieceAt(toRow, toCol);
         if (target != null && target.isRed() == this.isRed()) {
             return false;
@@ -67,5 +68,6 @@ public abstract class Piece {
      * @param toCol   终点列
      * @return 若走法几何合法则返回 true
      */
-    protected abstract boolean canReach(Board board, int fromRow, int fromCol, int toRow, int toCol);
+    protected abstract boolean canReach(Board board, int fromRow, int fromCol,
+            int toRow, int toCol);
 }
