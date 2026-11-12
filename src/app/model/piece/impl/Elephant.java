@@ -32,12 +32,14 @@ public class Elephant extends Piece {
      * @return 若走法几何合法则返回 true
      */
     @Override
-    protected boolean canReach(Board board, int fromRow, int fromCol, int toRow, int toCol) {
+    protected boolean canReach(Board board, int fromRow, int fromCol,
+            int toRow, int toCol) {
         if (Math.abs(toRow - fromRow) != 2 || Math.abs(toCol - fromCol) != 2) {
             return false;
         }
-        if (board.getPieceAt((toRow + fromRow) / 2, (toCol + fromCol) / 2) != null)
+        if (board.getPieceAt((toRow + fromRow) / 2, (toCol + fromCol) / 2) != null) {
             return false;
+        }
         return isRed() ? toRow >= RED_RIVER_ROW : toRow <= BLACK_RIVER_ROW;
     }
 }
