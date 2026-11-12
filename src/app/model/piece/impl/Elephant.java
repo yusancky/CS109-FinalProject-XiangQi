@@ -1,6 +1,8 @@
 package app.model.piece.impl;
+
 import app.model.Board;
 import app.model.piece.Piece;
+
 /**
  * 相。每次斜走田字，且不能蹩脚。
  */
@@ -8,6 +10,7 @@ public class Elephant extends Piece {
     // 楚河汉界
     private static final int BLACK_RIVER_ROW = 4;
     private static final int RED_RIVER_ROW = 5;
+
     /**
      * 创建一个相（象）。
      *
@@ -16,6 +19,7 @@ public class Elephant extends Piece {
     public Elephant(boolean isRed) {
         super(isRed ? "相" : "象", isRed);
     }
+
     /**
      * 校验相的走法几何。
      *

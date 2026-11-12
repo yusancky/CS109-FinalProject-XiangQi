@@ -1,6 +1,8 @@
 package app.model.piece.impl;
+
 import app.model.Board;
 import app.model.piece.Piece;
+
 /**
  * 俥。每次走直线，不能隔子。
  */
@@ -13,6 +15,7 @@ public class Chariot extends Piece {
     public Chariot(boolean isRed) {
         super(isRed ? "俥" : "車", isRed);
     }
+
     /**
      * 校验俥的走法几何。
      *

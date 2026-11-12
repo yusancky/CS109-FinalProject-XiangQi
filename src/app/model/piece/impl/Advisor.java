@@ -1,6 +1,8 @@
 package app.model.piece.impl;
+
 import app.model.Board;
 import app.model.piece.Piece;
+
 /**
  * 仕。每次斜走一格，且必须停留在己方九宫内。
  */
@@ -12,6 +14,7 @@ public class Advisor extends Piece {
     private static final int RED_PALACE_ROW_MAX = 9;
     private static final int BLACK_PALACE_ROW_MIN = 0;
     private static final int BLACK_PALACE_ROW_MAX = 2;
+
     /**
      * 创建一个仕（士）。
      *
@@ -20,6 +23,7 @@ public class Advisor extends Piece {
     public Advisor(boolean isRed) {
         super(isRed ? "仕" : "士", isRed);
     }
+
     /**
      * 校验仕的走法几何。
      *

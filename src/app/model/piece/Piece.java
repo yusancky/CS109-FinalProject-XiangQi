@@ -1,11 +1,14 @@
 package app.model.piece;
+
 import app.model.Board;
+
 /**
  * 所有棋子的抽象基类。棋子保存名称与所属方信息；其位置由它在棋盘棋子数组中的下标隐含表示。
  */
 public abstract class Piece {
     private final String name;
     private final boolean isRed;
+
     /**
      * 创建一个具有给定名称与所属方的棋子。
      *
@@ -16,6 +19,7 @@ public abstract class Piece {
         this.name = name;
         this.isRed = isRed;
     }
+
     /**
      * 返回棋子的显示名称。
      *
@@ -24,6 +28,7 @@ public abstract class Piece {
     public String getName() {
         return name;
     }
+
     /**
      * 返回棋子所属方。
      *
@@ -32,6 +37,7 @@ public abstract class Piece {
     public boolean isRed() {
         return isRed;
     }
+
     /**
      * 判断本棋子是否可以移动到目标位置。通用规则（不能落在己方棋子上）在此统一处理，具体的走法几何交由子类通过 {@link #canReach} 实现。
      *
@@ -50,6 +56,7 @@ public abstract class Piece {
         }
         return canReach(board, fromRow, fromCol, toRow, toCol);
     }
+
     /**
      * 判断本棋子的局部走法几何是否合法（不含己方占用判定）。
      *

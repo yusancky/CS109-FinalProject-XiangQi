@@ -1,6 +1,8 @@
 package app.model.piece.impl;
+
 import app.model.Board;
 import app.model.piece.Piece;
+
 /**
  * 傌。每次走日字，且不能蹩脚。
  */
@@ -13,6 +15,7 @@ public class Horse extends Piece {
     public Horse(boolean isRed) {
         super(isRed ? "傌" : "馬", isRed);
     }
+
     /**
      * 校验傌的走法几何。
      *

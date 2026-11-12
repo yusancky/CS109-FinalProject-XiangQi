@@ -1,6 +1,8 @@
 package app.model.piece.impl;
+
 import app.model.Board;
 import app.model.piece.Piece;
+
 /**
  * 兵。每次走一格，过河前只能前进，过河后可以前进或横走。
  */
@@ -8,6 +10,7 @@ public class Soldier extends Piece {
     // 楚河汉界
     private static final int RED_RIVER_ROW_MAX = 4;
     private static final int BLACK_RIVER_ROW_MIN = 5;
+
     /**
      * 创建一个兵（卒）。
      *
@@ -16,6 +19,7 @@ public class Soldier extends Piece {
     public Soldier(boolean isRed) {
         super(isRed ? "兵" : "卒", isRed);
     }
+
     /**
      * 校验兵的走法几何。
      *

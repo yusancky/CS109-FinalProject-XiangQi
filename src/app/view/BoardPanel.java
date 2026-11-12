@@ -1,4 +1,5 @@
 package app.view;
+
 import java.awt.BasicStroke;
 import java.awt.Color;
 import java.awt.Component;
@@ -11,8 +12,10 @@ import java.awt.Point;
 import java.awt.RenderingHints;
 import javax.swing.JComponent;
 import javax.swing.JPanel;
+
 import app.model.Board;
 import app.model.piece.Piece;
+
 /**
  * 主棋盘视图。它绘制棋盘背景（网格、九宫斜线、河界文字），并为每枚棋子托管一个 {@link PieceView}
  * 组件，按交叉点布局。所有鼠标输入均由本面板处理。
@@ -47,6 +50,7 @@ public final class BoardPanel extends JPanel {
     private int highlightedRow = -1;
     private int highlightedCol = -1;
     private final PieceView[][] pieceViews = new PieceView[Board.ROWS][Board.COLS];
+
     /**
      * 为给定棋盘创建面板，并构建初始棋子视图。
      *
@@ -59,6 +63,7 @@ public final class BoardPanel extends JPanel {
         setPreferredSize(new Dimension(MARGIN * 2 + CELL_SIZE * (Board.COLS - 1), MARGIN * 2 + CELL_SIZE * (Board.ROWS - 1)));
         syncPieces();
     }
+
     /**
      * 将像素坐标映射到最近的交叉点；若点在棋盘外或离任何交叉点过远则返回 null。
      *
@@ -79,6 +84,7 @@ public final class BoardPanel extends JPanel {
         }
         return new Point(col, row);
     }
+
     /**
      * 高亮指定交叉点上的棋子；若坐标为负则清除高亮。
      *
@@ -96,6 +102,7 @@ public final class BoardPanel extends JPanel {
         }
         repaint();
     }
+
     /**
      * 依据当前棋盘状态重建所有棋子组件。在启动时以及每次成功走子后调用。
      */
@@ -130,6 +137,7 @@ public final class BoardPanel extends JPanel {
         revalidate();
         repaint();
     }
+
     /**
      * 绘制棋盘背景（网格、九宫斜线、河界文字）。棋子组件随后由 Swing 作为子组件绘制。
      *
@@ -143,6 +151,7 @@ public final class BoardPanel extends JPanel {
         drawBoard(g);
         g.dispose();
     }
+
     /**
      * 绘制网格线、九宫斜线与河界文字。
      *
@@ -171,6 +180,7 @@ public final class BoardPanel extends JPanel {
         drawCenteredText(g, "楚 河", screenX(2), riverY);
         drawCenteredText(g, "汉 界", screenX(6), riverY);
     }
+
     /**
      * 在两个交叉点之间绘制一条网格线。
      *
@@ -185,6 +195,7 @@ public final class BoardPanel extends JPanel {
         g.drawLine(screenX(fromCol), screenY(fromRow), screenX(toCol),
                 screenY(toRow));
     }
+
     /**
      * 在给定点的水平中心绘制文字。
      *
@@ -199,6 +210,7 @@ public final class BoardPanel extends JPanel {
         int baseline = y + (metrics.getAscent() - metrics.getDescent()) / 2;
         g.drawString(text, x - metrics.stringWidth(text) / 2, baseline);
     }
+
     /**
      * 将列索引转换为对应的像素 x 坐标。
      *
@@ -208,6 +220,7 @@ public final class BoardPanel extends JPanel {
     private int screenX(int col) {
         return MARGIN + col * CELL_SIZE;
     }
+
     /**
      * 将行索引转换为对应的像素 y 坐标。
      *
@@ -217,6 +230,7 @@ public final class BoardPanel extends JPanel {
     private int screenY(int row) {
         return MARGIN + row * CELL_SIZE;
     }
+
     /**
      * 将单枚棋子作为独立的 Swing 组件渲染。它绘制棋子面、边框、名称以及可选的选中圈。它对鼠标命中测试透明，因此点击由父级
      * {@code BoardPanel} 处理。
@@ -225,6 +239,7 @@ public final class BoardPanel extends JPanel {
         private static final long serialVersionUID = 1L;
         private final Piece piece;
         private boolean selected;
+
         /**
          * 为给定棋子创建视图。
          *
@@ -234,6 +249,7 @@ public final class BoardPanel extends JPanel {
             this.piece = piece;
             setOpaque(false);
         }
+
         /**
          * 设置本棋子是否处于选中状态，并重新绘制。
          *
@@ -243,6 +259,7 @@ public final class BoardPanel extends JPanel {
             this.selected = selected;
             repaint();
         }
+
         /**
          * 始终返回 false，使本组件永远不会成为鼠标目标，从而让点击穿透到父级面板。
          *
@@ -254,6 +271,7 @@ public final class BoardPanel extends JPanel {
         public boolean contains(int x, int y) {
             return false;
         }
+
         /**
          * 绘制棋子面、边框、名称以及可选的选中圈。
          *

@@ -1,6 +1,9 @@
 package app.view;
+
 import javax.swing.JFrame;
+
 import app.model.Board;
+
 /**
  * 应用程序窗口。它将 {@link BoardPanel} 作为内容面板托管。
  */
@@ -9,6 +12,7 @@ public final class ChessFrame extends JFrame {
     // 窗口尺寸（宽高相等，单位：像素）
     private static final int FRAME_SIZE = 1000;
     private final BoardPanel boardPanel;
+
     /**
      * 为给定棋盘创建窗口，并构建其棋盘面板。
      *
@@ -23,6 +27,7 @@ public final class ChessFrame extends JFrame {
         setResizable(false);
         setLocationRelativeTo(null);
     }
+
     /**
      * 返回本窗口托管的棋盘面板。
      *

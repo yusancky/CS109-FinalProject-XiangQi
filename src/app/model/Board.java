@@ -1,4 +1,5 @@
 package app.model;
+
 import app.model.piece.Piece;
 import app.model.piece.impl.Advisor;
 import app.model.piece.impl.Cannon;
@@ -7,6 +8,7 @@ import app.model.piece.impl.Elephant;
 import app.model.piece.impl.General;
 import app.model.piece.impl.Horse;
 import app.model.piece.impl.Soldier;
+
 /**
  * 维护棋盘状态，并提供走子的校验与执行。每枚棋子存储在一个按（行，列）索引的二维数组中。
  */
@@ -16,12 +18,14 @@ public class Board {
     public static final int COLS = 9;
     // 棋子存储，按 [行][列] 索引
     private final Piece[][] pieces = new Piece[ROWS][COLS];
+
     /**
      * 创建棋盘并摆放初始棋子。
      */
     public Board() {
         initializePieces();
     }
+
     /**
      * 摆放起始棋子。
      */
@@ -59,6 +63,7 @@ public class Board {
         pieces[9][7] = new Horse(true);
         pieces[9][8] = new Chariot(true);
     }
+
     /**
      * 判断给定坐标是否在棋盘范围内。
      *
@@ -72,6 +77,7 @@ public class Board {
                 && col >= 0
                 && col < COLS;
     }
+
     /**
      * 返回指定坐标上的棋子；若为空或越界则返回 null。
      *
@@ -85,6 +91,7 @@ public class Board {
         }
         return pieces[row][col];
     }
+
     /**
      * 校验并在合法时执行一次走子：将走法几何校验委托给棋子，然后更新棋盘数组。
      *

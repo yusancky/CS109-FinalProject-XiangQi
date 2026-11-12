@@ -1,6 +1,8 @@
 package app.model.piece.impl;
+
 import app.model.Board;
 import app.model.piece.Piece;
+
 /**
  * 帥。每次平走一格，且必须停留在己方九宫内。
  */
@@ -12,6 +14,7 @@ public class General extends Piece {
     private static final int RED_PALACE_ROW_MAX = 9;
     private static final int BLACK_PALACE_ROW_MIN = 0;
     private static final int BLACK_PALACE_ROW_MAX = 2;
+
     /**
      * 创建一个帥（將）。
      *
@@ -20,6 +23,7 @@ public class General extends Piece {
     public General(boolean isRed) {
         super(isRed ? "帥" : "將", isRed);
     }
+
     /**
      * 校验帥的走法几何。
      *
