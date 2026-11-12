@@ -8,12 +8,9 @@ import app.model.Board;
  * 应用程序窗口。它将 {@link BoardPanel} 作为内容面板托管。
  */
 public final class ChessFrame extends JFrame {
-
     private static final long serialVersionUID = 1L;
-
     // 窗口尺寸（宽高相等，单位：像素）
     private static final int FRAME_SIZE = 1000;
-
     private final BoardPanel boardPanel;
 
     /**

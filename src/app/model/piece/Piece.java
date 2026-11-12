@@ -6,7 +6,6 @@ import app.model.Board;
  * 所有棋子的抽象基类。棋子保存名称与所属方信息；其位置由它在棋盘棋子数组中的下标隐含表示。
  */
 public abstract class Piece {
-
     private final String name;
     private final boolean isRed;
 

@@ -21,15 +21,12 @@ import app.model.piece.Piece;
  * 组件，按交叉点布局。所有鼠标输入均由本面板处理。
  */
 public final class BoardPanel extends JPanel {
-
     private static final long serialVersionUID = 1L;
-
     // 棋盘几何参数（单位：像素）
     private static final int CELL_SIZE = 52;
     private static final int MARGIN = 36;
     private static final int PIECE_RADIUS = 21;
     private static final int HIT_RADIUS = 23;
-
     // 棋盘与棋子的主题颜色
     private static final Color BOARD_BACKGROUND = new Color(239, 218, 179);
     private static final Color GRID_LINE = new Color(117, 83, 51);
@@ -38,22 +35,17 @@ public final class BoardPanel extends JPanel {
     private static final Color PIECE_BORDER = new Color(120, 79, 45);
     private static final Color RED_PIECE_TEXT = new Color(177, 43, 39);
     private static final Color BLACK_PIECE_TEXT = new Color(43, 43, 43);
-
     // 绘制网格与棋子描边时使用的线宽
     private static final float GRID_LINE_WIDTH = 1.5f;
     private static final float PIECE_BORDER_WIDTH = 2f;
     private static final float SELECTION_RING_WIDTH = 3f;
-
     // 棋子被选中时在周围额外增加的半径
     private static final int SELECTION_RING_PADDING = 5;
-
     // 河界文字与棋子名称使用的字体
     private static final Font RIVER_FONT = new Font(Font.SERIF, Font.BOLD, 23);
     private static final Font PIECE_FONT = new Font(Font.SERIF, Font.BOLD, 28);
-
     // 单个棋子组件的尺寸；需足够大以容纳其选中圈
     private static final int PIECE_VIEW_DIAMETER = 2 * (PIECE_RADIUS + SELECTION_RING_PADDING) + (int) SELECTION_RING_WIDTH + 2;
-
     private final Board board;
     private int highlightedRow = -1;
     private int highlightedCol = -1;
@@ -85,7 +77,6 @@ public final class BoardPanel extends JPanel {
         if (!board.isInside(row, col)) {
             return null;
         }
-
         int dx = x - screenX(col);
         int dy = y - screenY(row);
         if (dx * dx + dy * dy > HIT_RADIUS * HIT_RADIUS) {
@@ -126,7 +117,6 @@ public final class BoardPanel extends JPanel {
                 pieceViews[row][col] = null;
             }
         }
-
         for (int row = 0; row < Board.ROWS; row++) {
             for (int col = 0; col < Board.COLS; col++) {
                 Piece piece = board.getPieceAt(row, col);
@@ -170,7 +160,6 @@ public final class BoardPanel extends JPanel {
     private void drawBoard(Graphics2D g) {
         g.setColor(GRID_LINE);
         g.setStroke(new BasicStroke(GRID_LINE_WIDTH));
-
         for (int row = 0; row < Board.ROWS; row++) {
             drawGridLine(g, row, 0, row, Board.COLS - 1);
         }
@@ -182,12 +171,10 @@ public final class BoardPanel extends JPanel {
                 drawGridLine(g, 5, col, Board.ROWS - 1, col);
             }
         }
-
         drawGridLine(g, 0, 3, 2, 5);
         drawGridLine(g, 0, 5, 2, 3);
         drawGridLine(g, 7, 3, 9, 5);
         drawGridLine(g, 7, 5, 9, 3);
-
         g.setFont(RIVER_FONT);
         int riverY = (screenY(4) + screenY(5)) / 2;
         drawCenteredText(g, "楚 河", screenX(2), riverY);
@@ -249,9 +236,7 @@ public final class BoardPanel extends JPanel {
      * {@code BoardPanel} 处理。
      */
     private static final class PieceView extends JComponent {
-
         private static final long serialVersionUID = 1L;
-
         private final Piece piece;
         private boolean selected;
 
@@ -298,7 +283,6 @@ public final class BoardPanel extends JPanel {
             g.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
             int cx = getWidth() / 2;
             int cy = getHeight() / 2;
-
             if (selected) {
                 g.setColor(SELECTION_HIGHLIGHT);
                 g.setStroke(new BasicStroke(SELECTION_RING_WIDTH));
@@ -306,7 +290,6 @@ public final class BoardPanel extends JPanel {
                 g.drawOval(cx - r, cy - r, r * 2,
                         r * 2);
             }
-
             g.setColor(PIECE_FACE);
             g.fillOval(cx - PIECE_RADIUS, cy - PIECE_RADIUS, PIECE_RADIUS * 2,
                     PIECE_RADIUS * 2);
@@ -317,7 +300,6 @@ public final class BoardPanel extends JPanel {
             g.setColor(piece.isRed() ? RED_PIECE_TEXT : BLACK_PIECE_TEXT);
             g.setFont(PIECE_FONT);
             drawCenteredText(g, piece.getName(), cx, cy);
-
             g.dispose();
         }
     }

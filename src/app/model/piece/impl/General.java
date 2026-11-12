@@ -4,21 +4,28 @@ import app.model.Board;
 import app.model.piece.Piece;
 
 /**
- * 将。其走子规则尚未实现，因此当前不能移动。
+ * 帥。每次平走一格，且必须停留在己方九宫内。
  */
 public class General extends Piece {
+    // 九宫边界
+    private static final int PALACE_COL_MIN = 3;
+    private static final int PALACE_COL_MAX = 5;
+    private static final int RED_PALACE_ROW_MIN = 7;
+    private static final int RED_PALACE_ROW_MAX = 9;
+    private static final int BLACK_PALACE_ROW_MIN = 0;
+    private static final int BLACK_PALACE_ROW_MAX = 2;
 
     /**
-     * 创建一个将（帅）。
+     * 创建一个帥（將）。
      *
      * @param isRed 若为 true 表示属于红方
      */
     public General(boolean isRed) {
-        super(isRed ? "将" : "帅", isRed);
+        super(isRed ? "帥" : "將", isRed);
     }
 
     /**
-     * 校验将的走法几何。
+     * 校验帥的走法几何。
      *
      * @param board   棋盘模型
      * @param fromRow 起点行
@@ -30,7 +37,14 @@ public class General extends Piece {
     @Override
     protected boolean canReach(Board board, int fromRow, int fromCol,
             int toRow, int toCol) {
-        // TODO: 实现将的走子规则。
-        return false;
+        int dRow = Math.abs(toRow - fromRow);
+        int dCol = Math.abs(toCol - fromCol);
+        if (dRow + dCol != 1) {
+            return false;
+        }
+        if (toCol < PALACE_COL_MIN || toCol > PALACE_COL_MAX) {
+            return false;
+        }
+        return toRow >= (isRed() ? RED_PALACE_ROW_MIN : BLACK_PALACE_ROW_MIN) && toRow <= (isRed() ? RED_PALACE_ROW_MAX : BLACK_PALACE_ROW_MAX);
     }
 }

@@ -1,0 +1,44 @@
+package app.model.piece.impl;
+
+import app.model.Board;
+import app.model.piece.Piece;
+
+/**
+ * 相。每次斜走田字，且不能蹩脚。
+ */
+public class Elephant extends Piece {
+    // 楚河汉界
+    private static final int BLACK_RIVER_ROW = 4;
+    private static final int RED_RIVER_ROW = 5;
+
+    /**
+     * 创建一个相（象）。
+     *
+     * @param isRed 若为 true 表示属于红方
+     */
+    public Elephant(boolean isRed) {
+        super(isRed ? "相" : "象", isRed);
+    }
+
+    /**
+     * 校验相的走法几何。
+     *
+     * @param board   棋盘模型
+     * @param fromRow 起点行
+     * @param fromCol 起点列
+     * @param toRow   终点行
+     * @param toCol   终点列
+     * @return 若走法几何合法则返回 true
+     */
+    @Override
+    protected boolean canReach(Board board, int fromRow, int fromCol,
+            int toRow, int toCol) {
+        if (Math.abs(toRow - fromRow) != 2 || Math.abs(toCol - fromCol) != 2) {
+            return false;
+        }
+        if (board.getPieceAt((toRow + fromRow) / 2, (toCol + fromCol) / 2) != null) {
+            return false;
+        }
+        return isRed() ? toRow >= RED_RIVER_ROW : toRow <= BLACK_RIVER_ROW;
+    }
+}

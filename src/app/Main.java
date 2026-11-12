@@ -15,7 +15,6 @@ void main() {
                 ChessFrame frame = new ChessFrame(board);
                 BoardPanel panel = frame.getBoardPanel();
                 ChessController controller = new ChessController(board, panel);
-
                 panel.addMouseListener(controller);
                 frame.setVisible(true);
             });

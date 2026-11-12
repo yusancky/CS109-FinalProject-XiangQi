@@ -13,13 +13,10 @@ import app.view.BoardPanel;
  * 将棋盘上的鼠标点击转换为选子与走子操作。它记录当前选中的棋子，并请求棋盘对走子进行校验与执行。
  */
 public class ChessController extends MouseAdapter {
-
     // 未选中任何棋子时使用的哨兵值
     private static final int NO_SELECTION = -1;
-
     private final Board board;
     private final BoardPanel boardPanel;
-
     private int selectedRow = NO_SELECTION;
     private int selectedCol = NO_SELECTION;
 
@@ -44,7 +41,6 @@ public class ChessController extends MouseAdapter {
         if (!SwingUtilities.isLeftMouseButton(event)) {
             return;
         }
-
         Point hit = boardPanel.getIntersectionAt(event.getX(), event.getY());
         if (hit != null) {
             int col = hit.x;
@@ -64,7 +60,6 @@ public class ChessController extends MouseAdapter {
             clearSelection();
             return;
         }
-
         Piece clickedPiece = board.getPieceAt(row, col);
         if (selectedRow == NO_SELECTION) {
             if (clickedPiece != null) {
@@ -72,13 +67,11 @@ public class ChessController extends MouseAdapter {
             }
             return;
         }
-
         Piece selectedPiece = board.getPieceAt(selectedRow, selectedCol);
         if (clickedPiece != null && selectedPiece != null && clickedPiece.isRed() == selectedPiece.isRed()) {
             select(row, col);
             return;
         }
-
         if (board.tryMove(selectedRow, selectedCol, row, col)) {
             boardPanel.syncPieces();
             clearSelection();

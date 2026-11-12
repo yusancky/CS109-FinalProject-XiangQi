@@ -7,7 +7,6 @@ import app.model.piece.Piece;
  * 仕。每次斜走一格，且必须停留在己方九宫内。
  */
 public class Advisor extends Piece {
-
     // 九宫边界
     private static final int PALACE_COL_MIN = 3;
     private static final int PALACE_COL_MAX = 5;
@@ -41,11 +40,9 @@ public class Advisor extends Piece {
         if (Math.abs(toRow - fromRow) != 1 || Math.abs(toCol - fromCol) != 1) {
             return false;
         }
-
         if (toCol < PALACE_COL_MIN || toCol > PALACE_COL_MAX) {
             return false;
         }
-
         return toRow >= (isRed() ? RED_PALACE_ROW_MIN : BLACK_PALACE_ROW_MIN) && toRow <= (isRed() ? RED_PALACE_ROW_MAX : BLACK_PALACE_ROW_MAX);
     }
 }
