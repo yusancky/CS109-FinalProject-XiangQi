@@ -10,17 +10,16 @@ import app.view.LandingFrame;
  * 程序入口，展示着陆页。
  */
 void main() {
-    SwingUtilities.invokeLater(
-            () -> {
-                Runnable startGame = () -> {
-                    Board board = new Board();
-                    ChessFrame frame = new ChessFrame(board);
-                    BoardPanel panel = frame.getBoardPanel();
-                    ChessController controller = new ChessController(board, panel);
-                    panel.addMouseListener(controller);
-                    frame.setVisible(true);
-                };
-                LandingFrame landing = new LandingFrame(startGame);
-                landing.setVisible(true);
-            });
+    SwingUtilities.invokeLater(() -> {
+        Runnable startGame = () -> {
+            Board board = new Board();
+            ChessFrame frame = new ChessFrame(board);
+            BoardPanel panel = frame.getBoardPanel();
+            ChessController controller = new ChessController(board, panel);
+            panel.addMouseListener(controller);
+            frame.setVisible(true);
+        };
+        LandingFrame landing = new LandingFrame(startGame);
+        landing.setVisible(true);
+    });
 }
