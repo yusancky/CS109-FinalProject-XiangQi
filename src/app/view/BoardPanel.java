@@ -28,7 +28,7 @@ public final class BoardPanel extends JPanel {
     private static final int PIECE_RADIUS = 21;
     private static final int HIT_RADIUS = 23;
     // 棋盘与棋子的主题颜色
-    private static final Color BOARD_BACKGROUND = new Color(239, 218, 179);
+    public static final Color BOARD_BACKGROUND = new Color(239, 218, 179);
     private static final Color GRID_LINE = new Color(117, 83, 51);
     private static final Color SELECTION_HIGHLIGHT = new Color(31, 120, 119);
     private static final Color PIECE_FACE = new Color(255, 248, 228);
