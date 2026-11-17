@@ -3,6 +3,8 @@ package app.controller;
 import java.awt.Point;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
+import java.util.ArrayList;
+
 import javax.swing.SwingUtilities;
 
 import app.model.Board;
@@ -41,6 +43,9 @@ public class ChessController extends MouseAdapter {
         if (!SwingUtilities.isLeftMouseButton(event)) {
             return;
         }
+        if (board.isGameOver()) {
+            return;
+        }
         Point hit = boardPanel.getIntersectionAt(event.getX(), event.getY());
         if (hit != null) {
             int col = hit.x;
@@ -49,9 +54,25 @@ public class ChessController extends MouseAdapter {
         }
     }
 
+    private void highlightValidPositions(Piece piece, int row, int col) {
+        ArrayList<Point> validPositions = new ArrayList<Point>();
+        for (int i = 0; i < Board.ROWS; i++) {
+            for (int j = 0; j < Board.COLS; j++) {
+                if (piece.canMove(board, row, col, i, j)) {
+                    validPositions.add(new Point(i, j));
+                }
+            }
+        }
+        boardPanel.setValidPositions(validPositions);
+    }
+
     /**
      * 实现点击交叉点时的选子与走子逻辑：再次点击已选中的棋子则取消选择；未选中棋子或点击另一枚己方棋子时选中该棋子；否则尝试走子。
-     *
+     * 首先游戏开始时selectedRowCol都是NoSelection一个恒为-1的常量，如果我鼠标点到外面去了就什么也不干，
+     * 如果没点到棋子此时row不等于selectedRow（还是-1）,col也是，那clickedPiece就是null，那还是直接return,
+     * 如果点到了，还是不等于，然后selectedRowCol记录下棋盘坐标。
+     * 接着开始走子，我又点了个地方（下一步位置），row col又不等于刚刚selected的了，直接跳到最后尝试走子。然后clear掉，循环。
+     * 
      * @param row 被点击的行
      * @param col 被点击的列
      */
@@ -63,19 +84,23 @@ public class ChessController extends MouseAdapter {
         Piece clickedPiece = board.getPieceAt(row, col);
         if (selectedRow == NO_SELECTION) {
             if (clickedPiece != null) {
-                select(row, col);
+                if (clickedPiece.isRed() == board.getTurn()) {
+                    select(row, col);
+                    highlightValidPositions(clickedPiece, row, col);
+                }
             }
             return;
         }
         Piece selectedPiece = board.getPieceAt(selectedRow, selectedCol);
         if (clickedPiece != null && selectedPiece != null && clickedPiece.isRed() == selectedPiece.isRed()) {
             select(row, col);
+            highlightValidPositions(clickedPiece, row, col);
             return;
         }
         if (board.tryMove(selectedRow, selectedCol, row, col)) {
             boardPanel.syncPieces();
-            clearSelection();
         }
+        clearSelection();// 点别的位置也取消
     }
 
     /**
@@ -97,5 +122,6 @@ public class ChessController extends MouseAdapter {
         selectedRow = -1;
         selectedCol = -1;
         boardPanel.showSelection(NO_SELECTION, NO_SELECTION);
+        boardPanel.setValidPositions(null);
     }
 }

@@ -10,9 +10,14 @@ import app.model.piece.impl.Horse;
 import app.model.piece.impl.Soldier;
 
 /**
- * 维护棋盘状态，并提供走子的校验与执行。每枚棋子存储在一个按（行，列）索引的二维数组中。
+ * 维护棋盘状态，提供走子的校验与执行。每枚棋子存储在一个按（行，列）索引的二维数组中。
  */
 public class Board {
+    private boolean isRedTurn=true;
+    private boolean isGeneralDead=false;
+    public boolean getTurn(){
+        return isRedTurn;
+    }
     // 棋盘尺寸（交叉点数量）
     public static final int ROWS = 10;
     public static final int COLS = 9;
@@ -92,6 +97,33 @@ public class Board {
         return pieces[row][col];
     }
 
+    public boolean isGeneralFacing(){
+        int redRow=-1;int redCol=-1;
+        int blackRow=-1;int blackCol=-1;
+        for (int i=0; i<ROWS; i++) {
+            for (int j=0; j<COLS; j++) {
+                Piece p=pieces[i][j];
+                if(p instanceof General){
+                    if(p.isRed()){
+                        redRow=i;redCol=j;
+                    }else{
+                        blackRow=i;blackCol=j;
+                    }
+                }
+            }
+        }
+        if(redRow==-1|blackRow==-1)isGeneralDead=true;
+        if(redCol==blackCol){
+            for(int i=blackRow+1;i<redRow;i++){
+                if(getPieceAt(i,redCol)!=null)return false;
+            }
+            return true;
+        }
+        return false;
+    }
+    public boolean isGameOver(){
+        return isGeneralDead;
+    }
     /**
      * 校验并在合法时执行一次走子：将走法几何校验委托给棋子，然后更新棋盘数组。
      *
@@ -103,6 +135,7 @@ public class Board {
      */
     public boolean tryMove(int fromRow, int fromCol, int toRow,
                            int toCol) {
+        if(isGameOver())return false;
         if (!isInside(fromRow, fromCol) || !isInside(toRow, toCol)) {
             return false;
         }
@@ -113,15 +146,20 @@ public class Board {
         if (piece == null) {
             return false;
         }
-        // TODO: 加入回合检查，只允许当前一方移动自己的棋子。
+        if(piece.isRed()!=isRedTurn)return false;
         // 己方占用已由 Piece.canMove 内部统一拦截，敌方棋子此处允许吃子。
         if (!piece.canMove(this, fromRow, fromCol, toRow, toCol)) {
             return false;
         }
-        // TODO: 检查走完后己方将帅是否安全。
+        Piece eatenPiece=pieces[toRow][toCol];
         pieces[fromRow][fromCol] = null;
         pieces[toRow][toCol] = piece;
-        // TODO: 仅在成功移动后切换回合，并判断将军、胜负等状态。
+        if(isGeneralFacing()){
+            pieces[fromRow][fromCol] = piece;
+            pieces[toRow][toCol] = eatenPiece;
+            return false;
+        }
+        isRedTurn=!isRedTurn;
         return true;
     }
 }
