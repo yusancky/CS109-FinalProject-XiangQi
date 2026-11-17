@@ -32,12 +32,12 @@ public class ChessController extends MouseAdapter {
     }
 
     /**
-     * 处理鼠标点击事件：忽略非左键点击，将点击位置映射到棋盘交叉点，并委托给 {@link #handleClick(int, int)} 处理。
+     * 处理鼠标按下事件：忽略非左键点击，将点击位置映射到棋盘交叉点，并委托给 {@link #handleClick(int, int)} 处理。
      *
      * @param event 鼠标事件
      */
     @Override
-    public void mouseClicked(MouseEvent event) {
+    public void mousePressed(MouseEvent event) {
         if (!SwingUtilities.isLeftMouseButton(event)) {
             return;
         }
