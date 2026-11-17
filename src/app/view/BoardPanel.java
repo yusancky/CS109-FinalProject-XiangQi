@@ -11,7 +11,6 @@ import java.awt.Graphics2D;
 import java.awt.Point;
 import java.awt.RenderingHints;
 import java.util.ArrayList;
-
 import javax.swing.JComponent;
 import javax.swing.JPanel;
 
@@ -47,8 +46,7 @@ public final class BoardPanel extends JPanel {
     private static final Font RIVER_FONT = new Font(Font.SERIF, Font.BOLD, 23);
     private static final Font PIECE_FONT = new Font(Font.SERIF, Font.BOLD, 28);
     // 单个棋子组件的尺寸；需足够大以容纳其选中圈
-    private static final int PIECE_VIEW_DIAMETER = 2 * (PIECE_RADIUS + SELECTION_RING_PADDING)
-            + (int) SELECTION_RING_WIDTH + 2;
+    private static final int PIECE_VIEW_DIAMETER = 2 * (PIECE_RADIUS + SELECTION_RING_PADDING) + (int) SELECTION_RING_WIDTH + 2;
     private final Board board;
     private int highlightedRow = -1;
     private int highlightedCol = -1;
@@ -63,8 +61,7 @@ public final class BoardPanel extends JPanel {
         this.board = board;
         setBackground(BOARD_BACKGROUND);
         setLayout(null);
-        setPreferredSize(
-                new Dimension(MARGIN * 2 + CELL_SIZE * (Board.COLS - 1), MARGIN * 2 + CELL_SIZE * (Board.ROWS - 1)));
+        setPreferredSize(new Dimension(MARGIN * 2 + CELL_SIZE * (Board.COLS - 1), MARGIN * 2 + CELL_SIZE * (Board.ROWS - 1)));
         syncPieces();
     }
 
@@ -130,8 +127,7 @@ public final class BoardPanel extends JPanel {
                 PieceView view = new PieceView(piece);
                 int centerX = screenX(col);
                 int centerY = screenY(row);
-                view.setBounds(centerX - PIECE_VIEW_DIAMETER / 2, centerY - PIECE_VIEW_DIAMETER / 2,
-                        PIECE_VIEW_DIAMETER, PIECE_VIEW_DIAMETER);
+                view.setBounds(centerX - PIECE_VIEW_DIAMETER / 2, centerY - PIECE_VIEW_DIAMETER / 2, PIECE_VIEW_DIAMETER, PIECE_VIEW_DIAMETER);
                 if (row == highlightedRow && col == highlightedCol) {
                     view.setSelected(true);
                 }
@@ -144,6 +140,7 @@ public final class BoardPanel extends JPanel {
     }
 
     private ArrayList<Point> currentValidPositions = new ArrayList<>();
+
     public void setValidPositions(ArrayList<Point> positions) {
         this.currentValidPositions = positions;
         repaint();
@@ -166,7 +163,8 @@ public final class BoardPanel extends JPanel {
                 int x = screenX(point.y);
                 int y = screenY(point.x);
                 int radius = 5;
-                g.fillOval(x - radius, y - radius, radius * 2, radius * 2);
+                g.fillOval(x - radius, y - radius, radius * 2,
+                        radius * 2);
             }
         }
         g.dispose();

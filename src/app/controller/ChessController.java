@@ -4,7 +4,6 @@ import java.awt.Point;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.util.ArrayList;
-
 import javax.swing.SwingUtilities;
 
 import app.model.Board;
@@ -72,7 +71,7 @@ public class ChessController extends MouseAdapter {
      * 如果没点到棋子此时row不等于selectedRow（还是-1）,col也是，那clickedPiece就是null，那还是直接return,
      * 如果点到了，还是不等于，然后selectedRowCol记录下棋盘坐标。
      * 接着开始走子，我又点了个地方（下一步位置），row col又不等于刚刚selected的了，直接跳到最后尝试走子。然后clear掉，循环。
-     * 
+     *
      * @param row 被点击的行
      * @param col 被点击的列
      */
@@ -100,7 +99,7 @@ public class ChessController extends MouseAdapter {
         if (board.tryMove(selectedRow, selectedCol, row, col)) {
             boardPanel.syncPieces();
         }
-        clearSelection();// 点别的位置也取消
+        clearSelection(); // 点别的位置也取消
     }
 
     /**
