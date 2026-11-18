@@ -120,12 +120,14 @@ public class Board {
      * @param applyMove 是否按走子后的局面判断；为 false 时忽略起点终点，按当前局面判断
      * @return 两将是否照面
      */
-    private boolean generalsFace(int fromRow, int fromCol, int toRow, int toCol, boolean applyMove) {
+    private boolean generalsFace(int fromRow, int fromCol, int toRow,
+            int toCol, boolean applyMove) {
         int redRow = -1;
         int redCol = -1;
         for (int row = RED_PALACE_ROW_MIN; row <= RED_PALACE_ROW_MAX; row++) {
             for (int col = PALACE_COL_MIN; col <= PALACE_COL_MAX; col++) {
-                Piece p = pieceForCheck(row, col, fromRow, fromCol, toRow, toCol, applyMove);
+                Piece p = pieceForCheck(row, col, fromRow, fromCol, toRow, toCol,
+                        applyMove);
                 if (p instanceof General && p.isRed()) {
                     redRow = row;
                     redCol = col;
@@ -136,7 +138,8 @@ public class Board {
             return false;
         }
         for (int row = redRow - 1; row >= 0; row--) {
-            Piece p = pieceForCheck(row, redCol, fromRow, fromCol, toRow, toCol, applyMove);
+            Piece p = pieceForCheck(row, redCol, fromRow, fromCol, toRow, toCol,
+                    applyMove);
             if (p == null) {
                 continue;
             }
@@ -148,7 +151,14 @@ public class Board {
     /**
      * 返回校验时指定格子上的“逻辑棋子”：applyMove 为 true 时按走子后的状态看待，否则按当前状态。
      */
-    private Piece pieceForCheck(int row, int col, int fromRow, int fromCol, int toRow, int toCol, boolean applyMove) {
+    private Piece pieceForCheck(
+            int row,
+            int col,
+            int fromRow,
+            int fromCol,
+            int toRow,
+            int toCol,
+            boolean applyMove) {
         if (applyMove) {
             if (row == fromRow && col == fromCol) {
                 return null;
@@ -173,7 +183,8 @@ public class Board {
      * @param toCol   终点列
      * @return 该走法在真实执行时是否会被接受
      */
-    public boolean isLegalMove(int fromRow, int fromCol, int toRow, int toCol) {
+    public boolean isLegalMove(int fromRow, int fromCol, int toRow,
+            int toCol) {
         if (isGameOver()) {
             return false;
         }

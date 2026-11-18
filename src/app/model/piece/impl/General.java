@@ -37,7 +37,6 @@ public class General extends Piece {
         if (toCol < Board.PALACE_COL_MIN || toCol > Board.PALACE_COL_MAX) {
             return false;
         }
-        return toRow >= (isRed() ? Board.RED_PALACE_ROW_MIN : Board.BLACK_PALACE_ROW_MIN)
-                && toRow <= (isRed() ? Board.RED_PALACE_ROW_MAX : Board.BLACK_PALACE_ROW_MAX);
+        return toRow >= (isRed() ? Board.RED_PALACE_ROW_MIN : Board.BLACK_PALACE_ROW_MIN) && toRow <= (isRed() ? Board.RED_PALACE_ROW_MAX : Board.BLACK_PALACE_ROW_MAX);
     }
 }
