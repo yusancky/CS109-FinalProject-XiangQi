@@ -23,6 +23,13 @@ public class Board {
     // 棋盘尺寸（交叉点数量）
     public static final int ROWS = 10;
     public static final int COLS = 9;
+    // 九宫边界
+    public static final int PALACE_COL_MIN = 3;
+    public static final int PALACE_COL_MAX = 5;
+    public static final int RED_PALACE_ROW_MIN = 7;
+    public static final int RED_PALACE_ROW_MAX = 9;
+    public static final int BLACK_PALACE_ROW_MIN = 0;
+    public static final int BLACK_PALACE_ROW_MAX = 2;
     // 棋子存储，按 [行][列] 索引
     private final Piece[][] pieces = new Piece[ROWS][COLS];
 
@@ -99,37 +106,62 @@ public class Board {
         return pieces[row][col];
     }
 
+    /**
+     * 判断当前局面是否出现两将照面。将帅被吃由 {@link #isGameOver()} 跟踪，本方法只做几何判断。
+     */
     public boolean isGeneralFacing() {
+        return generalsFace(-1, -1, -1, -1, false);
+    }
+
+    /**
+     * 判断在给定走子逻辑应用后，两将是否照面；不修改棋盘。红将必在己方九宫，找到它后沿同列向上，
+     * 遇到的第一个棋子若是黑将则说明照面，否则被挡住或已到棋盘上边界。
+     *
+     * @param fromRow   走子起点行
+     * @param fromCol   走子起点列
+     * @param toRow     走子终点行
+     * @param toCol     走子终点列
+     * @param applyMove 是否按走子后的局面判断；为 false 时忽略起点终点，按当前局面判断
+     * @return 两将是否照面
+     */
+    private boolean generalsFace(int fromRow, int fromCol, int toRow, int toCol, boolean applyMove) {
         int redRow = -1;
         int redCol = -1;
-        int blackRow = -1;
-        int blackCol = -1;
-        for (int i = 0; i < ROWS; i++) {
-            for (int j = 0; j < COLS; j++) {
-                Piece p = pieces[i][j];
-                if (p instanceof General) {
-                    if (p.isRed()) {
-                        redRow = i;
-                        redCol = j;
-                    } else {
-                        blackRow = i;
-                        blackCol = j;
-                    }
+        for (int row = RED_PALACE_ROW_MIN; row <= RED_PALACE_ROW_MAX; row++) {
+            for (int col = PALACE_COL_MIN; col <= PALACE_COL_MAX; col++) {
+                Piece p = pieceForCheck(row, col, fromRow, fromCol, toRow, toCol, applyMove);
+                if (p instanceof General && p.isRed()) {
+                    redRow = row;
+                    redCol = col;
                 }
             }
         }
-        if (redRow == -1 | blackRow == -1) {
-            isGeneralDead = true;
+        if (redRow == -1) {
+            return false;
         }
-        if (redCol == blackCol) {
-            for (int i = blackRow + 1; i < redRow; i++) {
-                if (getPieceAt(i, redCol) != null) {
-                    return false;
-                }
+        for (int row = redRow - 1; row >= 0; row--) {
+            Piece p = pieceForCheck(row, redCol, fromRow, fromCol, toRow, toCol, applyMove);
+            if (p == null) {
+                continue;
             }
-            return true;
+            return p instanceof General && !p.isRed();
         }
         return false;
+    }
+
+    /**
+     * 返回校验时指定格子上的“逻辑棋子”：applyMove 为 true 时按走子后的状态看待，否则按当前状态。
+     */
+    private Piece pieceForCheck(int row, int col, int fromRow, int fromCol, int toRow, int toCol, boolean applyMove) {
+        if (applyMove) {
+            if (row == fromRow && col == fromCol) {
+                return null;
+            }
+            if (row == toRow && col == toCol) {
+                return pieces[fromRow][fromCol];
+            }
+        }
+        return pieces[row][col];
     }
 
     public boolean isGameOver() {
@@ -137,16 +169,15 @@ public class Board {
     }
 
     /**
-     * 校验并在合法时执行一次走子：将走法几何校验委托给棋子，然后更新棋盘数组。
+     * 判断一次走法是否完整合法。这是高亮提示与实际执行共用的唯一规则入口，不修改棋盘。
      *
      * @param fromRow 起点行
      * @param fromCol 起点列
      * @param toRow   终点行
      * @param toCol   终点列
-     * @return 若走子已执行则返回 true
+     * @return 该走法在真实执行时是否会被接受
      */
-    public boolean tryMove(int fromRow, int fromCol, int toRow,
-                           int toCol) {
+    public boolean isLegalMove(int fromRow, int fromCol, int toRow, int toCol) {
         if (isGameOver()) {
             return false;
         }
@@ -167,13 +198,29 @@ public class Board {
         if (!piece.canMove(this, fromRow, fromCol, toRow, toCol)) {
             return false;
         }
+        return !generalsFace(fromRow, fromCol, toRow, toCol, true);
+    }
+
+    /**
+     * 校验并在合法时执行一次走子：复用 {@link #isLegalMove} 完成全部规则判断，然后更新棋盘数组。
+     *
+     * @param fromRow 起点行
+     * @param fromCol 起点列
+     * @param toRow   终点行
+     * @param toCol   终点列
+     * @return 若走子已执行则返回 true
+     */
+    public boolean tryMove(int fromRow, int fromCol, int toRow,
+                           int toCol) {
+        if (!isLegalMove(fromRow, fromCol, toRow, toCol)) {
+            return false;
+        }
+        Piece piece = pieces[fromRow][fromCol];
         Piece eatenPiece = pieces[toRow][toCol];
         pieces[fromRow][fromCol] = null;
         pieces[toRow][toCol] = piece;
-        if (isGeneralFacing()) {
-            pieces[fromRow][fromCol] = piece;
-            pieces[toRow][toCol] = eatenPiece;
-            return false;
+        if (eatenPiece instanceof General) {
+            isGeneralDead = true;
         }
         isRedTurn = !isRedTurn;
         return true;

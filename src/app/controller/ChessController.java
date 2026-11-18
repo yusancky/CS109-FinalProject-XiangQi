@@ -53,11 +53,14 @@ public class ChessController extends MouseAdapter {
         }
     }
 
-    private void highlightValidPositions(Piece piece, int row, int col) {
+    /**
+     * 计算当前选中棋子的全部可执行落点。与执行共用 {@link Board#isLegalMove}，保证高亮点与实际接受的走法一致。
+     */
+    private void highlightValidPositions(int row, int col) {
         ArrayList<Point> validPositions = new ArrayList<Point>();
         for (int i = 0; i < Board.ROWS; i++) {
             for (int j = 0; j < Board.COLS; j++) {
-                if (piece.canMove(board, row, col, i, j)) {
+                if (board.isLegalMove(row, col, i, j)) {
                     validPositions.add(new Point(i, j));
                 }
             }
@@ -85,7 +88,7 @@ public class ChessController extends MouseAdapter {
             if (clickedPiece != null) {
                 if (clickedPiece.isRed() == board.getTurn()) {
                     select(row, col);
-                    highlightValidPositions(clickedPiece, row, col);
+                    highlightValidPositions(row, col);
                 }
             }
             return;
@@ -93,7 +96,7 @@ public class ChessController extends MouseAdapter {
         Piece selectedPiece = board.getPieceAt(selectedRow, selectedCol);
         if (clickedPiece != null && selectedPiece != null && clickedPiece.isRed() == selectedPiece.isRed()) {
             select(row, col);
-            highlightValidPositions(clickedPiece, row, col);
+            highlightValidPositions(row, col);
             return;
         }
         if (board.tryMove(selectedRow, selectedCol, row, col)) {
