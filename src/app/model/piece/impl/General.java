@@ -7,14 +7,6 @@ import app.model.piece.Piece;
  * 帥。每次平走一格，且必须停留在己方九宫内。
  */
 public class General extends Piece {
-    // 九宫边界
-    private static final int PALACE_COL_MIN = 3;
-    private static final int PALACE_COL_MAX = 5;
-    private static final int RED_PALACE_ROW_MIN = 7;
-    private static final int RED_PALACE_ROW_MAX = 9;
-    private static final int BLACK_PALACE_ROW_MIN = 0;
-    private static final int BLACK_PALACE_ROW_MAX = 2;
-
     /**
      * 创建一个帥（將）。
      *
@@ -42,9 +34,9 @@ public class General extends Piece {
         if (dRow + dCol != 1) {
             return false;
         }
-        if (toCol < PALACE_COL_MIN || toCol > PALACE_COL_MAX) {
+        if (toCol < Board.PALACE_COL_MIN || toCol > Board.PALACE_COL_MAX) {
             return false;
         }
-        return toRow >= (isRed() ? RED_PALACE_ROW_MIN : BLACK_PALACE_ROW_MIN) && toRow <= (isRed() ? RED_PALACE_ROW_MAX : BLACK_PALACE_ROW_MAX);
+        return toRow >= (isRed() ? Board.RED_PALACE_ROW_MIN : Board.BLACK_PALACE_ROW_MIN) && toRow <= (isRed() ? Board.RED_PALACE_ROW_MAX : Board.BLACK_PALACE_ROW_MAX);
     }
 }

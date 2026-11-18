@@ -10,6 +10,7 @@ import java.awt.Graphics;
 import java.awt.Graphics2D;
 import java.awt.Point;
 import java.awt.RenderingHints;
+import java.util.ArrayList;
 import javax.swing.JComponent;
 import javax.swing.JPanel;
 
@@ -138,6 +139,13 @@ public final class BoardPanel extends JPanel {
         repaint();
     }
 
+    private ArrayList<Point> currentValidPositions = new ArrayList<>();
+
+    public void setValidPositions(ArrayList<Point> positions) {
+        this.currentValidPositions = positions;
+        repaint();
+    }
+
     /**
      * 绘制棋盘背景（网格、九宫斜线、河界文字）。棋子组件随后由 Swing 作为子组件绘制。
      *
@@ -149,6 +157,30 @@ public final class BoardPanel extends JPanel {
         Graphics2D g = (Graphics2D) graphics.create();
         g.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
         drawBoard(g);
+        g.dispose();
+    }
+
+    /**
+     * 在棋子组件之上绘制合法落点标记，避免吃子点被敌方棋子遮住。
+     *
+     * @param graphics 用于绘制的图形上下文
+     */
+    @Override
+    protected void paintChildren(Graphics graphics) {
+        super.paintChildren(graphics);
+        if (currentValidPositions == null || currentValidPositions.isEmpty()) {
+            return;
+        }
+        Graphics2D g = (Graphics2D) graphics.create();
+        g.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+        g.setColor(SELECTION_HIGHLIGHT);
+        for (Point point : currentValidPositions) {
+            int x = screenX(point.y);
+            int y = screenY(point.x);
+            int radius = 5;
+            g.fillOval(x - radius, y - radius, radius * 2,
+                    radius * 2);
+        }
         g.dispose();
     }
 
