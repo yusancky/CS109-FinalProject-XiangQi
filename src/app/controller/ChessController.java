@@ -86,7 +86,7 @@ public class ChessController extends MouseAdapter {
         Piece clickedPiece = board.getPieceAt(row, col);
         if (selectedRow == NO_SELECTION) {
             if (clickedPiece != null) {
-                if (clickedPiece.isRed() == board.getTurn()) {
+                if (clickedPiece.isRed() == board.isRedTurn) {
                     select(row, col);
                     highlightValidPositions(row, col);
                 }

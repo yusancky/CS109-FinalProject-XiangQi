@@ -13,12 +13,8 @@ import app.model.piece.impl.Soldier;
  * 维护棋盘状态，提供走子的校验与执行。每枚棋子存储在一个按（行，列）索引的二维数组中。
  */
 public class Board {
-    private boolean isRedTurn = true;
+    public boolean isRedTurn = true;
     private boolean isGeneralDead = false;
-
-    public boolean getTurn() {
-        return isRedTurn;
-    }
 
     // 棋盘尺寸（交叉点数量）
     public static final int ROWS = 10;
