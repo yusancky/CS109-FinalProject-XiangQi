@@ -178,7 +178,8 @@ public final class BoardPanel extends JPanel {
             int x = screenX(point.y);
             int y = screenY(point.x);
             int radius = 5;
-            g.fillOval(x - radius, y - radius, radius * 2, radius * 2);
+            g.fillOval(x - radius, y - radius, radius * 2,
+                    radius * 2);
         }
         g.dispose();
     }
