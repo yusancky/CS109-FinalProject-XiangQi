@@ -157,15 +157,28 @@ public final class BoardPanel extends JPanel {
         Graphics2D g = (Graphics2D) graphics.create();
         g.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
         drawBoard(g);
-        if (currentValidPositions != null && !currentValidPositions.isEmpty()) {
-            g.setColor(SELECTION_HIGHLIGHT);
-            for (Point point : currentValidPositions) {
-                int x = screenX(point.y);
-                int y = screenY(point.x);
-                int radius = 5;
-                g.fillOval(x - radius, y - radius, radius * 2,
-                        radius * 2);
-            }
+        g.dispose();
+    }
+
+    /**
+     * 在棋子组件之上绘制合法落点标记，避免吃子点被敌方棋子遮住。
+     *
+     * @param graphics 用于绘制的图形上下文
+     */
+    @Override
+    protected void paintChildren(Graphics graphics) {
+        super.paintChildren(graphics);
+        if (currentValidPositions == null || currentValidPositions.isEmpty()) {
+            return;
+        }
+        Graphics2D g = (Graphics2D) graphics.create();
+        g.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+        g.setColor(SELECTION_HIGHLIGHT);
+        for (Point point : currentValidPositions) {
+            int x = screenX(point.y);
+            int y = screenY(point.x);
+            int radius = 5;
+            g.fillOval(x - radius, y - radius, radius * 2, radius * 2);
         }
         g.dispose();
     }
