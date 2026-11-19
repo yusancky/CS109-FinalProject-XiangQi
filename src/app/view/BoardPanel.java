@@ -43,8 +43,8 @@ public final class BoardPanel extends Pane {
 
     private final Board board;
     private final Canvas canvas;
-    private int highlightedRow = app.model.Board.NO_SELECTION;
-    private int highlightedCol = app.model.Board.NO_SELECTION;
+    private int highlightedRow = Board.NO_SELECTION;
+    private int highlightedCol = Board.NO_SELECTION;
 
     /**
      * 为给定棋盘创建面板，并绘制初始棋盘。
@@ -123,8 +123,8 @@ public final class BoardPanel extends Pane {
         g.setFill(SELECTION_HIGHLIGHT);
         for (Point point : currentValidPositions) {
             int radius = 5;
-            g.fillOval(screenX(point.y) - radius, screenY(point.x) - radius,
-                    radius * 2, radius * 2);
+            g.fillOval(screenX(point.y) - radius, screenY(point.x) - radius, radius * 2,
+                    radius * 2);
         }
     }
 
@@ -169,7 +169,8 @@ public final class BoardPanel extends Pane {
      */
     private void drawGridLine(GraphicsContext g, int fromRow, int fromCol,
             int toRow, int toCol) {
-        g.strokeLine(screenX(fromCol), screenY(fromRow), screenX(toCol), screenY(toRow));
+        g.strokeLine(screenX(fromCol), screenY(fromRow), screenX(toCol),
+                screenY(toRow));
     }
 
     /**
@@ -190,15 +191,16 @@ public final class BoardPanel extends Pane {
                     int radius = PIECE_RADIUS + SELECTION_RING_PADDING;
                     g.setStroke(SELECTION_HIGHLIGHT);
                     g.setLineWidth(SELECTION_RING_WIDTH);
-                    g.strokeOval(cx - radius, cy - radius, radius * 2, radius * 2);
+                    g.strokeOval(cx - radius, cy - radius, radius * 2,
+                            radius * 2);
                 }
                 g.setFill(PIECE_FACE);
-                g.fillOval(cx - PIECE_RADIUS, cy - PIECE_RADIUS,
-                        PIECE_RADIUS * 2, PIECE_RADIUS * 2);
+                g.fillOval(cx - PIECE_RADIUS, cy - PIECE_RADIUS, PIECE_RADIUS * 2,
+                        PIECE_RADIUS * 2);
                 g.setStroke(PIECE_BORDER);
                 g.setLineWidth(PIECE_BORDER_WIDTH);
-                g.strokeOval(cx - PIECE_RADIUS, cy - PIECE_RADIUS,
-                        PIECE_RADIUS * 2, PIECE_RADIUS * 2);
+                g.strokeOval(cx - PIECE_RADIUS, cy - PIECE_RADIUS, PIECE_RADIUS * 2,
+                        PIECE_RADIUS * 2);
                 g.setFill(piece.isRed() ? RED_PIECE_TEXT : BLACK_PIECE_TEXT);
                 g.setFont(PIECE_FONT);
                 drawCenteredText(g, piece.getName(), cx, cy);
@@ -214,7 +216,8 @@ public final class BoardPanel extends Pane {
      * @param x    水平中心的像素坐标
      * @param y    垂直中心的像素坐标
      */
-    private static void drawCenteredText(GraphicsContext g, String text, double x, double y) {
+    private static void drawCenteredText(GraphicsContext g, String text, double x,
+            double y) {
         double fontSize = g.getFont().getSize();
         double width = text.length() * fontSize;
         g.fillText(text, x - width / 2, y + fontSize / 3);

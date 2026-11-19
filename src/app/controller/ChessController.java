@@ -17,8 +17,8 @@ public class ChessController implements EventHandler<MouseEvent> {
     // 未选中任何棋子时使用的哨兵值
     private final Board board;
     private final BoardPanel boardPanel;
-    private int selectedRow = app.model.Board.NO_SELECTION;
-    private int selectedCol = app.model.Board.NO_SELECTION;
+    private int selectedRow = Board.NO_SELECTION;
+    private int selectedCol = Board.NO_SELECTION;
 
     /**
      * 创建一个绑定到指定棋盘与视图的控制器。
@@ -87,7 +87,7 @@ public class ChessController implements EventHandler<MouseEvent> {
         Piece clickedPiece = board.getPieceAt(row, col);
 
         // 尚未选中棋子：只有当前回合方的棋子可以被选中
-        if (selectedRow == app.model.Board.NO_SELECTION) {
+        if (selectedRow == Board.NO_SELECTION) {
             if (clickedPiece != null) {
                 if (clickedPiece.isRed() == board.isRedTurn) {
                     select(row, col);
@@ -126,9 +126,9 @@ public class ChessController implements EventHandler<MouseEvent> {
      * 清除当前选择，并通知视图移除选中高亮与落点标记。
      */
     private void clearSelection() {
-        selectedRow = app.model.Board.NO_SELECTION;
-        selectedCol = app.model.Board.NO_SELECTION;
-        boardPanel.showSelection(app.model.Board.NO_SELECTION, app.model.Board.NO_SELECTION);
+        selectedRow = Board.NO_SELECTION;
+        selectedCol = Board.NO_SELECTION;
+        boardPanel.showSelection(Board.NO_SELECTION, Board.NO_SELECTION);
         boardPanel.setValidPositions(null);
     }
 }

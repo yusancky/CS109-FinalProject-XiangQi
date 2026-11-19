@@ -42,8 +42,7 @@ public final class LandingFrame extends Stage {
         VBox root = new VBox(24, title, startButton);
         root.setAlignment(Pos.CENTER);
         root.setPadding(new Insets(20));
-        root.setBackground(new Background(new BackgroundFill(
-                BoardPanel.BOARD_BACKGROUND, CornerRadii.EMPTY, Insets.EMPTY)));
+        root.setBackground(new Background(new BackgroundFill(BoardPanel.BOARD_BACKGROUND, CornerRadii.EMPTY, Insets.EMPTY)));
         setScene(new Scene(root, 600, 400));
     }
 }

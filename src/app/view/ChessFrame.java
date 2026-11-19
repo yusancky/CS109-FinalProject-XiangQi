@@ -25,8 +25,7 @@ public final class ChessFrame extends Stage {
         setTitle("中国象棋");
         boardPanel = new BoardPanel(board);
         StackPane root = new StackPane(boardPanel);
-        root.setBackground(new Background(new BackgroundFill(
-                BoardPanel.BOARD_BACKGROUND, CornerRadii.EMPTY, Insets.EMPTY)));
+        root.setBackground(new Background(new BackgroundFill(BoardPanel.BOARD_BACKGROUND, CornerRadii.EMPTY, Insets.EMPTY)));
         setScene(new Scene(root, FRAME_SIZE, FRAME_SIZE));
         setResizable(false);
         centerOnScreen();
