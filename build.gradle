@@ -1,12 +1,22 @@
 plugins {
     id 'java'
     id 'application'
+    id 'org.openjfx.javafxplugin' version '0.1.0'
+}
+
+repositories {
+    mavenCentral()
 }
 
 java {
     toolchain {
         languageVersion = JavaLanguageVersion.of(25)
     }
+}
+
+javafx {
+    version = '25.0.5'
+    modules = ['javafx.controls', 'javafx.fxml']
 }
 
 sourceSets {
@@ -16,12 +26,22 @@ sourceSets {
 }
 
 dependencies {
+    implementation 'org.controlsfx:controlsfx:11.2.7'
 }
 
 application {
-    mainClass = 'Main'
+    mainClass = 'app.Main'
 }
 
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'
+}
+
+tasks.register('prepareJavafxLibs', Copy) {
+    from configurations.runtimeClasspath.filter { it.name.startsWith('javafx-') }
+    into layout.buildDirectory.dir('javafx-libs')
+}
+
+tasks.named('build') {
+    dependsOn tasks.named('prepareJavafxLibs')
 }

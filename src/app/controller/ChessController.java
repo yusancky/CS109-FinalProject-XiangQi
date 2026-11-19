@@ -1,31 +1,30 @@
 package app.controller;
 
 import java.awt.Point;
-import java.awt.event.MouseAdapter;
-import java.awt.event.MouseEvent;
 import java.util.ArrayList;
-import javax.swing.SwingUtilities;
 
 import app.model.Board;
 import app.model.piece.Piece;
 import app.view.BoardPanel;
+import javafx.event.EventHandler;
+import javafx.scene.input.MouseButton;
+import javafx.scene.input.MouseEvent;
 
 /**
  * 将棋盘上的鼠标点击转换为选子与走子操作。记录当前选中的棋子，并请求棋盘对走子进行校验与执行。
  */
-public class ChessController extends MouseAdapter {
+public class ChessController implements EventHandler<MouseEvent> {
     // 未选中任何棋子时使用的哨兵值
-    private static final int NO_SELECTION = -1;
     private final Board board;
     private final BoardPanel boardPanel;
-    private int selectedRow = NO_SELECTION;
-    private int selectedCol = NO_SELECTION;
+    private int selectedRow = app.model.Board.NO_SELECTION;
+    private int selectedCol = app.model.Board.NO_SELECTION;
 
     /**
      * 创建一个绑定到指定棋盘与视图的控制器。
      *
      * @param board      棋盘模型
-     * @param boardPanel 用于命中测试与渲染的棋盘视图
+     * @param boardPanel 用于命中测试与重绘的棋盘视图
      */
     public ChessController(Board board, BoardPanel boardPanel) {
         this.board = board;
@@ -38,8 +37,8 @@ public class ChessController extends MouseAdapter {
      * @param event 鼠标事件
      */
     @Override
-    public void mousePressed(MouseEvent event) {
-        if (!SwingUtilities.isLeftMouseButton(event)) {
+    public void handle(MouseEvent event) {
+        if (event.getButton() != MouseButton.PRIMARY) {
             return;
         }
         if (board.isGameOver()) {
@@ -88,7 +87,7 @@ public class ChessController extends MouseAdapter {
         Piece clickedPiece = board.getPieceAt(row, col);
 
         // 尚未选中棋子：只有当前回合方的棋子可以被选中
-        if (selectedRow == NO_SELECTION) {
+        if (selectedRow == app.model.Board.NO_SELECTION) {
             if (clickedPiece != null) {
                 if (clickedPiece.isRed() == board.isRedTurn) {
                     select(row, col);
@@ -104,11 +103,10 @@ public class ChessController extends MouseAdapter {
             return;
         }
 
-        // 其他情况视为尝试走子，成功后刷新棋子视图
         if (board.tryMove(selectedRow, selectedCol, row, col)) {
             boardPanel.syncPieces();
         }
-        clearSelection(); // 点击其他位置也清除选择
+        clearSelection();
     }
 
     /**
@@ -128,9 +126,9 @@ public class ChessController extends MouseAdapter {
      * 清除当前选择，并通知视图移除选中高亮与落点标记。
      */
     private void clearSelection() {
-        selectedRow = -1;
-        selectedCol = -1;
-        boardPanel.showSelection(NO_SELECTION, NO_SELECTION);
+        selectedRow = app.model.Board.NO_SELECTION;
+        selectedCol = app.model.Board.NO_SELECTION;
+        boardPanel.showSelection(app.model.Board.NO_SELECTION, app.model.Board.NO_SELECTION);
         boardPanel.setValidPositions(null);
     }
 }
