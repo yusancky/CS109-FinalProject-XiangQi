@@ -45,3 +45,11 @@ tasks.register('prepareJavafxLibs', Copy) {
 tasks.named('build') {
     dependsOn tasks.named('prepareJavafxLibs')
 }
+
+tasks.register('writeRuntimeClasspath') {
+    doLast {
+        def outputFile = layout.buildDirectory.file('runtime-classpath.txt').get().asFile
+        outputFile.parentFile.mkdirs()
+        outputFile.text = sourceSets.main.runtimeClasspath.asPath
+    }
+}

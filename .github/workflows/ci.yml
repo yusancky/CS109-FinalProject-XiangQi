@@ -39,6 +39,8 @@ jobs:
       - name: Format Java sources
         shell: bash
         run: |
+          ./gradlew writeRuntimeClasspath --no-daemon -q
+          JAVAC_CLASSPATH="$(cat build/runtime-classpath.txt)"
           mapfile -d '' SOURCES < <(git ls-files -z -- '*.java')
           if [ "${#SOURCES[@]}" -eq 0 ]; then
             echo "::error::No Java source files found."
@@ -53,6 +55,7 @@ jobs:
             --add-exports jdk.compiler/com.sun.tools.javac.tree=ALL-UNNAMED \
             --add-exports jdk.compiler/com.sun.tools.javac.util=ALL-UNNAMED \
             -jar "$RUNNER_TEMP/jfmt.jar" \
+            --class-path "$JAVAC_CLASSPATH" \
             "${SOURCES[@]}"
       - name: Build
         shell: bash
