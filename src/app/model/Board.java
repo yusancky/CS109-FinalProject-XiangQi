@@ -19,6 +19,7 @@ public class Board {
     // 棋盘尺寸（交叉点数量）
     public static final int ROWS = 10;
     public static final int COLS = 9;
+
     // 九宫边界
     public static final int PALACE_COL_MIN = 3;
     public static final int PALACE_COL_MAX = 5;
@@ -26,6 +27,9 @@ public class Board {
     public static final int RED_PALACE_ROW_MAX = 9;
     public static final int BLACK_PALACE_ROW_MIN = 0;
     public static final int BLACK_PALACE_ROW_MAX = 2;
+
+    public static final int NO_SELECTION = -1;
+
     // 棋子存储，按 [行][列] 索引
     private final Piece[][] pieces = new Piece[ROWS][COLS];
 
@@ -106,7 +110,7 @@ public class Board {
      * 判断当前局面是否出现两将照面。将帅被吃由 {@link #isGameOver()} 跟踪，本方法只做几何判断。
      */
     public boolean isGeneralFacing() {
-        return generalsFace(-1, -1, -1, -1, false);
+        return generalsFace(NO_SELECTION, NO_SELECTION, NO_SELECTION, NO_SELECTION, false);
     }
 
     /**
@@ -122,8 +126,8 @@ public class Board {
      */
     private boolean generalsFace(int fromRow, int fromCol, int toRow,
             int toCol, boolean applyMove) {
-        int redRow = -1;
-        int redCol = -1;
+        int redRow = NO_SELECTION;
+        int redCol = NO_SELECTION;
         for (int row = RED_PALACE_ROW_MIN; row <= RED_PALACE_ROW_MAX; row++) {
             for (int col = PALACE_COL_MIN; col <= PALACE_COL_MAX; col++) {
                 Piece p = pieceForCheck(row, col, fromRow, fromCol, toRow, toCol,
@@ -134,7 +138,7 @@ public class Board {
                 }
             }
         }
-        if (redRow == -1) {
+        if (redRow == NO_SELECTION) {
             return false;
         }
         for (int row = redRow - 1; row >= 0; row--) {

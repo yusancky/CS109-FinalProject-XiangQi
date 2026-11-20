@@ -1,49 +1,48 @@
 package app.view;
 
-import java.awt.BorderLayout;
-import java.awt.Font;
-import java.awt.event.ActionEvent;
-import javax.swing.JButton;
-import javax.swing.JFrame;
-import javax.swing.JLabel;
-import javax.swing.JPanel;
-import javax.swing.SwingConstants;
+import javafx.geometry.Insets;
+import javafx.geometry.Pos;
+import javafx.scene.Scene;
+import javafx.scene.control.Button;
+import javafx.scene.control.Label;
+import javafx.scene.layout.Background;
+import javafx.scene.layout.BackgroundFill;
+import javafx.scene.layout.CornerRadii;
+import javafx.scene.layout.VBox;
+import javafx.scene.text.Font;
+import javafx.scene.text.FontWeight;
+import javafx.stage.Stage;
 
 /**
  * 启动着陆页。显示“中国象棋”标题与“快速开始”按钮；点击“快速开始”按钮后，关闭着陆页，进入对局。
  */
-public final class LandingFrame extends JFrame {
+public final class LandingFrame extends Stage {
     /**
      * 创建着陆页窗口。
      *
      * @param onStart 点击“快速开始”后的回调
      */
     public LandingFrame(Runnable onStart) {
-        super("中国象棋");
-        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        setSize(600, 400);
+        setTitle("中国象棋");
+        setWidth(600);
+        setHeight(400);
         setResizable(false);
-        setLocationRelativeTo(null);
+        centerOnScreen();
 
-        JPanel root = new JPanel(new BorderLayout());
-        root.setBackground(BoardPanel.BOARD_BACKGROUND);
+        Label title = new Label("中国象棋");
+        title.setFont(Font.font("Serif", FontWeight.BOLD, 48));
 
-        JLabel title = new JLabel("中国象棋", SwingConstants.CENTER);
-        title.setFont(new Font("Serif", Font.BOLD, 48));
-        root.add(title, BorderLayout.CENTER);
-
-        JButton startButton = new JButton("快速开始");
-        startButton.setFont(new Font("SansSerif", Font.PLAIN, 24));
-        startButton.addActionListener((ActionEvent e) -> {
-            dispose();
+        Button startButton = new Button("快速开始");
+        startButton.setFont(Font.font("SansSerif", 24));
+        startButton.setOnAction(event -> {
+            close();
             onStart.run();
         });
 
-        JPanel buttonPanel = new JPanel();
-        buttonPanel.setOpaque(false);
-        buttonPanel.add(startButton);
-        root.add(buttonPanel, BorderLayout.SOUTH);
-
-        setContentPane(root);
+        VBox root = new VBox(24, title, startButton);
+        root.setAlignment(Pos.CENTER);
+        root.setPadding(new Insets(20));
+        root.setBackground(new Background(new BackgroundFill(BoardPanel.BOARD_BACKGROUND, CornerRadii.EMPTY, Insets.EMPTY)));
+        setScene(new Scene(root, 600, 400));
     }
 }

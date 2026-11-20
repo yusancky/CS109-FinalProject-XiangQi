@@ -1,15 +1,18 @@
 package app.view;
 
-import javax.swing.JFrame;
-
 import app.model.Board;
+import javafx.geometry.Insets;
+import javafx.scene.Scene;
+import javafx.scene.layout.Background;
+import javafx.scene.layout.BackgroundFill;
+import javafx.scene.layout.CornerRadii;
+import javafx.scene.layout.StackPane;
+import javafx.stage.Stage;
 
 /**
- * 应用程序窗口。它将 {@link BoardPanel} 作为内容面板托管。
+ * 应用程序窗口。它将 {@link BoardPanel} 作为内容托管。
  */
-public final class ChessFrame extends JFrame {
-    private static final long serialVersionUID = 1L;
-    // 窗口尺寸（宽高相等，单位：像素）
+public final class ChessFrame extends Stage {
     private static final int FRAME_SIZE = 1000;
     private final BoardPanel boardPanel;
 
@@ -19,13 +22,13 @@ public final class ChessFrame extends JFrame {
      * @param board 要显示的棋盘模型
      */
     public ChessFrame(Board board) {
-        super("中国象棋");
-        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        setTitle("中国象棋");
         boardPanel = new BoardPanel(board);
-        setContentPane(boardPanel);
-        setSize(FRAME_SIZE, FRAME_SIZE);
+        StackPane root = new StackPane(boardPanel);
+        root.setBackground(new Background(new BackgroundFill(BoardPanel.BOARD_BACKGROUND, CornerRadii.EMPTY, Insets.EMPTY)));
+        setScene(new Scene(root, FRAME_SIZE, FRAME_SIZE));
         setResizable(false);
-        setLocationRelativeTo(null);
+        centerOnScreen();
     }
 
     /**

@@ -27,6 +27,8 @@ jobs:
         with:
           distribution: temurin
           java-version: '25'
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v6
       - name: Download jfmt
         env:
           JFMT_VERSION: '0.9.0'
@@ -37,6 +39,8 @@ jobs:
       - name: Format Java sources
         shell: bash
         run: |
+          ./gradlew writeRuntimeClasspath --no-daemon -q
+          JAVAC_CLASSPATH="$(cat build/runtime-classpath.txt)"
           mapfile -d '' SOURCES < <(git ls-files -z -- '*.java')
           if [ "${#SOURCES[@]}" -eq 0 ]; then
             echo "::error::No Java source files found."
@@ -51,19 +55,11 @@ jobs:
             --add-exports jdk.compiler/com.sun.tools.javac.tree=ALL-UNNAMED \
             --add-exports jdk.compiler/com.sun.tools.javac.util=ALL-UNNAMED \
             -jar "$RUNNER_TEMP/jfmt.jar" \
+            --class-path "$JAVAC_CLASSPATH" \
             "${SOURCES[@]}"
       - name: Build
         shell: bash
-        run: |
-          mapfile -d '' SOURCES < <(git ls-files -z -- '*.java')
-          BUILD_DIR="$RUNNER_TEMP/XiangQi-bin"
-          mkdir -p "$BUILD_DIR"
-          javac \
-            --release 25 \
-            -encoding UTF-8 \
-            -d "$BUILD_DIR" \
-            "${SOURCES[@]}"
-          echo "Build successful."
+        run: ./gradlew build --no-daemon
       - name: Commit and push
         if: github.event.pull_request.head.repo.full_name == github.repository
         env:

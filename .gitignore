@@ -1,5 +1,5 @@
 bin/
-
-*.class
+build/
+.gradle/
 
 .DS_Store
