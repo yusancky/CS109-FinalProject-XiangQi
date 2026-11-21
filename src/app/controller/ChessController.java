@@ -89,7 +89,7 @@ public class ChessController implements EventHandler<MouseEvent> {
         // 尚未选中棋子：只有当前回合方的棋子可以被选中
         if (selectedRow == Board.NO_SELECTION) {
             if (clickedPiece != null) {
-                if (clickedPiece.isRed() == board.isRedTurn) {
+                if (clickedPiece.isRed == board.isRedTurn) {
                     select(row, col);
                 }
             }
@@ -98,7 +98,7 @@ public class ChessController implements EventHandler<MouseEvent> {
 
         // 已有选中棋子：点击己方棋子则切换选中目标
         Piece selectedPiece = board.getPieceAt(selectedRow, selectedCol);
-        if (clickedPiece != null && selectedPiece != null && clickedPiece.isRed() == selectedPiece.isRed()) {
+        if (clickedPiece != null && selectedPiece != null && clickedPiece.isRed == selectedPiece.isRed) {
             select(row, col);
             return;
         }
