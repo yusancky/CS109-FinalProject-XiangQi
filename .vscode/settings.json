@@ -1,6 +1,5 @@
 {
   "java.configuration.updateBuildConfiguration": "automatic",
   "java.import.gradle.enabled": true,
-  "java.import.gradle.wrapper.enabled": true,
-  "java.debug.settings.vmArgs": "--module-path build/javafx-libs --add-modules javafx.controls,javafx.fxml"
+  "java.import.gradle.wrapper.enabled": true
 }

@@ -1,5 +1,4 @@
 plugins {
-    id 'java'
     id 'application'
     id 'org.openjfx.javafxplugin' version '0.1.0'
 }
@@ -33,17 +32,32 @@ application {
     mainClass = 'app.Main'
 }
 
-tasks.withType(JavaCompile).configureEach {
-    options.encoding = 'UTF-8'
+tasks.named('startScripts') {
+    doLast {
+        unixScript.text = unixScript.text.replace(
+                'exec "$JAVACMD" "$@"',
+                'exec "$JAVACMD" --module-path "$APP_HOME/lib" --add-modules javafx.controls,javafx.fxml "$@"')
+        windowsScript.text = windowsScript.text.replace(
+                '  -classpath "%CLASSPATH%" app.Main',
+                ' --module-path "%APP_HOME%\\lib" --add-modules javafx.controls,javafx.fxml -classpath "%CLASSPATH%" app.Main')
+    }
 }
 
 tasks.register('prepareJavafxLibs', Copy) {
+    def javafxLibsDir = layout.projectDirectory.dir('.gradle/javafx-libs')
     from configurations.runtimeClasspath.filter { it.name.startsWith('javafx-') }
-    into layout.buildDirectory.dir('javafx-libs')
+    into javafxLibsDir
+    doFirst {
+        delete javafxLibsDir.asFile
+    }
 }
 
-tasks.named('build') {
-    dependsOn tasks.named('prepareJavafxLibs')
+tasks.named('classes') {
+    dependsOn 'prepareJavafxLibs'
+}
+
+tasks.named('distZip') {
+    dependsOn 'classes'
 }
 
 tasks.register('writeRuntimeClasspath') {
