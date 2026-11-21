@@ -39,6 +39,6 @@ public class Elephant extends Piece {
         if (board.getPieceAt((toRow + fromRow) / 2, (toCol + fromCol) / 2) != null) {
             return false;
         }
-        return isRed() ? toRow >= RED_RIVER_ROW : toRow <= BLACK_RIVER_ROW;
+        return isRed ? toRow >= RED_RIVER_ROW : toRow <= BLACK_RIVER_ROW;
     }
 }

@@ -107,13 +107,6 @@ public class Board {
     }
 
     /**
-     * 判断当前局面是否出现两将照面。将帅被吃由 {@link #isGameOver()} 跟踪，本方法只做几何判断。
-     */
-    public boolean isGeneralFacing() {
-        return generalsFace(NO_SELECTION, NO_SELECTION, NO_SELECTION, NO_SELECTION, false);
-    }
-
-    /**
      * 判断在给定走子逻辑应用后，两将是否照面；不修改棋盘。红将必在己方九宫，找到它后沿同列向上，
      * 遇到的第一个棋子若是黑将则说明照面，否则被挡住或已到棋盘上边界。
      *
@@ -132,7 +125,7 @@ public class Board {
             for (int col = PALACE_COL_MIN; col <= PALACE_COL_MAX; col++) {
                 Piece p = pieceForCheck(row, col, fromRow, fromCol, toRow, toCol,
                         applyMove);
-                if (p instanceof General && p.isRed()) {
+                if (p instanceof General && p.isRed) {
                     redRow = row;
                     redCol = col;
                 }
@@ -147,7 +140,7 @@ public class Board {
             if (p == null) {
                 continue;
             }
-            return p instanceof General && !p.isRed();
+            return p instanceof General && !p.isRed;
         }
         return false;
     }
@@ -202,7 +195,7 @@ public class Board {
         if (piece == null) {
             return false;
         }
-        if (piece.isRed() != isRedTurn) {
+        if (piece.isRed != isRedTurn) {
             return false;
         }
         // 己方占用已由 Piece.canMove 内部统一拦截，敌方棋子此处允许吃子。

@@ -201,9 +201,9 @@ public final class BoardPanel extends Pane {
                 g.setLineWidth(PIECE_BORDER_WIDTH);
                 g.strokeOval(cx - PIECE_RADIUS, cy - PIECE_RADIUS, PIECE_RADIUS * 2,
                         PIECE_RADIUS * 2);
-                g.setFill(piece.isRed() ? RED_PIECE_TEXT : BLACK_PIECE_TEXT);
+                g.setFill(piece.isRed ? RED_PIECE_TEXT : BLACK_PIECE_TEXT);
                 g.setFont(PIECE_FONT);
-                drawCenteredText(g, piece.getName(), cx, cy);
+                drawCenteredText(g, piece.name, cx, cy);
             }
         }
     }
