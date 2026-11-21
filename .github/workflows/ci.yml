@@ -24,6 +24,8 @@ jobs:
           java-version: '25'
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v6
+        with:
+          cache-read-only: false
       - name: Download jfmt
         env:
           JFMT_VERSION: '0.9.0'
@@ -86,6 +88,8 @@ jobs:
           java-version: '25'
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v6
+        with:
+          cache-read-only: false
       - name: Export application
         shell: bash
         run: ./gradlew distZip --no-daemon
