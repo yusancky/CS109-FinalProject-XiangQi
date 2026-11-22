@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.Group?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<HBox xmlns:fx="http://javafx.com/fxml" fx:controller="app.controller.ChessFXMLController" prefWidth="1200" prefHeight="800" style="-fx-background-color: #efdbb3;">
+
+    <VBox prefWidth="868.4">
+        <HBox prefHeight="103"/>
+
+        <HBox prefHeight="594">
+            <HBox prefWidth="331.6"/>
+            <HBox prefWidth="536.8" prefHeight="594" alignment="CENTER">
+                <Group fx:id="boardContainer"/>
+            </HBox>
+        </HBox>
+
+        <HBox prefHeight="103"/>
+    </VBox>
+
+    <VBox prefWidth="331.6" alignment="CENTER" spacing="12">
+        <Button fx:id="newGameButton" text="新游戏" prefWidth="160" onAction="#newGame"/>
+        <Button fx:id="undoButton" text="悔棋" prefWidth="160" onAction="#undo"/>
+        <Button fx:id="offerDrawButton" text="提议和棋" prefWidth="160" onAction="#offerDraw"/>
+        <Button fx:id="resignButton" text="认输" prefWidth="160" onAction="#resign"/>
+        <Button fx:id="saveButton" text="保存" prefWidth="160" onAction="#save"/>
+        <Button fx:id="backToMenuButton" text="回到主界面" prefWidth="160" onAction="#backToMenu"/>
+    </VBox>
+
+</HBox>
