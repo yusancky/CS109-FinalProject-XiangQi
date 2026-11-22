@@ -1,0 +1,22 @@
+{
+  "configurations": [
+    {
+      "type": "java",
+      "name": "XiangQi: Run / Debug",
+      "request": "launch",
+      "mainClass": "app.Main",
+      "preLaunchTask": "Gradle: classes",
+      "console": "integratedTerminal",
+      "vmArgs": "--module-path .gradle/javafx-libs --add-modules javafx.controls,javafx.fxml"
+    },
+    {
+      "type": "java",
+      "name": "XiangQi: Export + Run / Debug",
+      "request": "launch",
+      "mainClass": "app.Main",
+      "preLaunchTask": "Gradle: Export application",
+      "console": "integratedTerminal",
+      "vmArgs": "--module-path .gradle/javafx-libs --add-modules javafx.controls,javafx.fxml"
+    }
+  ]
+}

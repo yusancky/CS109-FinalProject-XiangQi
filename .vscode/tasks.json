@@ -1,0 +1,38 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Gradle: classes",
+      "type": "shell",
+      "command": "./gradlew",
+      "args": [
+        "classes",
+        "--no-daemon"
+      ],
+      "group": "build",
+      "presentation": {
+        "reveal": "silent"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Gradle: Export application",
+      "type": "shell",
+      "command": "./gradlew",
+      "args": [
+        "clean",
+        "distZip",
+        "--no-daemon"
+      ],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared"
+      },
+      "problemMatcher": []
+    }
+  ]
+}

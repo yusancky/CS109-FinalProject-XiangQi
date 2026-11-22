@@ -1,6 +1,8 @@
 package app.model;
 
-import app.model.piece.MoveRecord;
+import java.util.ArrayList;
+import java.util.List;
+
 import app.model.piece.Piece;
 import app.model.piece.impl.Advisor;
 import app.model.piece.impl.Cannon;
@@ -10,24 +12,13 @@ import app.model.piece.impl.General;
 import app.model.piece.impl.Horse;
 import app.model.piece.impl.Soldier;
 
-import java.util.ArrayList;
-import java.util.List;
-
 /**
  * 维护棋盘状态，提供走子的校验与执行。每枚棋子存储在一个按（行，列）索引的二维数组中。
  */
 public class Board {
     public boolean isRedTurn = true;
     private boolean isGeneralDead = false;
-    private List<MoveRecord>history=new ArrayList<>();
 
-    public  List<MoveRecord> getHistory(){
-        return history;
-    }
-    public MoveRecord getLastMove(){
-        if(history.isEmpty())return null;
-        return history.get(history.size()-1);
-    }
     // 棋盘尺寸（交叉点数量）
     public static final int ROWS = 10;
     public static final int COLS = 9;
@@ -119,10 +110,18 @@ public class Board {
     }
 
     /**
-     * 判断当前局面是否出现两将照面。将帅被吃由 {@link #isGameOver()} 跟踪，本方法只做几何判断。
+     * 记录一次走子，包括起点、终点、行棋方、被吃掉的棋子。
      */
-    public boolean isGeneralFacing() {
-        return generalsFace(NO_SELECTION, NO_SELECTION, NO_SELECTION, NO_SELECTION, false);
+    public record Move(int fromRow, int fromCol, int toRow,
+                       int toCol, boolean redMoved, Piece capturedPiece) {}
+
+    private final List<Move> moveHistory = new ArrayList<>();
+
+    /**
+     * 返回最近一次走子，若尚未走子则返回 null。
+     */
+    public Move getLastMove() {
+        return moveHistory.isEmpty() ? null : moveHistory.getLast();
     }
 
     /**
@@ -144,7 +143,7 @@ public class Board {
             for (int col = PALACE_COL_MIN; col <= PALACE_COL_MAX; col++) {
                 Piece p = pieceForCheck(row, col, fromRow, fromCol, toRow, toCol,
                         applyMove);
-                if (p instanceof General && p.isRed()) {
+                if (p instanceof General && p.isRed) {
                     redRow = row;
                     redCol = col;
                 }
@@ -159,7 +158,7 @@ public class Board {
             if (p == null) {
                 continue;
             }
-            return p instanceof General && !p.isRed();
+            return p instanceof General && !p.isRed;
         }
         return false;
     }
@@ -214,7 +213,7 @@ public class Board {
         if (piece == null) {
             return false;
         }
-        if (piece.isRed() != isRedTurn) {
+        if (piece.isRed != isRedTurn) {
             return false;
         }
         // 己方占用已由 Piece.canMove 内部统一拦截，敌方棋子此处允许吃子。
@@ -238,22 +237,32 @@ public class Board {
         if (!isLegalMove(fromRow, fromCol, toRow, toCol)) {
             return false;
         }
-        Piece movedpiece = getPieceAt(fromRow, fromCol);
-        Piece eatenPiece = getPieceAt(toRow, toCol);
+        Piece piece = pieces[fromRow][fromCol];
+        Piece eatenPiece = pieces[toRow][toCol];
         pieces[fromRow][fromCol] = null;
-        pieces[toRow][toCol] = movedpiece;
+        pieces[toRow][toCol] = piece;
+        moveHistory.add(new Move(fromRow, fromCol, toRow, toCol, isRedTurn, eatenPiece));
         if (eatenPiece instanceof General) {
             isGeneralDead = true;
         }
         isRedTurn = !isRedTurn;
-        history.add(new MoveRecord(fromCol, fromRow, toCol, toRow, movedpiece, eatenPiece));
         return true;
     }
-    public boolean withDraw(){
-        if(history.isEmpty())return false;
-        MoveRecord lastMove=history.remove(history.size()-1);
-        pieces[lastMove.fromRow][lastMove.fromCol]=lastMove.movedPiece;
-        pieces[lastMove.toRow][lastMove.toCol]=lastMove.eatenPiece;
-        return  true;
+
+    /**
+     * 撤销最近一次走子，恢复棋子、行棋方以及对局状态。
+     *
+     * @return 若有走子可撤销则返回 true
+     */
+    public boolean undoLastMove() {
+        if (moveHistory.isEmpty()) {
+            return false;
+        }
+        Move lastMove = moveHistory.removeLast();
+        pieces[lastMove.fromRow()][lastMove.fromCol()] = pieces[lastMove.toRow()][lastMove.toCol()];
+        pieces[lastMove.toRow()][lastMove.toCol()] = lastMove.capturedPiece();
+        isRedTurn = lastMove.redMoved();
+        isGeneralDead = false;
+        return true;
     }
 }

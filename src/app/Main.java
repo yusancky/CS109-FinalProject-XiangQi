@@ -16,8 +16,8 @@ public class Main extends Application {
     public void start(Stage primaryStage) {
         Runnable startGame = () -> {
             Board board = new Board();
-            ChessFrame frame = new ChessFrame(board);
-            BoardPanel panel = frame.getBoardPanel();
+            BoardPanel panel = new BoardPanel(board);
+            ChessFrame frame = new ChessFrame(panel);
             ChessController controller = new ChessController(board, panel);
             panel.setOnMouseClicked(controller);
             frame.show();

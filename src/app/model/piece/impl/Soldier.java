@@ -33,12 +33,12 @@ public class Soldier extends Piece {
     @Override
     protected boolean canReach(Board board, int fromRow, int fromCol,
             int toRow, int toCol) {
-        int stepRow = isRed() ? -1 : 1;
+        int stepRow = isRed ? -1 : 1;
         if (toRow == fromRow + stepRow && toCol == fromCol) {
             return true;
         }
         if (toRow == fromRow && Math.abs(toCol - fromCol) == 1) {
-            return isRed() ? fromRow <= RED_RIVER_ROW_MAX : fromRow >= BLACK_RIVER_ROW_MIN;
+            return isRed ? fromRow <= RED_RIVER_ROW_MAX : fromRow >= BLACK_RIVER_ROW_MIN;
         }
         return false;
     }

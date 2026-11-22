@@ -4,7 +4,7 @@ import java.awt.Point;
 import java.util.ArrayList;
 
 import app.model.Board;
-import app.model.piece.MoveRecord;
+import app.model.Board.Move;
 import app.model.piece.Piece;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
@@ -105,6 +105,7 @@ public final class BoardPanel extends Pane {
         g.fillRect(0, 0, BOARD_WIDTH, BOARD_HEIGHT);
         paintComponent(g);
         drawPieces(g);
+        drawLastMove(g);
         paintChildren(g);
     }
 
@@ -126,18 +127,47 @@ public final class BoardPanel extends Pane {
         }
         g.setFill(SELECTION_HIGHLIGHT);
         g.setStroke(TARGETED_PIECE_HIGHLIGHT);
+        g.setLineWidth(HIGHLIGHT_RING_WIDTH);
         for (Point point : currentValidPositions) {
-            int radius = 5;
-            if(board.getPieceAt(point.x, point.y) ==null){
-                g.fillOval(screenX(point.y) - radius, screenY(point.x) - radius, radius * 2,
-                    radius * 2);
-                }
-            else {
-                g.setLineWidth(HIGHLIGHT_RING_WIDTH);
-                g.strokeOval(screenX(point.y) - PIECE_RADIUS, screenY(point.x) - PIECE_RADIUS, PIECE_RADIUS * 2,
-                            PIECE_RADIUS * 2);
-                }
+            int row = point.x;
+            int col = point.y;
+            double x = screenX(col);
+            double y = screenY(row);
+            if (board.getPieceAt(row, col) == null) {
+                int radius = 5;
+                g.fillOval(x - radius, y - radius, radius * 2,
+                        radius * 2);
+            } else {
+                int radius = PIECE_RADIUS - 1;
+                g.strokeOval(x - radius, y - radius, radius * 2,
+                        radius * 2);
+            }
         }
+    }
+
+    /**
+     * 标记上一步的起点以及走到终点的棋子。
+     */
+    private void drawLastMove(GraphicsContext g) {
+        Move move = board.getLastMove();
+        if (move == null) {
+            return;
+        }
+
+        int fromRadius = 6;
+        double fromX = screenX(move.fromCol());
+        double fromY = screenY(move.fromRow());
+        g.setFill(LAST_MOVE_HIGHLIGHT);
+        g.fillOval(fromX - fromRadius, fromY - fromRadius, fromRadius * 2,
+                fromRadius * 2);
+
+        int toRadius = PIECE_RADIUS + SELECTION_RING_PADDING - 2;
+        double toX = screenX(move.toCol());
+        double toY = screenY(move.toRow());
+        g.setStroke(LAST_MOVE_HIGHLIGHT);
+        g.setLineWidth(HIGHLIGHT_RING_WIDTH);
+        g.strokeOval(toX - toRadius, toY - toRadius, toRadius * 2,
+                toRadius * 2);
     }
 
     /**
@@ -191,14 +221,6 @@ public final class BoardPanel extends Pane {
      * @param g 用于绘制的图形上下文
      */
     private void drawPieces(GraphicsContext g) {
-        MoveRecord lastMove=board.getLastMove();
-        if(lastMove!=null){
-            double cx = screenX(lastMove.fromCol);
-            double cy = screenY(lastMove.fromRow);
-            int radius=6;
-            g.setFill(LAST_MOVE_HIGHLIGHT);
-            g.fillOval(cx-radius, cy-radius, radius*2, radius*2);
-        }
         for (int row = 0; row < Board.ROWS; row++) {
             for (int col = 0; col < Board.COLS; col++) {
                 Piece piece = board.getPieceAt(row, col);
@@ -214,13 +236,6 @@ public final class BoardPanel extends Pane {
                     g.strokeOval(cx - radius, cy - radius, radius * 2,
                             radius * 2);
                 }
-                if(lastMove!=null&&row==lastMove.toRow&&col==lastMove.toCol){
-                    int radius = PIECE_RADIUS + SELECTION_RING_PADDING-2;
-                    g.setStroke(LAST_MOVE_HIGHLIGHT);
-                    g.setLineWidth(SELECTION_RING_WIDTH+2);
-                    g.strokeOval(cx - radius, cy - radius, radius * 2,
-                            radius * 2);
-                }
                 g.setFill(PIECE_FACE);
                 g.fillOval(cx - PIECE_RADIUS, cy - PIECE_RADIUS, PIECE_RADIUS * 2,
                         PIECE_RADIUS * 2);
@@ -228,9 +243,9 @@ public final class BoardPanel extends Pane {
                 g.setLineWidth(PIECE_BORDER_WIDTH);
                 g.strokeOval(cx - PIECE_RADIUS, cy - PIECE_RADIUS, PIECE_RADIUS * 2,
                         PIECE_RADIUS * 2);
-                g.setFill(piece.isRed() ? RED_PIECE_TEXT : BLACK_PIECE_TEXT);
+                g.setFill(piece.isRed ? RED_PIECE_TEXT : BLACK_PIECE_TEXT);
                 g.setFont(PIECE_FONT);
-                drawCenteredText(g, piece.getName(), cx, cy);
+                drawCenteredText(g, piece.name, cx, cy);
             }
         }
     }
