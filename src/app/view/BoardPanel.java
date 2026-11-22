@@ -4,7 +4,6 @@ import java.awt.Point;
 import java.util.ArrayList;
 
 import app.model.Board;
-import app.model.Board.Move;
 import app.model.piece.Piece;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
@@ -22,6 +21,7 @@ public final class BoardPanel extends Pane {
     private static final int MARGIN = 36;
     private static final int PIECE_RADIUS = 21;
     private static final int HIT_RADIUS = 23;
+    private static final int LAST_MOVE_ORIGIN_RADIUS = 6;
     private static final int BOARD_WIDTH = MARGIN * 2 + CELL_SIZE * (Board.COLS - 1);
     private static final int BOARD_HEIGHT = MARGIN * 2 + CELL_SIZE * (Board.ROWS - 1);
     // 棋盘与棋子的主题颜色
@@ -149,21 +149,20 @@ public final class BoardPanel extends Pane {
      * 标记上一步的起点以及走到终点的棋子。
      */
     private void drawLastMove(GraphicsContext g) {
-        Move move = board.getLastMove();
+        int[] move = board.getLastMoveCoordinates();
         if (move == null) {
             return;
         }
 
-        int fromRadius = 6;
-        double fromX = screenX(move.fromCol());
-        double fromY = screenY(move.fromRow());
+        double fromX = screenX(move[1]);
+        double fromY = screenY(move[0]);
         g.setFill(LAST_MOVE_HIGHLIGHT);
-        g.fillOval(fromX - fromRadius, fromY - fromRadius, fromRadius * 2,
-                fromRadius * 2);
+        g.fillOval(fromX - LAST_MOVE_ORIGIN_RADIUS, fromY - LAST_MOVE_ORIGIN_RADIUS,
+                LAST_MOVE_ORIGIN_RADIUS * 2, LAST_MOVE_ORIGIN_RADIUS * 2);
 
         int toRadius = PIECE_RADIUS + SELECTION_RING_PADDING - 2;
-        double toX = screenX(move.toCol());
-        double toY = screenY(move.toRow());
+        double toX = screenX(move[3]);
+        double toY = screenY(move[2]);
         g.setStroke(LAST_MOVE_HIGHLIGHT);
         g.setLineWidth(HIGHLIGHT_RING_WIDTH);
         g.strokeOval(toX - toRadius, toY - toRadius, toRadius * 2,

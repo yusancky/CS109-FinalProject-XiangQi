@@ -112,17 +112,26 @@ public class Board {
     /**
      * 记录一次走子，包括起点、终点、行棋方、被吃掉的棋子。
      */
-    public record Move(int fromRow, int fromCol, int toRow,
-                       int toCol, boolean redMoved, Piece capturedPiece) {}
+    private static final class Move {
+        private final int fromRow;
+        private final int fromCol;
+        private final int toRow;
+        private final int toCol;
+        private final boolean redMoved;
+        private final Piece capturedPiece;
+
+        private Move(int fromRow, int fromCol, int toRow,
+                     int toCol, boolean redMoved, Piece capturedPiece) {
+            this.fromRow = fromRow;
+            this.fromCol = fromCol;
+            this.toRow = toRow;
+            this.toCol = toCol;
+            this.redMoved = redMoved;
+            this.capturedPiece = capturedPiece;
+        }
+    }
 
     private final List<Move> moveHistory = new ArrayList<>();
-
-    /**
-     * 返回最近一次走子，若尚未走子则返回 null。
-     */
-    public Move getLastMove() {
-        return moveHistory.isEmpty() ? null : moveHistory.getLast();
-    }
 
     /**
      * 判断在给定走子逻辑应用后，两将是否照面；不修改棋盘。红将必在己方九宫，找到它后沿同列向上，
@@ -250,18 +259,33 @@ public class Board {
     }
 
     /**
+     * 返回最近一次走子的起点和终点坐标，若尚未走子则返回 null。
+     *
+     * @return 依次包含起点行、起点列、终点行、终点列的数组
+     */
+    public int[] getLastMoveCoordinates() {
+        if (moveHistory.isEmpty()) {
+            return null;
+        }
+        Move lastMove = moveHistory.getLast();
+        return new int[] {
+            lastMove.fromRow, lastMove.fromCol, lastMove.toRow, lastMove.toCol
+        };
+    }
+
+    /**
      * 撤销最近一次走子，恢复棋子、行棋方以及对局状态。
      *
      * @return 若有走子可撤销则返回 true
      */
-    public boolean undoLastMove() {
+    public boolean withdrawMove() {
         if (moveHistory.isEmpty()) {
             return false;
         }
         Move lastMove = moveHistory.removeLast();
-        pieces[lastMove.fromRow()][lastMove.fromCol()] = pieces[lastMove.toRow()][lastMove.toCol()];
-        pieces[lastMove.toRow()][lastMove.toCol()] = lastMove.capturedPiece();
-        isRedTurn = lastMove.redMoved();
+        pieces[lastMove.fromRow][lastMove.fromCol] = pieces[lastMove.toRow][lastMove.toCol];
+        pieces[lastMove.toRow][lastMove.toCol] = lastMove.capturedPiece;
+        isRedTurn = lastMove.redMoved;
         isGeneralDead = false;
         return true;
     }
