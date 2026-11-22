@@ -146,7 +146,7 @@ public final class BoardPanel extends Pane {
     }
 
     /**
-     * 标记上一步的起点以及走到终点的棋子。
+     * 标记上一步的起点及走子棋子。
      */
     private void drawLastMove(GraphicsContext g) {
         int[] move = board.getLastMoveCoordinates();
