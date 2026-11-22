@@ -12,14 +12,19 @@ public class ChessFXMLController {
 
     @FXML
     private Button newGameButton;
+
     @FXML
     private Button undoButton;
+
     @FXML
     private Button offerDrawButton;
+
     @FXML
     private Button resignButton;
+
     @FXML
     private Button saveButton;
+
     @FXML
     private Button backToMenuButton;
 
@@ -37,26 +42,20 @@ public class ChessFXMLController {
     }
 
     @FXML
-    private void newGame() {
-    }
+    private void newGame() {}
 
     @FXML
-    private void undo() {
-    }
+    private void undo() {}
 
     @FXML
-    private void offerDraw() {
-    }
+    private void offerDraw() {}
 
     @FXML
-    private void resign() {
-    }
+    private void resign() {}
 
     @FXML
-    private void save() {
-    }
+    private void save() {}
 
     @FXML
-    private void backToMenu() {
-    }
+    private void backToMenu() {}
 }
