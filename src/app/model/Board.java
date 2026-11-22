@@ -1,5 +1,8 @@
 package app.model;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import app.model.piece.Piece;
 import app.model.piece.impl.Advisor;
 import app.model.piece.impl.Cannon;
@@ -105,6 +108,30 @@ public class Board {
         }
         return pieces[row][col];
     }
+
+    /**
+     * 记录一次走子，包括起点、终点、行棋方、被吃掉的棋子。
+     */
+    private static final class Move {
+        private final int fromRow;
+        private final int fromCol;
+        private final int toRow;
+        private final int toCol;
+        private final boolean redMoved;
+        private final Piece capturedPiece;
+
+        private Move(int fromRow, int fromCol, int toRow,
+                     int toCol, boolean redMoved, Piece capturedPiece) {
+            this.fromRow = fromRow;
+            this.fromCol = fromCol;
+            this.toRow = toRow;
+            this.toCol = toCol;
+            this.redMoved = redMoved;
+            this.capturedPiece = capturedPiece;
+        }
+    }
+
+    private final List<Move> moveHistory = new ArrayList<>();
 
     /**
      * 判断在给定走子逻辑应用后，两将是否照面；不修改棋盘。红将必在己方九宫，找到它后沿同列向上，
@@ -223,6 +250,7 @@ public class Board {
         Piece eatenPiece = pieces[toRow][toCol];
         pieces[fromRow][fromCol] = null;
         pieces[toRow][toCol] = piece;
+        moveHistory.add(new Move(fromRow, fromCol, toRow, toCol, isRedTurn, eatenPiece));
         if (eatenPiece instanceof General) {
             isGeneralDead = true;
         }
