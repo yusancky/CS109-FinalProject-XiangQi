@@ -28,8 +28,8 @@ public final class BoardPanel extends Pane {
     public static final Color BOARD_BACKGROUND = Color.rgb(239, 218, 179);
     private static final Color GRID_LINE = Color.rgb(117, 83, 51);
     private static final Color SELECTION_HIGHLIGHT = Color.rgb(31, 120, 119);
-    private static final Color LAST_MOVE_HIGHLIGHT = Color.rgb(243, 122, 9);
-    private static final Color TARGETED_PIECE_HIGHLIGHT = Color.rgb(236, 183, 9);
+    private static final Color LAST_MOVE_HIGHLIGHT = Color.rgb(236, 183, 9);
+    private static final Color TARGETED_PIECE_HIGHLIGHT = Color.rgb(243, 122, 9);
     private static final Color PIECE_FACE = Color.rgb(255, 248, 228);
     private static final Color PIECE_BORDER = Color.rgb(120, 79, 45);
     private static final Color RED_PIECE_TEXT = Color.rgb(177, 43, 39);
