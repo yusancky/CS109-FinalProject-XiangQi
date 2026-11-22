@@ -1,5 +1,6 @@
 package app.model;
 
+import app.model.piece.MoveRecord;
 import app.model.piece.Piece;
 import app.model.piece.impl.Advisor;
 import app.model.piece.impl.Cannon;
@@ -9,13 +10,24 @@ import app.model.piece.impl.General;
 import app.model.piece.impl.Horse;
 import app.model.piece.impl.Soldier;
 
+import java.util.ArrayList;
+import java.util.List;
+
 /**
  * 维护棋盘状态，提供走子的校验与执行。每枚棋子存储在一个按（行，列）索引的二维数组中。
  */
 public class Board {
     public boolean isRedTurn = true;
     private boolean isGeneralDead = false;
+    private List<MoveRecord>history=new ArrayList<>();
 
+    public  List<MoveRecord> getHistory(){
+        return history;
+    }
+    public MoveRecord getLastMove(){
+        if(history.isEmpty())return null;
+        return history.get(history.size()-1);
+    }
     // 棋盘尺寸（交叉点数量）
     public static final int ROWS = 10;
     public static final int COLS = 9;
@@ -226,14 +238,22 @@ public class Board {
         if (!isLegalMove(fromRow, fromCol, toRow, toCol)) {
             return false;
         }
-        Piece piece = pieces[fromRow][fromCol];
-        Piece eatenPiece = pieces[toRow][toCol];
+        Piece movedpiece = getPieceAt(fromRow, fromCol);
+        Piece eatenPiece = getPieceAt(toRow, toCol);
         pieces[fromRow][fromCol] = null;
-        pieces[toRow][toCol] = piece;
+        pieces[toRow][toCol] = movedpiece;
         if (eatenPiece instanceof General) {
             isGeneralDead = true;
         }
         isRedTurn = !isRedTurn;
+        history.add(new MoveRecord(fromCol, fromRow, toCol, toRow, movedpiece, eatenPiece));
         return true;
+    }
+    public boolean withDraw(){
+        if(history.isEmpty())return false;
+        MoveRecord lastMove=history.remove(history.size()-1);
+        pieces[lastMove.fromRow][lastMove.fromCol]=lastMove.movedPiece;
+        pieces[lastMove.toRow][lastMove.toCol]=lastMove.eatenPiece;
+        return  true;
     }
 }

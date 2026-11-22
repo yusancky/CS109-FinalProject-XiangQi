@@ -4,6 +4,7 @@ import java.awt.Point;
 import java.util.ArrayList;
 
 import app.model.Board;
+import app.model.piece.MoveRecord;
 import app.model.piece.Piece;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
@@ -27,6 +28,8 @@ public final class BoardPanel extends Pane {
     public static final Color BOARD_BACKGROUND = Color.rgb(239, 218, 179);
     private static final Color GRID_LINE = Color.rgb(117, 83, 51);
     private static final Color SELECTION_HIGHLIGHT = Color.rgb(31, 120, 119);
+    private static final Color LAST_MOVE_HIGHLIGHT = Color.rgb(243, 122, 9);
+    private static final Color TARGETED_PIECE_HIGHLIGHT = Color.rgb(236, 183, 9);
     private static final Color PIECE_FACE = Color.rgb(255, 248, 228);
     private static final Color PIECE_BORDER = Color.rgb(120, 79, 45);
     private static final Color RED_PIECE_TEXT = Color.rgb(177, 43, 39);
@@ -35,6 +38,7 @@ public final class BoardPanel extends Pane {
     private static final float GRID_LINE_WIDTH = 1.5f;
     private static final float PIECE_BORDER_WIDTH = 2f;
     private static final float SELECTION_RING_WIDTH = 3f;
+    private static final float HIGHLIGHT_RING_WIDTH = 4f;
     // 棋子被选中时在周围额外增加的半径
     private static final int SELECTION_RING_PADDING = 5;
     // 河界文字与棋子名称使用的字体
@@ -121,10 +125,18 @@ public final class BoardPanel extends Pane {
             return;
         }
         g.setFill(SELECTION_HIGHLIGHT);
+        g.setStroke(TARGETED_PIECE_HIGHLIGHT);
         for (Point point : currentValidPositions) {
             int radius = 5;
-            g.fillOval(screenX(point.y) - radius, screenY(point.x) - radius, radius * 2,
+            if(board.getPieceAt(point.x, point.y) ==null){
+                g.fillOval(screenX(point.y) - radius, screenY(point.x) - radius, radius * 2,
                     radius * 2);
+                }
+            else {
+                g.setLineWidth(HIGHLIGHT_RING_WIDTH);
+                g.strokeOval(screenX(point.y) - PIECE_RADIUS, screenY(point.x) - PIECE_RADIUS, PIECE_RADIUS * 2,
+                            PIECE_RADIUS * 2);
+                }
         }
     }
 
@@ -179,6 +191,14 @@ public final class BoardPanel extends Pane {
      * @param g 用于绘制的图形上下文
      */
     private void drawPieces(GraphicsContext g) {
+        MoveRecord lastMove=board.getLastMove();
+        if(lastMove!=null){
+            double cx = screenX(lastMove.fromCol);
+            double cy = screenY(lastMove.fromRow);
+            int radius=6;
+            g.setFill(LAST_MOVE_HIGHLIGHT);
+            g.fillOval(cx-radius, cy-radius, radius*2, radius*2);
+        }
         for (int row = 0; row < Board.ROWS; row++) {
             for (int col = 0; col < Board.COLS; col++) {
                 Piece piece = board.getPieceAt(row, col);
@@ -191,6 +211,13 @@ public final class BoardPanel extends Pane {
                     int radius = PIECE_RADIUS + SELECTION_RING_PADDING;
                     g.setStroke(SELECTION_HIGHLIGHT);
                     g.setLineWidth(SELECTION_RING_WIDTH);
+                    g.strokeOval(cx - radius, cy - radius, radius * 2,
+                            radius * 2);
+                }
+                if(lastMove!=null&&row==lastMove.toRow&&col==lastMove.toCol){
+                    int radius = PIECE_RADIUS + SELECTION_RING_PADDING-2;
+                    g.setStroke(LAST_MOVE_HIGHLIGHT);
+                    g.setLineWidth(SELECTION_RING_WIDTH+2);
                     g.strokeOval(cx - radius, cy - radius, radius * 2,
                             radius * 2);
                 }

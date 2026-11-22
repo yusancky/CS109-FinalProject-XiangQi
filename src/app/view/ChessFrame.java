@@ -13,7 +13,7 @@ import javafx.stage.Stage;
  * 应用程序窗口。它将 {@link BoardPanel} 作为内容托管。
  */
 public final class ChessFrame extends Stage {
-    private static final int FRAME_SIZE = 1000;
+    private static final int FRAME_SIZE = 600;
     private final BoardPanel boardPanel;
 
     /**
