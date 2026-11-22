@@ -268,9 +268,6 @@ public class Board {
             return null;
         }
         Move lastMove = moveHistory.getLast();
-        return new int[] {
-            lastMove.fromRow, lastMove.fromCol, lastMove.toRow, lastMove.toCol
-        };
+        return new int[] {lastMove.fromRow, lastMove.fromCol, lastMove.toRow, lastMove.toCol};
     }
-
 }

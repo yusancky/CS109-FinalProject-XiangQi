@@ -157,8 +157,8 @@ public final class BoardPanel extends Pane {
         double fromX = screenX(move[1]);
         double fromY = screenY(move[0]);
         g.setFill(LAST_MOVE_HIGHLIGHT);
-        g.fillOval(fromX - LAST_MOVE_ORIGIN_RADIUS, fromY - LAST_MOVE_ORIGIN_RADIUS,
-                LAST_MOVE_ORIGIN_RADIUS * 2, LAST_MOVE_ORIGIN_RADIUS * 2);
+        g.fillOval(fromX - LAST_MOVE_ORIGIN_RADIUS, fromY - LAST_MOVE_ORIGIN_RADIUS, LAST_MOVE_ORIGIN_RADIUS * 2,
+                LAST_MOVE_ORIGIN_RADIUS * 2);
 
         int toRadius = PIECE_RADIUS + SELECTION_RING_PADDING - 2;
         double toX = screenX(move[3]);
