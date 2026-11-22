@@ -257,4 +257,17 @@ public class Board {
         isRedTurn = !isRedTurn;
         return true;
     }
+
+    /**
+     * 返回最近一次走子的起点和终点坐标，若尚未走子则返回 null。
+     *
+     * @return 依次包含起点行、起点列、终点行、终点列的数组
+     */
+    public int[] getLastMoveCoordinates() {
+        if (moveHistory.isEmpty()) {
+            return null;
+        }
+        Move lastMove = moveHistory.getLast();
+        return new int[] {lastMove.fromRow, lastMove.fromCol, lastMove.toRow, lastMove.toCol};
+    }
 }
