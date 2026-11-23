@@ -59,9 +59,7 @@ public class ChessFXMLController {
             board.withdrawMove();
             board.withdrawMove();
         }
-        if (boardPanel != null) {
-            boardPanel.syncPieces();
-        }
+        boardPanel.syncPieces();
     }
 
     @FXML

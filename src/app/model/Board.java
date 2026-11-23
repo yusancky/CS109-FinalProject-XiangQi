@@ -273,16 +273,14 @@ public class Board {
 
     /**
      * 撤销最近一次走子，恢复棋子、行棋方以及对局状态。
-     *
      */
     public void withdrawMove() {
-        if (moveHistory.isEmpty()) {
-            return;
+        if (!moveHistory.isEmpty() && !isGameOver()) {
+            Move lastMove = moveHistory.removeLast();
+            pieces[lastMove.fromRow][lastMove.fromCol] = pieces[lastMove.toRow][lastMove.toCol];
+            pieces[lastMove.toRow][lastMove.toCol] = lastMove.capturedPiece;
+            isRedTurn = lastMove.redMoved;
+            isGeneralDead = false;
         }
-        Move lastMove = moveHistory.removeLast();
-        pieces[lastMove.fromRow][lastMove.fromCol] = pieces[lastMove.toRow][lastMove.toCol];
-        pieces[lastMove.toRow][lastMove.toCol] = lastMove.capturedPiece;
-        isRedTurn = lastMove.redMoved;
-        isGeneralDead = false;
     }
 }
