@@ -131,7 +131,7 @@ public class Board {
         }
     }
 
-    private final List<Move> moveHistory = new ArrayList<>();
+    public final List<Move> moveHistory = new ArrayList<>();
 
     /**
      * 判断在给定走子逻辑应用后，两将是否照面；不修改棋盘。红将必在己方九宫，找到它后沿同列向上，
@@ -269,5 +269,18 @@ public class Board {
         }
         Move lastMove = moveHistory.getLast();
         return new int[] {lastMove.fromRow, lastMove.fromCol, lastMove.toRow, lastMove.toCol};
+    }
+
+    /**
+     * 撤销最近一次走子，恢复棋子、行棋方以及对局状态。
+     */
+    public void withdrawMove() {
+        if (!moveHistory.isEmpty() && !isGameOver()) {
+            Move lastMove = moveHistory.removeLast();
+            pieces[lastMove.fromRow][lastMove.fromCol] = pieces[lastMove.toRow][lastMove.toCol];
+            pieces[lastMove.toRow][lastMove.toCol] = lastMove.capturedPiece;
+            isRedTurn = lastMove.redMoved;
+            isGeneralDead = false;
+        }
     }
 }
