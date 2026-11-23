@@ -62,6 +62,9 @@ public final class BoardPanel extends Pane {
         getChildren().add(canvas);
         syncPieces();
     }
+    public Board getBoard(){
+        return this.board;
+    }
 
     /**
      * 将像素坐标映射到最近的交叉点；若点在棋盘外或离任何交叉点过远则返回 null。
