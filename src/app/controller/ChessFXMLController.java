@@ -55,8 +55,8 @@ public class ChessFXMLController {
         if (board == null) {
             return;
         }
-        boolean undo = board.withdrawMove();
-        if (undo) {
+        if (board.moveHistory.size() >= 2) {
+            board.withdrawMove();
             board.withdrawMove();
         }
         if (boardPanel != null) {
