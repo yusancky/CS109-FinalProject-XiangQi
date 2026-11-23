@@ -62,7 +62,8 @@ public final class BoardPanel extends Pane {
         getChildren().add(canvas);
         syncPieces();
     }
-    public Board getBoard(){
+
+    public Board getBoard() {
         return this.board;
     }
 

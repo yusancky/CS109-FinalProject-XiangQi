@@ -10,6 +10,7 @@ import javafx.scene.transform.Scale;
 public class ChessFXMLController {
     private Board board;
     private BoardPanel boardPanel;
+
     @FXML
     private Group boardContainer;
 
@@ -37,8 +38,8 @@ public class ChessFXMLController {
      * @param boardPanel 要装入的棋盘面板
      */
     public void setupBoardPanel(BoardPanel boardPanel) {
-        this.boardPanel=boardPanel;
-        this.board=boardPanel.getBoard();
+        this.boardPanel = boardPanel;
+        this.board = boardPanel.getBoard();
         boardPanel.autosize();
         boardContainer.getChildren().setAll(boardPanel);
         double pivotX = boardPanel.getPrefWidth() / 2;
@@ -51,10 +52,14 @@ public class ChessFXMLController {
 
     @FXML
     public void undo() {
-        if(board==null)return;
-        boolean undo=board.withdrawMove();
-        if(undo)board.withdrawMove();
-        if(boardPanel!=null){
+        if (board == null) {
+            return;
+        }
+        boolean undo = board.withdrawMove();
+        if (undo) {
+            board.withdrawMove();
+        }
+        if (boardPanel != null) {
             boardPanel.syncPieces();
         }
     }
