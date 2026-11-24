@@ -52,21 +52,26 @@ public class ChessFXMLController {
 
     @FXML
     public void undo() {
-        if (board == null) {
+        if (board == null || board.isGameOver()) {
             return;
         }
         if (board.moveHistory.size() >= 2) {
             board.withdrawMove();
             board.withdrawMove();
+            boardPanel.syncPieces();
         }
-        boardPanel.syncPieces();
     }
 
     @FXML
     private void offerDraw() {}
 
     @FXML
-    private void resign() {}
+    private void resign() {
+        if (board == null || board.isGameOver()) {
+            return;
+        }
+        board.resign();
+    }
 
     @FXML
     private void save() {}
