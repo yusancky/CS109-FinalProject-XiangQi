@@ -201,6 +201,72 @@ public class Board {
     }
 
     /**
+     * 判断走子后的局面中，movingSide 的帥（將）是否能被对方棋子直接吃到。
+     * 此方法会临时应用走子并恢复原局面，因此不会改变棋盘状态或走子历史。
+     */
+    private boolean isGeneralCapturable(int fromRow, int fromCol,
+            int toRow, int toCol) {
+        Piece movingPiece = pieces[fromRow][fromCol];
+        Piece capturedPiece = pieces[toRow][toCol];
+        pieces[fromRow][fromCol] = null;
+        pieces[toRow][toCol] = movingPiece;
+        try {
+            int generalRow = NO_SELECTION;
+            int generalCol = NO_SELECTION;
+            for (int row = 0; row < ROWS; row++) {
+                for (int col = 0; col < COLS; col++) {
+                    Piece piece = pieces[row][col];
+                    if (piece instanceof General && piece.isRed == movingPiece.isRed) {
+                        generalRow = row;
+                        generalCol = col;
+                    }
+                }
+            }
+            if (generalRow == NO_SELECTION) {
+                return false;
+            }
+            for (int row = 0; row < ROWS; row++) {
+                for (int col = 0; col < COLS; col++) {
+                    Piece piece = pieces[row][col];
+                    if (piece != null && piece.isRed != movingPiece.isRed
+                            && piece.canMove(this, row, col, generalRow, generalCol)) {
+                        return true;
+                    }
+                }
+            }
+            return false;
+        } finally {
+            pieces[fromRow][fromCol] = movingPiece;
+            pieces[toRow][toCol] = capturedPiece;
+        }
+    }
+
+    /**
+     * 判断当前回合方是否至少存在一个不会暴露己方将帅的合法走法。
+     */
+    public boolean hasAnySafeMove() {
+        if (isGameOver()) {
+            return false;
+        }
+        for (int fromRow = 0; fromRow < ROWS; fromRow++) {
+            for (int fromCol = 0; fromCol < COLS; fromCol++) {
+                Piece piece = pieces[fromRow][fromCol];
+                if (piece == null || piece.isRed != isRedTurn) {
+                    continue;
+                }
+                for (int toRow = 0; toRow < ROWS; toRow++) {
+                    for (int toCol = 0; toCol < COLS; toCol++) {
+                        if (isLegalMove(fromRow, fromCol, toRow, toCol)) {
+                            return true;
+                        }
+                    }
+                }
+            }
+        }
+        return false;
+    }
+
+    /**
      * 当前回合方认输，立即结束对局并判其对手获胜。若对局已结束则不做任何改变。
      */
     public void resign() {
@@ -248,7 +314,10 @@ public class Board {
         if (!piece.canMove(this, fromRow, fromCol, toRow, toCol)) {
             return false;
         }
-        return !generalsFace(fromRow, fromCol, toRow, toCol, true);
+        if (generalsFace(fromRow, fromCol, toRow, toCol, true)) {
+            return false;
+        }
+        return !isGeneralCapturable(fromRow, fromCol, toRow, toCol);
     }
 
     /**
@@ -274,6 +343,12 @@ public class Board {
             gameResult = isRedTurn ? GameResult.RED_WIN : GameResult.BLACK_WIN;
         }
         isRedTurn = !isRedTurn;
+        if (eatenPiece instanceof General) {
+            return true;
+        }
+        if (!hasAnySafeMove()) {
+            gameResult = isRedTurn ? GameResult.BLACK_WIN : GameResult.RED_WIN;
+        }
         return true;
     }
 
