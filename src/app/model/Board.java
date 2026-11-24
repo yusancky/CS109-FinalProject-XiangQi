@@ -17,8 +17,11 @@ import app.model.piece.impl.Soldier;
  */
 public class Board {
     public enum GameResult {
-        ONGOING, RED_WIN, BLACK_WIN
+        ONGOING,
+        RED_WIN,
+        BLACK_WIN
     }
+
     public boolean isRedTurn = true;
     private GameResult gameResult = GameResult.ONGOING;
 
