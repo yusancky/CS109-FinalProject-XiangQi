@@ -16,8 +16,14 @@ import app.model.piece.impl.Soldier;
  * 维护棋盘状态，提供走子的校验与执行。每枚棋子存储在一个按（行，列）索引的二维数组中。
  */
 public class Board {
+    public enum GameResult {
+        ONGOING,
+        RED_WIN,
+        BLACK_WIN
+    }
+
     public boolean isRedTurn = true;
-    private boolean isGeneralDead = false;
+    private GameResult gameResult = GameResult.ONGOING;
 
     // 棋盘尺寸（交叉点数量）
     public static final int ROWS = 10;
@@ -194,8 +200,21 @@ public class Board {
         return pieces[row][col];
     }
 
+    /**
+     * 当前回合方认输，立即结束对局并判其对手获胜。若对局已结束则不做任何改变。
+     */
+    public void resign() {
+        if (!isGameOver()) {
+            gameResult = isRedTurn ? GameResult.BLACK_WIN : GameResult.RED_WIN;
+        }
+    }
+
     public boolean isGameOver() {
-        return isGeneralDead;
+        return gameResult != GameResult.ONGOING;
+    }
+
+    public GameResult getGameResult() {
+        return gameResult;
     }
 
     /**
@@ -252,7 +271,7 @@ public class Board {
         pieces[toRow][toCol] = piece;
         moveHistory.add(new Move(fromRow, fromCol, toRow, toCol, isRedTurn, eatenPiece));
         if (eatenPiece instanceof General) {
-            isGeneralDead = true;
+            gameResult = isRedTurn ? GameResult.RED_WIN : GameResult.BLACK_WIN;
         }
         isRedTurn = !isRedTurn;
         return true;
@@ -275,12 +294,12 @@ public class Board {
      * 撤销最近一次走子，恢复棋子、行棋方以及对局状态。
      */
     public void withdrawMove() {
-        if (!moveHistory.isEmpty() && !isGameOver()) {
+        if (!moveHistory.isEmpty()) {
             Move lastMove = moveHistory.removeLast();
             pieces[lastMove.fromRow][lastMove.fromCol] = pieces[lastMove.toRow][lastMove.toCol];
             pieces[lastMove.toRow][lastMove.toCol] = lastMove.capturedPiece;
             isRedTurn = lastMove.redMoved;
-            isGeneralDead = false;
+            gameResult = GameResult.ONGOING;
         }
     }
 }
