@@ -201,7 +201,7 @@ public class Board {
     }
 
     /**
-     * 判断走子后的局面中，movingSide 的帥（將）是否能被对方棋子直接吃到。
+     * 判断指定走子后的局面中，movingSide 的将是否能被对方棋子直接吃到。
      * 此方法会临时应用走子并恢复原局面，因此不会改变棋盘状态或走子历史。
      */
     private boolean isGeneralCapturable(int fromRow, int fromCol, int toRow,
@@ -313,10 +313,7 @@ public class Board {
         if (!piece.canMove(this, fromRow, fromCol, toRow, toCol)) {
             return false;
         }
-        if (generalsFace(fromRow, fromCol, toRow, toCol, true)) {
-            return false;
-        }
-        return !isGeneralCapturable(fromRow, fromCol, toRow, toCol);
+        return !generalsFace(fromRow, fromCol, toRow, toCol, true) && !isGeneralCapturable(fromRow, fromCol, toRow, toCol);
     }
 
     /**
