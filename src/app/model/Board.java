@@ -204,8 +204,8 @@ public class Board {
      * 判断走子后的局面中，movingSide 的帥（將）是否能被对方棋子直接吃到。
      * 此方法会临时应用走子并恢复原局面，因此不会改变棋盘状态或走子历史。
      */
-    private boolean isGeneralCapturable(int fromRow, int fromCol,
-            int toRow, int toCol) {
+    private boolean isGeneralCapturable(int fromRow, int fromCol, int toRow,
+            int toCol) {
         Piece movingPiece = pieces[fromRow][fromCol];
         Piece capturedPiece = pieces[toRow][toCol];
         pieces[fromRow][fromCol] = null;
@@ -228,8 +228,7 @@ public class Board {
             for (int row = 0; row < ROWS; row++) {
                 for (int col = 0; col < COLS; col++) {
                     Piece piece = pieces[row][col];
-                    if (piece != null && piece.isRed != movingPiece.isRed
-                            && piece.canMove(this, row, col, generalRow, generalCol)) {
+                    if (piece != null && piece.isRed != movingPiece.isRed && piece.canMove(this, row, col, generalRow, generalCol)) {
                         return true;
                     }
                 }
