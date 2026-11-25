@@ -74,8 +74,10 @@ public class ChessFXMLController {
     }
 
     private void setupAvatars() {
-        blackPlayerAvatar.setImage(new Svg("/avatars/default/boss.svg").toImage(64, "#003F43", "#EFDBB3"));
-        redPlayerAvatar.setImage(new Svg("/avatars/default/character.svg").toImage(64, "#ED6C00", "#EFDBB3"));
+        blackPlayerAvatar.setImage(new Svg("/avatars/default/boss.svg")
+                .toImage(64, "#003F43", "#EFDBB3"));
+        redPlayerAvatar.setImage(new Svg("/avatars/default/character.svg")
+                .toImage(64, "#ED6C00", "#EFDBB3"));
     }
 
     @FXML

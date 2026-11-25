@@ -24,8 +24,8 @@ import javafx.scene.SnapshotParameters;
 import javafx.scene.image.Image;
 import javafx.scene.paint.Color;
 import org.girod.javafx.svgimage.SVGImage;
-import org.girod.javafx.svgimage.SVGSnapshotParameters;
 import org.girod.javafx.svgimage.SVGLoader;
+import org.girod.javafx.svgimage.SVGSnapshotParameters;
 
 public final class Svg {
     private final String resourcePath;
@@ -57,9 +57,7 @@ public final class Svg {
             snapshotParameters.setFill(Color.web(backgroundColor));
             return svgImage.toImage(new SVGSnapshotParameters(snapshotParameters));
         } catch (Exception e) {
-            throw new IllegalStateException(
-                    "Failed to convert SVG: " + resourcePath, e
-            );
+            throw new IllegalStateException("Failed to convert SVG: " + resourcePath, e);
         }
     }
 }
