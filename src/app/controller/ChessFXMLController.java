@@ -17,10 +17,12 @@
 package app.controller;
 
 import app.model.Board;
+import app.util.Svg;
 import app.view.BoardPanel;
 import javafx.fxml.FXML;
 import javafx.scene.Group;
 import javafx.scene.control.Button;
+import javafx.scene.image.ImageView;
 import javafx.scene.transform.Scale;
 
 public class ChessFXMLController {
@@ -29,6 +31,12 @@ public class ChessFXMLController {
 
     @FXML
     private Group boardContainer;
+
+    @FXML
+    private ImageView blackPlayerAvatar;
+
+    @FXML
+    private ImageView redPlayerAvatar;
 
     @FXML
     private Button newGameButton;
@@ -61,6 +69,15 @@ public class ChessFXMLController {
         double pivotX = boardPanel.getPrefWidth() / 2;
         double pivotY = boardPanel.getPrefHeight() / 2;
         boardContainer.getTransforms().setAll(new Scale(1.1, 1.1, pivotX, pivotY));
+
+        setupAvatars();
+    }
+
+    private void setupAvatars() {
+        blackPlayerAvatar.setImage(new Svg("/avatars/default/boss.svg")
+                .toImage(64, "#003F43", "#EFDBB3"));
+        redPlayerAvatar.setImage(new Svg("/avatars/default/character.svg")
+                .toImage(64, "#ED6C00", "#EFDBB3"));
     }
 
     @FXML
