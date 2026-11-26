@@ -36,6 +36,7 @@ import javafx.stage.Stage;
 public class Main extends Application {
     @Override
     public void start(Stage primaryStage) {
+        BgmManager.getInstance().play("/audio/bgm_xiangqi.wav");
         Runnable startGame = () -> {
             Parent root;
             ChessFXMLController fxmlController;

@@ -16,7 +16,7 @@ java {
 
 javafx {
     version = '25.0.5'
-    modules = ['javafx.controls', 'javafx.fxml']
+    modules = ['javafx.controls', 'javafx.fxml','javafx.media']
 }
 
 sourceSets {
@@ -33,6 +33,9 @@ dependencies {
 
 application {
     mainClass = 'app.Main'
+     applicationDefaultJvmArgs = [
+        "--add-exports=javafx.base/com.sun.javafx=ALL-UNNAMED"
+    ]
 }
 
 tasks.named('startScripts') {
