@@ -12,7 +12,9 @@ public final class BgmManager {
     private BgmManager() {}
 
     public static BgmManager getInstance() {
-        if (instance == null) instance = new BgmManager();
+        if (instance == null) {
+            instance = new BgmManager();
+        }
         return instance;
     }
 
@@ -20,8 +22,8 @@ public final class BgmManager {
     public void play(String path) {
         stop();
         var url = getClass().getResource(path);
-        if(url==null){
-            System.out.println("找不到音频资源"+path);
+        if (url == null) {
+            System.out.println("找不到音频资源" + path);
             return;
         }
         Media media = new Media(url.toExternalForm());
@@ -40,15 +42,22 @@ public final class BgmManager {
         }
     }
 
-    public void pause()  { 
-        if (player != null) player.pause();
+    public void pause() {
+        if (player != null) {
+            player.pause();
+        }
     }
-    public void resume() { 
-        if (player != null) player.play(); 
+
+    public void resume() {
+        if (player != null) {
+            player.play();
+        }
     }
 
     public void setVolume(double v) {
         volume = Math.max(0, Math.min(1, v));
-        if (player != null) player.setVolume(volume);
+        if (player != null) {
+            player.setVolume(volume);
+        }
     }
 }
