@@ -25,7 +25,7 @@ import javafx.scene.media.MediaPlayer.Status;
  * 背景音乐管理器。
  */
 public final class BgmManager {
-    public static final String DEFAULT_BGM = "/audio/bgm_xiangqi.wav";
+    public static final String DEFAULT_BGM = "/audio/bgm/ThreeVariationsOfPlumBlossom.wav";
 
     private static final class Holder {
         private static final BgmManager INSTANCE = new BgmManager();

@@ -2,10 +2,20 @@ CS109-FinalProject-XiangQi
 Copyright 2026 yusancky
 Copyright 2026 li-ziliu
 
-This project uses the following third-party resources under the Creative Commons Zero v1.0 Universal.
+This project uses the following third-party resources dedicated to the public domain via CC0 1.0 Universal:
 
 - Game Icon Pack v1.4
   Source: https://github.com/Nieobie/game-icon-pack/tree/v1.4
   Resource: src/main/resources/avatars/default/*
   License:  src/main/resources/avatars/default/license
   LicenseWeb: https://creativecommons.org/publicdomain/zero/1.0/
+
+This project uses the following third-party resources licensed under Attribution 4.0 International:
+
+- Guqin-song.wav
+  Source: https://freesound.org/people/RafaelCaro/sounds/176265/
+  Creator: RafaelCaro
+  Resource: src/main/resources/audio/bgm/ThreeVariationsOfPlumBlossom.wav
+  Changes: Used FFmpeg to convert to 22050 Hz, 16-bit PCM.
+  License: src/main/resources/audio/bgm/LICENSE
+  LicenseWeb: https://creativecommons.org/licenses/by/4.0/
