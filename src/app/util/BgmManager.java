@@ -19,6 +19,7 @@ package app.util;
 import javafx.scene.media.Media;
 import javafx.scene.media.MediaException;
 import javafx.scene.media.MediaPlayer;
+import javafx.scene.media.MediaPlayer.Status;
 
 /**
  * 背景音乐管理器。
@@ -89,7 +90,7 @@ public final class BgmManager {
     }
 
     public boolean isPlaying() {
-        return player != null && player.getStatus() == MediaPlayer.Status.PLAYING;
+        return player != null && player.getStatus() == Status.PLAYING;
     }
 
     public double getVolume() {
