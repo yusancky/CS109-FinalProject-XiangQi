@@ -22,6 +22,7 @@ import java.io.UncheckedIOException;
 import app.controller.ChessController;
 import app.controller.ChessFXMLController;
 import app.model.Board;
+import app.util.BgmManager;
 import app.view.BoardPanel;
 import app.view.LandingFrame;
 import javafx.application.Application;
@@ -36,6 +37,7 @@ import javafx.stage.Stage;
 public class Main extends Application {
     @Override
     public void start(Stage primaryStage) {
+        BgmManager.getInstance().playDefaultBgm();
         Runnable startGame = () -> {
             Parent root;
             ChessFXMLController fxmlController;
@@ -60,6 +62,11 @@ public class Main extends Application {
             stage.show();
         };
         new LandingFrame(startGame).show();
+    }
+
+    @Override
+    public void stop() {
+        BgmManager.getInstance().stop();
     }
 
     public static void main(String[] args) {
