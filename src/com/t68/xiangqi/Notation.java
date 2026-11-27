@@ -1,5 +1,7 @@
 package com.t68.xiangqi;
 
+import app.connector.com.t68;
+
 /**
  * 中文标准纵线记谱（纯文本、最紧凑的传统棋谱写法）。
  *
@@ -33,16 +35,16 @@ public final class Notation {
     /** 走子前调用：传入当前棋盘，生成该步的标准记谱文本 */
     public static String of(int[] board, int from, int to) {
         int piece = board[from];
-        int who = XiangqiEngine.signOf(piece);
-        int type = XiangqiEngine.typeOf(piece);
+        int who = t68.signOf(piece);
+        int type = t68.typeOf(piece);
         if (who == 0 || type < 1 || type > 7) return "??";
 
-        int fr = XiangqiEngine.rowOf(from);
-        int fc = XiangqiEngine.colOf(from);
-        int tr = XiangqiEngine.rowOf(to);
-        int tc = XiangqiEngine.colOf(to);
+        int fr = t68.rowOf(from);
+        int fc = t68.colOf(from);
+        int tr = t68.rowOf(to);
+        int tc = t68.colOf(to);
 
-        String name = NAMES[type][who == XiangqiEngine.RED ? 1 : 2];
+        String name = NAMES[type][who == t68.RED ? 1 : 2];
         // 两种开头不能混用：
         //   普通纵线号 → 棋子名在后，如「炮二」「马8」
         //   前/后标记   → 棋子名在后，如「前炮」「后马」（标记必须在棋子名之前）
@@ -55,11 +57,11 @@ public final class Notation {
             action = "平";
             number = fileNumber(who, tc);
         } else {
-            boolean forward = who == XiangqiEngine.RED ? (tr < fr) : (tr > fr);
+            boolean forward = who == t68.RED ? (tr < fr) : (tr > fr);
             action = forward ? "进" : "退";
-            if (type == XiangqiEngine.HORSE
-                    || type == XiangqiEngine.ELEPHANT
-                    || type == XiangqiEngine.ADVISOR) {
+            if (type == t68.HORSE
+                    || type == t68.ELEPHANT
+                    || type == t68.ADVISOR) {
                 number = fileNumber(who, tc);       // 斜行子记目标纵线
             } else {
                 number = numeral(who, Math.abs(tr - fr)); // 直行子记步数
@@ -70,13 +72,13 @@ public final class Notation {
 
     /** 纵线号：红 9-col，黑 col+1 */
     private static String fileNumber(int who, int col) {
-        int n = who == XiangqiEngine.RED ? (XiangqiEngine.COLS - col) : (col + 1);
+        int n = who == t68.RED ? (t68.COLS - col) : (col + 1);
         return numeral(who, n);
     }
 
     private static String numeral(int who, int n) {
         if (n < 1 || n > 9) return "?";
-        return who == XiangqiEngine.RED ? CN[n - 1] : String.valueOf(n);
+        return who == t68.RED ? CN[n - 1] : String.valueOf(n);
     }
 
     /**
@@ -85,24 +87,24 @@ public final class Notation {
      */
     private static String sameFileMark(int[] board, int piece, int col, int row, int who) {
         int count = 0;
-        for (int r = 0; r < XiangqiEngine.ROWS; r++) {
-            if (board[XiangqiEngine.index(r, col)] == piece) count++;
+        for (int r = 0; r < t68.ROWS; r++) {
+            if (board[t68.index(r, col)] == piece) count++;
         }
         if (count <= 1) return null;
 
         int order = 0; // 0-based，0 = 最前
-        for (int r = 0; r < XiangqiEngine.ROWS; r++) {
+        for (int r = 0; r < t68.ROWS; r++) {
             if (row == r) break;
-            if (board[XiangqiEngine.index(r, col)] == piece) {
-                if (who == XiangqiEngine.RED) order++; // 红：行号小的在前
+            if (board[t68.index(r, col)] == piece) {
+                if (who == t68.RED) order++; // 红：行号小的在前
             }
         }
-        if (who == XiangqiEngine.BLACK) {
+        if (who == t68.BLACK) {
             // 黑：行号大的在前，重新数一遍
             order = 0;
-            for (int r = XiangqiEngine.ROWS - 1; r >= 0; r--) {
+            for (int r = t68.ROWS - 1; r >= 0; r--) {
                 if (row == r) break;
-                if (board[XiangqiEngine.index(r, col)] == piece) order++;
+                if (board[t68.index(r, col)] == piece) order++;
             }
         }
 
@@ -118,8 +120,8 @@ public final class Notation {
     }
 
     private static String square(int index) {
-        int r = XiangqiEngine.rowOf(index);
-        int c = XiangqiEngine.colOf(index);
-        return String.valueOf((char) ('a' + c)) + (XiangqiEngine.ROWS - 1 - r);
+        int r = t68.rowOf(index);
+        int c = t68.colOf(index);
+        return String.valueOf((char) ('a' + c)) + (t68.ROWS - 1 - r);
     }
 }

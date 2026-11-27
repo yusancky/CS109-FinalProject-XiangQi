@@ -2,7 +2,19 @@ CS109-FinalProject-XiangQi
 Copyright 2026 yusancky
 Copyright 2026 li-ziliu
 
-This project uses the following third-party resources dedicated to the public domain via CC0 1.0 Universal:
+## third-party code
+
+This project uses the following third-party code licensed under a modified MIT License:
+
+- T68 中国象棋电子棋盘 + 记谱器 v1.4 通用版 - 中文标准纵线记谱（纯文本、最紧凑的传统棋谱写法）。
+  Source: https://github.com/leadalltheway/t68-xiangqi-board/tree/95a0956f1bfd4df597679168708a4d5a14f61a22/src/main/java/com/t68/xiangqi/Notation.java
+  Copyright: 2026 T68 Xiangqi contributors
+  File: src/com/t68/xiangqi/Notation.java
+  License: src/com/t68/xiangqi/LICENSE
+
+## third-party resources
+
+This project uses the following third-party resource dedicated to the public domain via CC0 1.0 Universal:
 
 - Game Icon Pack v1.4
   Source: https://github.com/Nieobie/game-icon-pack/tree/v1.4
@@ -10,7 +22,7 @@ This project uses the following third-party resources dedicated to the public do
   License:  src/main/resources/icons/license
   LicenseWeb: https://creativecommons.org/publicdomain/zero/1.0/
 
-This project uses the following third-party resources licensed under Attribution 4.0 International:
+This project uses the following third-party resource licensed under Attribution 4.0 International:
 
 - Guqin-song.wav
   Source: https://freesound.org/people/RafaelCaro/sounds/176265/
@@ -19,13 +31,3 @@ This project uses the following third-party resources licensed under Attribution
   Changes: Used FFmpeg to convert to 22050 Hz, 16-bit PCM.
   License: src/main/resources/audio/bgm/LICENSE
   LicenseWeb: https://creativecommons.org/licenses/by/4.0/
-
-This project includes an adaptation of third-party code:
-
-- Chinese move notation formatter
-  Source: https://github.com/leadalltheway/t68-xiangqi-board/tree/95a0956f1bfd4df597679168708a4d5a14f61a22/src/main/java/com/t68/xiangqi/Notation.java
-  File: src/com/t68/xiangqi/Notation.java (unchanged upstream source)
-  Bridge: src/com/t68/xiangqi/XiangqiEngine.java
-  Copyright: 2026 T68 Xiangqi contributors
-  License: MIT (see src/app/util/notation/LICENSE)
-  Changes: The bridge converts this project's board and piece model to the formatter's integer-board API.

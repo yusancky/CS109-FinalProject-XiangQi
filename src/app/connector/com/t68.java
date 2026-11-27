@@ -1,4 +1,20 @@
-package com.t68.xiangqi;
+/**
+ * Copyright 2026 yusancky
+ * Copyright 2026 li-ziliu
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+package app.connector.com;
 
 import app.model.Board;
 import app.model.piece.Piece;
@@ -9,11 +25,12 @@ import app.model.piece.impl.Elephant;
 import app.model.piece.impl.General;
 import app.model.piece.impl.Horse;
 import app.model.piece.impl.Soldier;
+import com.t68.xiangqi.Notation;
 
 /**
  * Bridges this application's piece model to the integer-board API used by {@link Notation}.
  */
-public final class XiangqiEngine {
+public final class t68 {
     public static final int COLS = Board.COLS;
     public static final int ROWS = Board.ROWS;
 
@@ -28,7 +45,7 @@ public final class XiangqiEngine {
     public static final int RED = 1;
     public static final int BLACK = -1;
 
-    private XiangqiEngine() {}
+    private t68() {}
 
     public static String formatMove(Piece[][] pieces, int fromRow, int fromCol,
             int toRow, int toCol) {
