@@ -24,7 +24,7 @@ import app.model.piece.impl.Elephant;
 import app.model.piece.impl.General;
 import app.model.piece.impl.Horse;
 import app.model.piece.impl.Soldier;
-import app.util.notation.MoveNotation;
+import com.t68.xiangqi.XiangqiEngine;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 
@@ -152,7 +152,7 @@ public class Board {
             this.toCol = toCol;
             this.redMoved = redMoved;
             this.capturedPiece = capturedPiece;
-            this.notation = MoveNotation.of(boardBeforeMove,
+            this.notation = XiangqiEngine.formatMove(boardBeforeMove,
                     fromRow, fromCol, toRow, toCol);
         }
 

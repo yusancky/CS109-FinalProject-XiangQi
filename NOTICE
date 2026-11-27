@@ -23,8 +23,9 @@ This project uses the following third-party resources licensed under Attribution
 This project includes an adaptation of third-party code:
 
 - Chinese move notation formatter
-  Source: https://github.com/leadalltheway/t68-xiangqi-board
-  Adapted file: src/app/util/notation/MoveNotation.java
+  Source: https://github.com/leadalltheway/t68-xiangqi-board/tree/95a0956f1bfd4df597679168708a4d5a14f61a22/src/main/java/com/t68/xiangqi/Notation.java
+  File: src/com/t68/xiangqi/Notation.java (unchanged upstream source)
+  Bridge: src/com/t68/xiangqi/XiangqiEngine.java
   Copyright: 2026 T68 Xiangqi contributors
   License: MIT (see src/app/util/notation/LICENSE)
-  Changes: adapted the formatter to this project's board and piece model.
+  Changes: The bridge converts this project's board and piece model to the formatter's integer-board API.
