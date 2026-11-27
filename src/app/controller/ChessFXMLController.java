@@ -150,7 +150,6 @@ public class ChessFXMLController {
         moveHistoryTableControlLeft.setImage(arrowUp);
         moveHistoryTableControlLabel.setText("收起棋谱栏");
         moveHistoryTableControlRight.setImage(arrowUp);
-=
         moveHistoryTable.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY_ALL_COLUMNS);
         moveHistoryTable.setItems(moveHistoryRows);
         moveNumberColumn.setCellValueFactory(cellData -> new ReadOnlyObjectWrapper<>(cellData.getValue().moveNumber));
