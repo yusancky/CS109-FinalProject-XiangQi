@@ -19,13 +19,24 @@ package app.controller;
 import app.model.Board;
 import app.util.Svg;
 import app.view.BoardPanel;
+import javafx.animation.Interpolator;
+import javafx.animation.KeyFrame;
+import javafx.animation.KeyValue;
+import javafx.animation.Timeline;
 import javafx.fxml.FXML;
 import javafx.scene.Group;
 import javafx.scene.control.Button;
+import javafx.scene.control.Label;
+import javafx.scene.control.TableView;
+import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+import javafx.scene.layout.HBox;
 import javafx.scene.transform.Scale;
+import javafx.util.Duration;
 
 public class ChessFXMLController {
+    private static final Duration TABLE_ANIMATION_DURATION = Duration.millis(250);
+
     private Board board;
     private BoardPanel boardPanel;
 
@@ -37,6 +48,31 @@ public class ChessFXMLController {
 
     @FXML
     private ImageView redPlayerAvatar;
+
+    @FXML
+    private TableView<?> moveHistoryTable;
+
+    @FXML
+    private HBox moveHistoryTableControl;
+
+    @FXML
+    private ImageView moveHistoryTableControlLeft;
+
+    @FXML
+    private Label moveHistoryTableControlLabel;
+
+    @FXML
+    private ImageView moveHistoryTableControlRight;
+
+    private Image arrowUp;
+
+    private Image arrowDown;
+
+    private double tableExpandedMaxHeight;
+
+    private boolean moveHistoryTableExpanded = true;
+
+    private Timeline tableAnimation;
 
     @FXML
     private Button newGameButton;
@@ -71,13 +107,50 @@ public class ChessFXMLController {
         boardContainer.getTransforms().setAll(new Scale(1.1, 1.1, pivotX, pivotY));
 
         setupAvatars();
+        setupMoveHistoryTable();
     }
 
     private void setupAvatars() {
-        blackPlayerAvatar.setImage(new Svg("/avatars/default/boss.svg")
+        blackPlayerAvatar.setImage(new Svg("/icons/avatars-default/boss.svg")
                 .toImage(64, "#003F43", "#EFDBB3"));
-        redPlayerAvatar.setImage(new Svg("/avatars/default/character.svg")
+        redPlayerAvatar.setImage(new Svg("/icons/avatars-default/character.svg")
                 .toImage(64, "#ED6C00", "#EFDBB3"));
+    }
+
+    private void setupMoveHistoryTable() {
+        arrowUp = new Svg("/icons/ui/arrow-up.svg").toImage(64, "#003F43", "#EFDBB3");
+        arrowDown = new Svg("/icons/ui/arrow-down.svg").toImage(64, "#003F43", "#EFDBB3");
+        moveHistoryTableControlLeft.setImage(arrowUp);
+        moveHistoryTableControlLabel.setText("收起棋谱栏");
+        moveHistoryTableControlRight.setImage(arrowUp);
+        tableExpandedMaxHeight = moveHistoryTable.getMaxHeight();
+    }
+
+    @FXML
+    private void toggleMoveHistoryTable() {
+        moveHistoryTableExpanded = !moveHistoryTableExpanded;
+        boolean show = moveHistoryTableExpanded;
+        var arrow = show ? arrowUp : arrowDown;
+        moveHistoryTableControlLeft.setImage(arrow);
+        moveHistoryTableControlLabel.setText(show ? "收起棋谱栏" : "展开棋谱栏");
+        moveHistoryTableControlRight.setImage(arrow);
+
+        if (tableAnimation != null) {
+            tableAnimation.stop();
+        }
+        if (show) {
+            moveHistoryTable.setVisible(true);
+            moveHistoryTable.setManaged(true);
+        }
+        tableAnimation = new Timeline(new KeyFrame(TABLE_ANIMATION_DURATION,
+                new KeyValue(moveHistoryTable.maxHeightProperty(), show ? tableExpandedMaxHeight : 0, Interpolator.EASE_BOTH)));
+        tableAnimation.setOnFinished(event -> {
+            if (!show) {
+                moveHistoryTable.setVisible(false);
+                moveHistoryTable.setManaged(false);
+            }
+        });
+        tableAnimation.play();
     }
 
     @FXML

@@ -19,6 +19,9 @@
 
 <?import javafx.scene.Group?>
 <?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
@@ -49,13 +52,27 @@
         <HBox prefHeight="23"/>
     </VBox>
 
-    <VBox prefWidth="331.6" alignment="CENTER" spacing="12">
-        <Button fx:id="newGameButton" text="新游戏" prefWidth="160" onAction="#newGame"/>
-        <Button fx:id="undoButton" text="悔棋" prefWidth="160" onAction="#undo"/>
-        <Button fx:id="offerDrawButton" text="提议和棋" prefWidth="160" onAction="#offerDraw"/>
-        <Button fx:id="resignButton" text="认输" prefWidth="160" onAction="#resign"/>
-        <Button fx:id="saveButton" text="保存" prefWidth="160" onAction="#save"/>
-        <Button fx:id="backToMenuButton" text="回到主界面" prefWidth="160" onAction="#backToMenu"/>
+    <VBox prefWidth="331.6">
+        <TableView fx:id="moveHistoryTable" maxHeight="500" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="moveNumberColumn" text="#" prefWidth="31.6" resizable="false" sortable="false"/>
+                <TableColumn fx:id="moveRedColumn" text="红方" prefWidth="150" resizable="false" sortable="false"/>
+                <TableColumn fx:id="moveBlackColumn" text="黑方" prefWidth="150" resizable="false" sortable="false"/>
+            </columns>
+        </TableView>
+        <HBox fx:id="moveHistoryTableControl" prefHeight="30" alignment="CENTER" spacing="20" onMouseClicked="#toggleMoveHistoryTable" style="-fx-border-width: 1; -fx-border-color: transparent transparent #003F43 #003F43; -fx-border-radius: 0 0 0 10;">
+            <ImageView fx:id="moveHistoryTableControlLeft" fitWidth="16" fitHeight="10"/>
+            <Label fx:id="moveHistoryTableControlLabel" text="收起棋谱栏" style="-fx-font-size: 16px;"/>
+            <ImageView fx:id="moveHistoryTableControlRight" fitWidth="16" fitHeight="10"/>
+        </HBox>
+        <VBox minHeight="270" VBox.vgrow="ALWAYS" alignment="CENTER" spacing="12">
+            <Button fx:id="newGameButton" text="新游戏" prefWidth="160" onAction="#newGame"/>
+            <Button fx:id="undoButton" text="悔棋" prefWidth="160" onAction="#undo"/>
+            <Button fx:id="offerDrawButton" text="提议和棋" prefWidth="160" onAction="#offerDraw"/>
+            <Button fx:id="resignButton" text="认输" prefWidth="160" onAction="#resign"/>
+            <Button fx:id="saveButton" text="保存" prefWidth="160" onAction="#save"/>
+            <Button fx:id="backToMenuButton" text="回到主界面" prefWidth="160" onAction="#backToMenu"/>
+        </VBox>
     </VBox>
 
 </HBox>
