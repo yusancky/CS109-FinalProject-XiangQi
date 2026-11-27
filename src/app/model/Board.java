@@ -361,11 +361,10 @@ public class Board {
         }
         Piece piece = pieces[fromRow][fromCol];
         Piece eatenPiece = pieces[toRow][toCol];
-        Move move = new Move(fromRow, fromCol, toRow, toCol, isRedTurn, eatenPiece,
-                pieces);
         pieces[fromRow][fromCol] = null;
         pieces[toRow][toCol] = piece;
-        moveHistory.add(move);
+        moveHistory.add(new Move(fromRow, fromCol, toRow, toCol, isRedTurn, eatenPiece,
+                pieces));
         if (eatenPiece instanceof General) {
             gameResult = isRedTurn ? GameResult.RED_WIN : GameResult.BLACK_WIN;
         }
