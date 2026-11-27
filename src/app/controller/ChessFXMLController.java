@@ -155,8 +155,7 @@ public class ChessFXMLController {
         moveNumberColumn.setCellValueFactory(cellData -> new ReadOnlyObjectWrapper<>(cellData.getValue().moveNumber));
         moveRedColumn.setCellValueFactory(cellData -> new ReadOnlyObjectWrapper<>(cellData.getValue().redMove));
         moveBlackColumn.setCellValueFactory(cellData -> new ReadOnlyObjectWrapper<>(cellData.getValue().blackMove));
-        board.moveHistory.addListener((ListChangeListener<Object>)
-                change -> refreshMoveHistoryTable());
+        board.moveHistory.addListener((ListChangeListener<Object>) change -> refreshMoveHistoryTable());
         refreshMoveHistoryTable();
     }
 
@@ -164,13 +163,10 @@ public class ChessFXMLController {
         moveHistoryRows.clear();
         for (int i = 0; i < board.moveHistory.size(); i += 2) {
             Object redMove = board.moveHistory.get(i);
-            Object blackMove = i + 1 < board.moveHistory.size()
-                    ? board.moveHistory.get(i + 1)
-                    : null;
-            moveHistoryRows.add(new MoveHistoryRow(
-                    i / 2 + 1,
-                    redMove.toString(),
-                    blackMove == null ? "" : blackMove.toString()));
+            Object blackMove = i + 1 < board.moveHistory.size() ? board.moveHistory.get(i + 1) : null;
+            moveHistoryRows.add(
+                    new MoveHistoryRow(i / 2 + 1, redMove.toString(),
+                            blackMove == null ? "" : blackMove.toString()));
         }
     }
 
@@ -190,8 +186,9 @@ public class ChessFXMLController {
             moveHistoryTable.setVisible(true);
             moveHistoryTable.setManaged(true);
         }
-        tableAnimation = new Timeline(new KeyFrame(TABLE_ANIMATION_DURATION,
-                new KeyValue(moveHistoryTable.maxHeightProperty(), show ? TABLE_EXPANDED_MAX_HEIGHT : 0, Interpolator.EASE_BOTH)));
+        tableAnimation = new Timeline(
+                new KeyFrame(TABLE_ANIMATION_DURATION,
+                        new KeyValue(moveHistoryTable.maxHeightProperty(), show ? TABLE_EXPANDED_MAX_HEIGHT : 0, Interpolator.EASE_BOTH)));
         tableAnimation.setOnFinished(event -> {
             if (!show) {
                 moveHistoryTable.setVisible(false);

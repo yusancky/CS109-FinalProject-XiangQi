@@ -17,17 +17,18 @@ import app.connector.com.t68;
  */
 public final class Notation {
 
-    private static final String[] CN = {"一", "二", "三", "四", "五", "六", "七", "八", "九"};
+    private static final String[] CN = {"一", "二", "三", "四", "五", "六",
+            "七", "八", "九"};
 
     private static final String[][] NAMES = {
         {},
-        {"", "帅", "将"},   // KING
-        {"", "仕", "士"},   // ADVISOR
-        {"", "相", "象"},   // ELEPHANT
-        {"", "马", "马"},   // HORSE
-        {"", "车", "车"},   // ROOK
-        {"", "炮", "炮"},   // CANNON
-        {"", "兵", "卒"}    // PAWN
+        {"", "帅", "将"}, // KING
+        {"", "仕", "士"}, // ADVISOR
+        {"", "相", "象"}, // ELEPHANT
+        {"", "马", "马"}, // HORSE
+        {"", "车", "车"}, // ROOK
+        {"", "炮", "炮"}, // CANNON
+        {"", "兵", "卒"} // PAWN
     };
 
     private Notation() {}
@@ -37,7 +38,9 @@ public final class Notation {
         int piece = board[from];
         int who = t68.signOf(piece);
         int type = t68.typeOf(piece);
-        if (who == 0 || type < 1 || type > 7) return "??";
+        if (who == 0 || type < 1 || type > 7) {
+            return "??";
+        }
 
         int fr = t68.rowOf(from);
         int fc = t68.colOf(from);
@@ -59,10 +62,8 @@ public final class Notation {
         } else {
             boolean forward = who == t68.RED ? (tr < fr) : (tr > fr);
             action = forward ? "进" : "退";
-            if (type == t68.HORSE
-                    || type == t68.ELEPHANT
-                    || type == t68.ADVISOR) {
-                number = fileNumber(who, tc);       // 斜行子记目标纵线
+            if (type == t68.HORSE || type == t68.ELEPHANT || type == t68.ADVISOR) {
+                number = fileNumber(who, tc); // 斜行子记目标纵线
             } else {
                 number = numeral(who, Math.abs(tr - fr)); // 直行子记步数
             }
@@ -77,7 +78,9 @@ public final class Notation {
     }
 
     private static String numeral(int who, int n) {
-        if (n < 1 || n > 9) return "?";
+        if (n < 1 || n > 9) {
+            return "?";
+        }
         return who == t68.RED ? CN[n - 1] : String.valueOf(n);
     }
 
@@ -85,31 +88,50 @@ public final class Notation {
      * 同一纵线上若有多个同方同类型棋子，返回「前/后」等标记；否则返回 null。
      * 红方「前」= 行号较小（更靠近对方）；黑方「前」= 行号较大。
      */
-    private static String sameFileMark(int[] board, int piece, int col, int row, int who) {
+    private static String sameFileMark(int[] board, int piece, int col,
+            int row, int who) {
         int count = 0;
         for (int r = 0; r < t68.ROWS; r++) {
-            if (board[t68.index(r, col)] == piece) count++;
+            if (board[t68.index(r, col)] == piece) {
+                count++;
+            }
         }
-        if (count <= 1) return null;
+        if (count <= 1) {
+            return null;
+        }
 
         int order = 0; // 0-based，0 = 最前
         for (int r = 0; r < t68.ROWS; r++) {
-            if (row == r) break;
+            if (row == r) {
+                break;
+            }
             if (board[t68.index(r, col)] == piece) {
-                if (who == t68.RED) order++; // 红：行号小的在前
+                if (who == t68.RED) {
+                    order++; // 红：行号小的在前
+                }
             }
         }
         if (who == t68.BLACK) {
             // 黑：行号大的在前，重新数一遍
             order = 0;
             for (int r = t68.ROWS - 1; r >= 0; r--) {
-                if (row == r) break;
-                if (board[t68.index(r, col)] == piece) order++;
+                if (row == r) {
+                    break;
+                }
+                if (board[t68.index(r, col)] == piece) {
+                    order++;
+                }
             }
         }
 
-        if (count == 2) return order == 0 ? "前" : "后";
-        if (count == 3) return order == 0 ? "前" : (order == 1 ? "中" : "后");
+        if (count == 2) {
+            return order == 0 ? "前" : "后";
+        }
+        if (count == 3) {
+            return order == 0
+                    ? "前"
+                    : (order == 1 ? "中" : "后");
+        }
         // 4 个及以上（多兵同列）：按前后顺序用汉字数字
         return order < 9 ? CN[order] : "末";
     }

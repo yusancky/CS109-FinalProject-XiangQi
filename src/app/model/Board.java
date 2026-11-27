@@ -16,6 +16,7 @@
  */
 package app.model;
 
+import app.connector.com.t68;
 import app.model.piece.Piece;
 import app.model.piece.impl.Advisor;
 import app.model.piece.impl.Cannon;
@@ -24,7 +25,6 @@ import app.model.piece.impl.Elephant;
 import app.model.piece.impl.General;
 import app.model.piece.impl.Horse;
 import app.model.piece.impl.Soldier;
-import app.connector.com.t68;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 
@@ -143,20 +143,25 @@ public class Board {
         private final Piece capturedPiece;
         private final String notation;
 
-        private Move(int fromRow, int fromCol, int toRow,
-                     int toCol, boolean redMoved, Piece capturedPiece,
-                     Piece[][] boardBeforeMove) {
+        private Move(
+                int fromRow,
+                int fromCol,
+                int toRow,
+                int toCol,
+                boolean redMoved,
+                Piece capturedPiece,
+                Piece[][] boardBeforeMove) {
             this.fromRow = fromRow;
             this.fromCol = fromCol;
             this.toRow = toRow;
             this.toCol = toCol;
             this.redMoved = redMoved;
             this.capturedPiece = capturedPiece;
-            this.notation = t68.formatMove(boardBeforeMove,
-                    fromRow, fromCol, toRow, toCol);
+            this.notation = t68.formatMove(boardBeforeMove, fromRow, fromCol, toRow, toCol);
         }
 
-        @Override public String toString() {
+        @Override
+        public String toString() {
             return notation;
         }
     }
@@ -356,8 +361,8 @@ public class Board {
         }
         Piece piece = pieces[fromRow][fromCol];
         Piece eatenPiece = pieces[toRow][toCol];
-        Move move = new Move(fromRow, fromCol, toRow, toCol,
-                isRedTurn, eatenPiece, pieces);
+        Move move = new Move(fromRow, fromCol, toRow, toCol, isRedTurn, eatenPiece,
+                pieces);
         pieces[fromRow][fromCol] = null;
         pieces[toRow][toCol] = piece;
         moveHistory.add(move);
