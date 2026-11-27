@@ -16,9 +16,6 @@
  */
 package app.model;
 
-import java.util.ArrayList;
-import java.util.List;
-
 import app.model.piece.Piece;
 import app.model.piece.impl.Advisor;
 import app.model.piece.impl.Cannon;
@@ -27,6 +24,8 @@ import app.model.piece.impl.Elephant;
 import app.model.piece.impl.General;
 import app.model.piece.impl.Horse;
 import app.model.piece.impl.Soldier;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 
 /**
  * 维护棋盘状态，提供走子的校验与执行。每枚棋子存储在一个按（行，列）索引的二维数组中。
@@ -151,9 +150,14 @@ public class Board {
             this.redMoved = redMoved;
             this.capturedPiece = capturedPiece;
         }
+
+        @Override public String toString() {
+            // TODO: 应该返回一个可读的走子描述字符串。
+            return "TODO";
+        }
     }
 
-    public final List<Move> moveHistory = new ArrayList<>();
+    public final ObservableList<Move> moveHistory = FXCollections.observableArrayList();
 
     /**
      * 判断在给定走子逻辑应用后，两将是否照面；不修改棋盘。红将必在己方九宫，找到它后沿同列向上，

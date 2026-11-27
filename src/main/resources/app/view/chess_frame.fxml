@@ -55,9 +55,9 @@
     <VBox prefWidth="331.6">
         <TableView fx:id="moveHistoryTable" maxHeight="500" VBox.vgrow="ALWAYS">
             <columns>
-                <TableColumn fx:id="moveNumberColumn" text="#" prefWidth="31.6" resizable="false" sortable="false"/>
-                <TableColumn fx:id="moveRedColumn" text="红方" prefWidth="150" resizable="false" sortable="false"/>
-                <TableColumn fx:id="moveBlackColumn" text="黑方" prefWidth="150" resizable="false" sortable="false"/>
+                <TableColumn fx:id="moveNumberColumn" text="#" style="-fx-alignment: CENTER;" prefWidth="31.6" resizable="false" sortable="false"/>
+                <TableColumn fx:id="moveRedColumn" text="红方" style="-fx-alignment: CENTER;" prefWidth="150" resizable="false" sortable="false"/>
+                <TableColumn fx:id="moveBlackColumn" text="黑方" style="-fx-alignment: CENTER;" prefWidth="150" resizable="false" sortable="false"/>
             </columns>
         </TableView>
         <HBox fx:id="moveHistoryTableControl" prefHeight="30" alignment="CENTER" spacing="20" onMouseClicked="#toggleMoveHistoryTable" style="-fx-border-width: 1; -fx-border-color: transparent transparent #003F43 #003F43; -fx-border-radius: 0 0 0 10;">
