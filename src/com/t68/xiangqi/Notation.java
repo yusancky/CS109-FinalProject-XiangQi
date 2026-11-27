@@ -1,6 +1,6 @@
 package com.t68.xiangqi;
 
-import app.connector.com.t68;
+import app.bridge.com.t68;
 
 /**
  * 中文标准纵线记谱（纯文本、最紧凑的传统棋谱写法）。

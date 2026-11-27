@@ -14,7 +14,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package app.connector.com;
+package app.bridge.com;
 
 import app.model.Board;
 import app.model.piece.Piece;

@@ -16,7 +16,7 @@
  */
 package app.model;
 
-import app.connector.com.t68;
+import app.bridge.com.t68;
 import app.model.piece.Piece;
 import app.model.piece.impl.Advisor;
 import app.model.piece.impl.Cannon;
