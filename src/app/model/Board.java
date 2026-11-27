@@ -16,9 +16,7 @@
  */
 package app.model;
 
-import java.util.ArrayList;
-import java.util.List;
-
+import app.bridge.com.t68;
 import app.model.piece.Piece;
 import app.model.piece.impl.Advisor;
 import app.model.piece.impl.Cannon;
@@ -27,6 +25,8 @@ import app.model.piece.impl.Elephant;
 import app.model.piece.impl.General;
 import app.model.piece.impl.Horse;
 import app.model.piece.impl.Soldier;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 
 /**
  * 维护棋盘状态，提供走子的校验与执行。每枚棋子存储在一个按（行，列）索引的二维数组中。
@@ -141,19 +141,32 @@ public class Board {
         private final int toCol;
         private final boolean redMoved;
         private final Piece capturedPiece;
+        private final String notation;
 
-        private Move(int fromRow, int fromCol, int toRow,
-                     int toCol, boolean redMoved, Piece capturedPiece) {
+        private Move(
+                int fromRow,
+                int fromCol,
+                int toRow,
+                int toCol,
+                boolean redMoved,
+                Piece capturedPiece,
+                Piece[][] boardBeforeMove) {
             this.fromRow = fromRow;
             this.fromCol = fromCol;
             this.toRow = toRow;
             this.toCol = toCol;
             this.redMoved = redMoved;
             this.capturedPiece = capturedPiece;
+            this.notation = t68.formatMove(boardBeforeMove, fromRow, fromCol, toRow, toCol);
+        }
+
+        @Override
+        public String toString() {
+            return notation;
         }
     }
 
-    public final List<Move> moveHistory = new ArrayList<>();
+    public final ObservableList<Move> moveHistory = FXCollections.observableArrayList();
 
     /**
      * 判断在给定走子逻辑应用后，两将是否照面；不修改棋盘。红将必在己方九宫，找到它后沿同列向上，
@@ -348,9 +361,11 @@ public class Board {
         }
         Piece piece = pieces[fromRow][fromCol];
         Piece eatenPiece = pieces[toRow][toCol];
+        Move move = new Move(fromRow, fromCol, toRow, toCol, isRedTurn, eatenPiece,
+                pieces);
         pieces[fromRow][fromCol] = null;
         pieces[toRow][toCol] = piece;
-        moveHistory.add(new Move(fromRow, fromCol, toRow, toCol, isRedTurn, eatenPiece));
+        moveHistory.add(move);
         if (eatenPiece instanceof General) {
             gameResult = isRedTurn ? GameResult.RED_WIN : GameResult.BLACK_WIN;
         }
