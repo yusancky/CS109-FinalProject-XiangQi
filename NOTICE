@@ -19,3 +19,12 @@ This project uses the following third-party resources licensed under Attribution
   Changes: Used FFmpeg to convert to 22050 Hz, 16-bit PCM.
   License: src/main/resources/audio/bgm/LICENSE
   LicenseWeb: https://creativecommons.org/licenses/by/4.0/
+
+This project includes an adaptation of third-party code:
+
+- Chinese move notation formatter
+  Source: https://github.com/leadalltheway/t68-xiangqi-board
+  Adapted file: src/app/util/notation/MoveNotation.java
+  Copyright: 2026 T68 Xiangqi contributors
+  License: MIT (see src/app/util/notation/LICENSE)
+  Changes: adapted the formatter to this project's board and piece model.

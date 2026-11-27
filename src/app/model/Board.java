@@ -24,6 +24,7 @@ import app.model.piece.impl.Elephant;
 import app.model.piece.impl.General;
 import app.model.piece.impl.Horse;
 import app.model.piece.impl.Soldier;
+import app.util.notation.MoveNotation;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 
@@ -140,20 +141,23 @@ public class Board {
         private final int toCol;
         private final boolean redMoved;
         private final Piece capturedPiece;
+        private final String notation;
 
         private Move(int fromRow, int fromCol, int toRow,
-                     int toCol, boolean redMoved, Piece capturedPiece) {
+                     int toCol, boolean redMoved, Piece capturedPiece,
+                     Piece[][] boardBeforeMove) {
             this.fromRow = fromRow;
             this.fromCol = fromCol;
             this.toRow = toRow;
             this.toCol = toCol;
             this.redMoved = redMoved;
             this.capturedPiece = capturedPiece;
+            this.notation = MoveNotation.of(boardBeforeMove,
+                    fromRow, fromCol, toRow, toCol);
         }
 
         @Override public String toString() {
-            // TODO: 应该返回一个可读的走子描述字符串。
-            return "TODO";
+            return notation;
         }
     }
 
@@ -352,9 +356,11 @@ public class Board {
         }
         Piece piece = pieces[fromRow][fromCol];
         Piece eatenPiece = pieces[toRow][toCol];
+        Move move = new Move(fromRow, fromCol, toRow, toCol,
+                isRedTurn, eatenPiece, pieces);
         pieces[fromRow][fromCol] = null;
         pieces[toRow][toCol] = piece;
-        moveHistory.add(new Move(fromRow, fromCol, toRow, toCol, isRedTurn, eatenPiece));
+        moveHistory.add(move);
         if (eatenPiece instanceof General) {
             gameResult = isRedTurn ? GameResult.RED_WIN : GameResult.BLACK_WIN;
         }
