@@ -16,6 +16,7 @@
  */
 package app.model;
 
+import app.bridge.com.t68;
 import app.model.piece.Piece;
 import app.model.piece.impl.Advisor;
 import app.model.piece.impl.Cannon;
@@ -140,20 +141,28 @@ public class Board {
         private final int toCol;
         private final boolean redMoved;
         private final Piece capturedPiece;
+        private final String notation;
 
-        private Move(int fromRow, int fromCol, int toRow,
-                     int toCol, boolean redMoved, Piece capturedPiece) {
+        private Move(
+                int fromRow,
+                int fromCol,
+                int toRow,
+                int toCol,
+                boolean redMoved,
+                Piece capturedPiece,
+                Piece[][] boardBeforeMove) {
             this.fromRow = fromRow;
             this.fromCol = fromCol;
             this.toRow = toRow;
             this.toCol = toCol;
             this.redMoved = redMoved;
             this.capturedPiece = capturedPiece;
+            this.notation = t68.formatMove(boardBeforeMove, fromRow, fromCol, toRow, toCol);
         }
 
-        @Override public String toString() {
-            // TODO: 应该返回一个可读的走子描述字符串。
-            return "TODO";
+        @Override
+        public String toString() {
+            return notation;
         }
     }
 
@@ -354,7 +363,8 @@ public class Board {
         Piece eatenPiece = pieces[toRow][toCol];
         pieces[fromRow][fromCol] = null;
         pieces[toRow][toCol] = piece;
-        moveHistory.add(new Move(fromRow, fromCol, toRow, toCol, isRedTurn, eatenPiece));
+        moveHistory.add(new Move(fromRow, fromCol, toRow, toCol, isRedTurn, eatenPiece,
+                pieces));
         if (eatenPiece instanceof General) {
             gameResult = isRedTurn ? GameResult.RED_WIN : GameResult.BLACK_WIN;
         }
