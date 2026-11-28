@@ -16,6 +16,7 @@
  */
 package app.controller;
 
+import app.Main;
 import app.model.Board;
 import app.util.Svg;
 import app.view.BoardPanel;
@@ -38,9 +39,8 @@ import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.HBox;
 import javafx.scene.transform.Scale;
-import javafx.util.Duration;
 import javafx.stage.Stage;
-import app.Main;
+import javafx.util.Duration;
 
 public class ChessFXMLController {
     private static final Duration TABLE_ANIMATION_DURATION = Duration.millis(250);
@@ -232,9 +232,9 @@ public class ChessFXMLController {
 
     @FXML
     private void backToMenu() {
-        Stage currentStage=(Stage)boardPanel.getScene().getWindow();
+        Stage currentStage = (Stage) boardPanel.getScene().getWindow();
         currentStage.close();
-        LandingFrame landingFrame=new LandingFrame(Main::startGame);
+        LandingFrame landingFrame = new LandingFrame(Main::startGame);
         landingFrame.show();
     }
 }
