@@ -38,11 +38,20 @@ public class Main extends Application {
     @Override
     public void start(Stage primaryStage) {
         BgmManager.getInstance().playDefaultBgm();
-        Runnable startGame = () -> {
+        Runnable startGame =Main::startGame;
+        new LandingFrame(startGame).show();
+    }
+
+    @Override
+    public void stop() {
+        BgmManager.getInstance().stop();
+    }
+
+    public static void startGame(){
             Parent root;
             ChessFXMLController fxmlController;
             try {
-                FXMLLoader loader = new FXMLLoader(getClass().getResource("/app/view/chess_frame.fxml"));
+                FXMLLoader loader = new FXMLLoader(Main.class.getResource("/app/view/chess_frame.fxml"));
                 root = loader.load();
                 fxmlController = loader.getController();
             } catch (IOException e) {
@@ -60,13 +69,6 @@ public class Main extends Application {
             stage.setResizable(false);
             stage.centerOnScreen();
             stage.show();
-        };
-        new LandingFrame(startGame).show();
-    }
-
-    @Override
-    public void stop() {
-        BgmManager.getInstance().stop();
     }
 
     public static void main(String[] args) {
