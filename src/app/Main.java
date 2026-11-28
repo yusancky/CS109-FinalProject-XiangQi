@@ -38,35 +38,37 @@ public class Main extends Application {
     @Override
     public void start(Stage primaryStage) {
         BgmManager.getInstance().playDefaultBgm();
-        Runnable startGame = () -> {
-            Parent root;
-            ChessFXMLController fxmlController;
-            try {
-                FXMLLoader loader = new FXMLLoader(getClass().getResource("/app/view/chess_frame.fxml"));
-                root = loader.load();
-                fxmlController = loader.getController();
-            } catch (IOException e) {
-                throw new UncheckedIOException(e);
-            }
-
-            Board board = new Board();
-            BoardPanel panel = new BoardPanel(board);
-            fxmlController.setupBoardPanel(panel);
-            panel.setOnMouseClicked(new ChessController(board, panel));
-
-            Stage stage = new Stage();
-            stage.setTitle("中国象棋");
-            stage.setScene(new Scene(root, 1200, 800));
-            stage.setResizable(false);
-            stage.centerOnScreen();
-            stage.show();
-        };
+        Runnable startGame = Main::startGame;
         new LandingFrame(startGame).show();
     }
 
     @Override
     public void stop() {
         BgmManager.getInstance().stop();
+    }
+
+    public static void startGame() {
+        Parent root;
+        ChessFXMLController fxmlController;
+        try {
+            FXMLLoader loader = new FXMLLoader(Main.class.getResource("/app/view/chess_frame.fxml"));
+            root = loader.load();
+            fxmlController = loader.getController();
+        } catch (IOException e) {
+            throw new UncheckedIOException(e);
+        }
+
+        Board board = new Board();
+        BoardPanel panel = new BoardPanel(board);
+        fxmlController.setupBoardPanel(panel);
+        panel.setOnMouseClicked(new ChessController(board, panel));
+
+        Stage stage = new Stage();
+        stage.setTitle("中国象棋");
+        stage.setScene(new Scene(root, 1200, 800));
+        stage.setResizable(false);
+        stage.centerOnScreen();
+        stage.show();
     }
 
     public static void main(String[] args) {

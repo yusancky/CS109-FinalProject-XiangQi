@@ -16,9 +16,11 @@
  */
 package app.controller;
 
+import app.Main;
 import app.model.Board;
 import app.util.Svg;
 import app.view.BoardPanel;
+import app.view.LandingFrame;
 import javafx.animation.Interpolator;
 import javafx.animation.KeyFrame;
 import javafx.animation.KeyValue;
@@ -37,6 +39,7 @@ import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.HBox;
 import javafx.scene.transform.Scale;
+import javafx.stage.Stage;
 import javafx.util.Duration;
 
 public class ChessFXMLController {
@@ -228,5 +231,10 @@ public class ChessFXMLController {
     private void save() {}
 
     @FXML
-    private void backToMenu() {}
+    private void backToMenu() {
+        Stage currentStage = (Stage) boardPanel.getScene().getWindow();
+        currentStage.close();
+        LandingFrame landingFrame = new LandingFrame(Main::startGame);
+        landingFrame.show();
+    }
 }
