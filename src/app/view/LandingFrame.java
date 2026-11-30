@@ -16,6 +16,7 @@
  */
 package app.view;
 
+import app.model.UserSession;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
@@ -30,35 +31,98 @@ import javafx.scene.text.FontWeight;
 import javafx.stage.Stage;
 
 /**
- * 启动着陆页。显示“中国象棋”标题与“快速开始”按钮；点击“快速开始”按钮后，关闭着陆页，进入对局。
+ * 在同一窗口中实现登录入口和主菜单展示。
  */
 public final class LandingFrame extends Stage {
+    private enum SessionState {
+        LOGGED_IN,
+        GUEST,
+        LOGGED_OUT
+    }
+
+    private final Runnable onStart;
+    private final VBox root = new VBox(24);
+
     /**
      * 创建着陆页窗口。
-     *
-     * @param onStart 点击“快速开始”后的回调
      */
     public LandingFrame(Runnable onStart) {
+        this.onStart = onStart;
         setTitle("中国象棋");
         setWidth(600);
         setHeight(400);
         setResizable(false);
         centerOnScreen();
 
-        Label title = new Label("中国象棋");
-        title.setFont(Font.font("Serif", FontWeight.BOLD, 48));
-
-        Button startButton = new Button("快速开始");
-        startButton.setFont(Font.font("SansSerif", 24));
-        startButton.setOnAction(event -> {
-            close();
-            onStart.run();
-        });
-
-        VBox root = new VBox(24, title, startButton);
         root.setAlignment(Pos.CENTER);
         root.setPadding(new Insets(20));
         root.setBackground(new Background(new BackgroundFill(BoardPanel.BOARD_BACKGROUND, CornerRadii.EMPTY, Insets.EMPTY)));
         setScene(new Scene(root, 600, 400));
+        refreshPage();
+    }
+
+    /**
+     * 按当前会话状态重建页面按钮。
+     */
+    private void refreshPage() {
+        Label title = new Label("中国象棋");
+        title.setFont(Font.font("Serif", FontWeight.BOLD, 48));
+
+        switch (sessionState()) {
+            case LOGGED_IN -> {
+                Button startButton = createButton("快速开始", this::startGame);
+                Button logoutButton = createButton("登出账号", () -> {
+                    UserSession.setUsername(null);
+                    refreshPage();
+                });
+                root.getChildren().setAll(title, startButton, logoutButton);
+            }
+            case GUEST -> {
+                Button startButton = createButton("快速开始", this::startGame);
+                Button loginButton = createButton("去登录", this::openLogin);
+                root.getChildren().setAll(title, startButton, loginButton);
+            }
+            case LOGGED_OUT -> {
+                Button loginButton = createButton("登录", this::openLogin);
+                Button guestButton = createButton("暂不登录", () -> {
+                    UserSession.guestSession = true;
+                    refreshPage();
+                });
+                root.getChildren().setAll(title, loginButton, guestButton);
+            }
+        }
+    }
+
+    /**
+     * 根据 {@link UserSession#username} 和 {@link UserSession#guestSession} 计算页面状态。
+     */
+    private static SessionState sessionState() {
+        if (UserSession.username != null) {
+            return SessionState.LOGGED_IN;
+        }
+        return UserSession.guestSession ? SessionState.GUEST : SessionState.LOGGED_OUT;
+    }
+
+    /**
+     * 关闭着陆页并开始对局。
+     */
+    private void startGame() {
+        close();
+        onStart.run();
+    }
+
+    /**
+     * 打开登录入口，预期未来通过这个方法弹出登录窗口。
+     */
+    private void openLogin() {
+        UserSession.setUsername("default");
+        refreshPage();
+    }
+
+    private Button createButton(String text, Runnable action) {
+        Button button = new Button(text);
+        button.setFont(Font.font("SansSerif", 24));
+        button.setOnAction(event -> action.run());
+        return button;
     }
 }
