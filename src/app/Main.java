@@ -22,6 +22,7 @@ import java.io.UncheckedIOException;
 import app.controller.ChessController;
 import app.controller.ChessFXMLController;
 import app.model.Board;
+import app.model.UserSession;
 import app.util.BgmManager;
 import app.view.BoardPanel;
 import app.view.LandingFrame;
@@ -38,8 +39,8 @@ public class Main extends Application {
     @Override
     public void start(Stage primaryStage) {
         BgmManager.getInstance().playDefaultBgm();
-        Runnable startGame = Main::startGame;
-        new LandingFrame(startGame).show();
+        UserSession.guestSession = false;
+        new LandingFrame(Main::startGame).show();
     }
 
     @Override
