@@ -35,7 +35,9 @@ import javafx.stage.Stage;
  */
 public final class LandingFrame extends Stage {
     private enum SessionState {
-        LOGGED_IN, GUEST, LOGGED_OUT
+        LOGGED_IN,
+        GUEST,
+        LOGGED_OUT
     }
 
     private final Runnable onStart;
@@ -54,8 +56,7 @@ public final class LandingFrame extends Stage {
 
         root.setAlignment(Pos.CENTER);
         root.setPadding(new Insets(20));
-        root.setBackground(new Background(new BackgroundFill(
-                BoardPanel.BOARD_BACKGROUND, CornerRadii.EMPTY, Insets.EMPTY)));
+        root.setBackground(new Background(new BackgroundFill(BoardPanel.BOARD_BACKGROUND, CornerRadii.EMPTY, Insets.EMPTY)));
         setScene(new Scene(root, 600, 400));
         refreshPage();
     }

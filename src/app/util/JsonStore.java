@@ -32,8 +32,7 @@ public final class JsonStore {
     private static final Path FILE = applicationDataFile();
     private static JSONObject data;
 
-    private JsonStore() {
-    }
+    private JsonStore() {}
 
     /**
      * 返回整个存档的根对象。
@@ -49,7 +48,8 @@ public final class JsonStore {
         try {
             Files.createDirectories(FILE.getParent());
             Path tmp = Files.createTempFile(FILE.getParent(), "data-", ".tmp");
-            Files.writeString(tmp, data().toString(2), StandardCharsets.UTF_8);
+            Files.writeString(tmp, data().toString(2),
+                    StandardCharsets.UTF_8);
             Files.move(tmp, FILE, StandardCopyOption.REPLACE_EXISTING);
         } catch (IOException | RuntimeException e) {
             throw new IOException("Unable to write " + FILE, e);

@@ -28,12 +28,11 @@ public final class UserSession {
     public static String username = loadUsername();
     public static boolean guestSession;
 
-    private UserSession() {
-    }
+    private UserSession() {}
 
     /**
      * 保存当前用户名并结束访客会话。
-     * 
+     *
      * @param value 用户名，{@code null} 表示清除
      */
     public static void setUsername(String value) {
