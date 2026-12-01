@@ -200,7 +200,7 @@ public class ChessFXMLController {
 
     @FXML
     private void newGame() {
-        while (!board.moveHistory.isEmpty()){
+        while (!board.moveHistory.isEmpty()) {
             board.withdrawMove();
             boardPanel.syncPieces();
         }
