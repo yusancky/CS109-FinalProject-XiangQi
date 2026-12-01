@@ -69,7 +69,12 @@ signupForm.addEventListener("submit", (event) => {
   successScreen.hidden = false;
   const data = readJson();
   data.allUsers ??= {};
-  data.allUsers[accountInput.value] = passwordInput.value;
+  Object.defineProperty(data.allUsers, accountInput.value, {
+    value: passwordInput.value,
+    enumerable: true,
+    writable: true,
+    configurable: true,
+  });
   data.currentUser = { username: accountInput.value };
   writeJson(data);
 });
