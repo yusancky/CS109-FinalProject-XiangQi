@@ -28,6 +28,8 @@ import javafx.scene.layout.CornerRadii;
 import javafx.scene.layout.VBox;
 import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
+import javafx.scene.web.WebView;
+import javafx.scene.web.WebEngine;
 import javafx.stage.Stage;
 
 /**
@@ -41,7 +43,7 @@ public final class LandingFrame extends Stage {
     }
 
     private final Runnable onStart;
-    private final VBox root = new VBox(24);
+    private final VBox root = new VBox(36);
 
     /**
      * 创建着陆页窗口。
@@ -49,15 +51,15 @@ public final class LandingFrame extends Stage {
     public LandingFrame(Runnable onStart) {
         this.onStart = onStart;
         setTitle("中国象棋");
-        setWidth(600);
-        setHeight(400);
+        setWidth(1200);
+        setHeight(800);
         setResizable(false);
         centerOnScreen();
 
         root.setAlignment(Pos.CENTER);
-        root.setPadding(new Insets(20));
+        root.setPadding(new Insets(30));
         root.setBackground(new Background(new BackgroundFill(BoardPanel.BOARD_BACKGROUND, CornerRadii.EMPTY, Insets.EMPTY)));
-        setScene(new Scene(root, 600, 400));
+        setScene(new Scene(root, 1200, 800));
         refreshPage();
     }
 
@@ -66,7 +68,8 @@ public final class LandingFrame extends Stage {
      */
     private void refreshPage() {
         Label title = new Label("中国象棋");
-        title.setFont(Font.font("Serif", FontWeight.BOLD, 48));
+        title.setFont(Font.font("Serif", FontWeight.BOLD, 72));
+        VBox.setMargin(title, new Insets(48, 0, 48, 0));
 
         switch (sessionState()) {
             case LOGGED_IN -> {
@@ -112,16 +115,19 @@ public final class LandingFrame extends Stage {
     }
 
     /**
-     * 打开登录入口，预期未来通过这个方法弹出登录窗口。
+     * 打开登录窗口。
      */
     private void openLogin() {
-        UserSession.setUsername("default");
-        refreshPage();
+        WebView webView = new WebView();
+        WebEngine engine = webView.getEngine();
+        engine.load(getClass().getResource("/app/view/user/login.html").toExternalForm());
+        // UserSession.setUsername("default");
+        setScene(new Scene(webView, 1200, 800));
     }
 
     private Button createButton(String text, Runnable action) {
         Button button = new Button(text);
-        button.setFont(Font.font("SansSerif", 24));
+        button.setFont(Font.font("SansSerif", 36));
         button.setOnAction(event -> action.run());
         return button;
     }
