@@ -23,8 +23,10 @@ function showScreen(screen) {
 
 loginForm.addEventListener("submit", (event) => {
   event.preventDefault();
+  // TODO：判断密码是否正确
   if (passwordInput.value === "1234") {
     showScreen(successScreen);
+    // TODO：登录
   } else {
     showScreen(warningScreen);
   }

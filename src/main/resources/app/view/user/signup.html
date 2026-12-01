@@ -2,20 +2,17 @@
 <html lang="zh-Hans-CN">
   <head>
     <meta charset="UTF-8" />
-    <title>登录</title>
-    <link
-      rel="stylesheet"
-      href="https://res.wx.qq.com/t/wx_fed/weui-source/res/2.6.26/weui.min.css"
-    />
+    <title>注册</title>
+    <link rel="stylesheet" href="weui/weui.css" />
     <link rel="stylesheet" href="stylesheet.css" />
-    <script src="login.js" defer></script>
+    <script src="signup.js" defer></script>
   </head>
 
   <body>
     <main class="page">
-      <section id="login-screen" class="weui-form">
-        <h1 class="weui-form__title" style="text-align: center">登录</h1>
-        <form id="login-form">
+      <section id="signup-screen" class="weui-form">
+        <h1 class="weui-form__title" style="text-align: center">注册</h1>
+        <form id="signup-form">
           <div class="weui-form__control-area">
             <div class="weui-cells__group weui-cells__group_form">
               <div class="weui-cells weui-cells_form">
@@ -46,11 +43,49 @@
                       name="password"
                       type="password"
                       placeholder="请输入密码"
-                      autocomplete="current-password"
+                      autocomplete="new-password"
                       required
                     />
                   </span>
                 </label>
+                <label
+                  id="confirm-password-cell"
+                  class="weui-cell weui-cell_active"
+                  for="confirm-password"
+                >
+                  <span class="weui-cell__hd"
+                    ><span class="weui-label">确认密码</span></span
+                  >
+                  <span class="weui-cell__bd">
+                    <input
+                      id="confirm-password"
+                      class="weui-input"
+                      name="confirm-password"
+                      type="password"
+                      placeholder="请再次输入密码"
+                      autocomplete="new-password"
+                      required
+                    />
+                  </span>
+                  <span
+                    id="confirm-password-warning"
+                    class="weui-cell__ft"
+                    hidden
+                  >
+                    <i class="weui-icon-warn"></i>
+                  </span>
+                </label>
+              </div>
+              <div
+                role="alert"
+                id="password-mismatch-warning"
+                class="weui-cells__tips weui-cells__tips_warn"
+                hidden
+              >
+                输入的密码不一致
+              </div>
+              <div class="weui-cells__tips">
+                已有账号？<a class="weui-link" href="login.html">去登录</a>
               </div>
             </div>
           </div>
@@ -60,7 +95,7 @@
               type="submit"
               disabled
             >
-              登录
+              注册
             </button>
           </div>
         </form>
@@ -71,28 +106,7 @@
           <i class="weui-icon-success weui-icon_msg" aria-hidden="true"></i>
         </div>
         <div class="weui-msg__text-area">
-          <h2 class="weui-msg__title">登录成功</h2>
-        </div>
-      </section>
-
-      <section id="warning-screen" class="weui-msg" aria-live="polite" hidden>
-        <div class="weui-msg__icon-area">
-          <i class="weui-icon-warn weui-icon_msg" aria-hidden="true"></i>
-        </div>
-        <div class="weui-msg__text-area">
-          <h2 class="weui-msg__title">登录失败</h2>
-          <p class="weui-msg__desc">账号或密码错误，请检查后重试。</p>
-        </div>
-        <div class="weui-msg__opr-area">
-          <div class="weui-btn-area">
-            <button
-              class="weui-btn weui-btn_primary"
-              type="button"
-              data-retry-login
-            >
-              重试
-            </button>
-          </div>
+          <h2 class="weui-msg__title">注册成功，已自动登录</h2>
         </div>
       </section>
     </main>
