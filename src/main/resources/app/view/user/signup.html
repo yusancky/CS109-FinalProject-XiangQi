@@ -1,115 +1,95 @@
 <!doctype html>
-<html lang="zh-Hans-CN">
-  <head>
-    <meta charset="UTF-8" />
-    <title>注册</title>
-    <link rel="stylesheet" href="weui/weui.css" />
-    <link rel="stylesheet" href="stylesheet.css" />
-    <script src="json.js" defer></script>
-    <script src="signup.js" defer></script>
-  </head>
 
-  <body>
-    <main class="page">
-      <section id="signup-screen" class="weui-form">
-        <h1 class="weui-form__title" style="text-align: center">注册</h1>
-        <form id="signup-form">
-          <div class="weui-form__control-area">
-            <div class="weui-cells__group weui-cells__group_form">
-              <div class="weui-cells weui-cells_form">
-                <label class="weui-cell weui-cell_active" for="account">
-                  <span class="weui-cell__hd"
-                    ><span class="weui-label">账号</span></span
-                  >
-                  <span class="weui-cell__bd">
-                    <input
-                      id="account"
-                      class="weui-input"
-                      name="account"
-                      type="text"
-                      placeholder="请输入账号"
-                      autocomplete="username"
-                      required
-                    />
-                  </span>
-                </label>
-                <label class="weui-cell weui-cell_active" for="password">
-                  <span class="weui-cell__hd"
-                    ><span class="weui-label">密码</span></span
-                  >
-                  <span class="weui-cell__bd">
-                    <input
-                      id="password"
-                      class="weui-input"
-                      name="password"
-                      type="password"
-                      placeholder="请输入密码"
-                      autocomplete="new-password"
-                      required
-                    />
-                  </span>
-                </label>
-                <label
-                  id="confirm-password-cell"
-                  class="weui-cell weui-cell_active"
-                  for="confirm-password"
-                >
-                  <span class="weui-cell__hd"
-                    ><span class="weui-label">确认密码</span></span
-                  >
-                  <span class="weui-cell__bd">
-                    <input
-                      id="confirm-password"
-                      class="weui-input"
-                      name="confirm-password"
-                      type="password"
-                      placeholder="请再次输入密码"
-                      autocomplete="new-password"
-                      required
-                    />
-                  </span>
-                  <span
-                    id="confirm-password-warning"
-                    class="weui-cell__ft"
-                    hidden
-                  >
-                    <i class="weui-icon-warn"></i>
-                  </span>
-                </label>
-              </div>
-              <div
-                role="alert"
-                id="password-mismatch-warning"
-                class="weui-cells__tips weui-cells__tips_warn"
-                hidden
-              >
-                输入的密码不一致
-              </div>
-              <div class="weui-cells__tips">
-                已有账号？<a class="weui-link" href="login.html">去登录</a>
-              </div>
+<!--
+    Copyright 2026 yusancky
+    Copyright 2026 li-ziliu
+
+    Licensed under the Apache License, Version 2.0 (the "License");
+    you may not use this file except in compliance with the License.
+    You may obtain a copy of the License at
+
+        http://www.apache.org/licenses/LICENSE-2.0
+
+    Unless required by applicable law or agreed to in writing, software
+    distributed under the License is distributed on an "AS IS" BASIS,
+    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+    See the License for the specific language governing permissions and
+    limitations under the License.
+-->
+
+<html lang="zh-Hans-CN">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>注册</title>
+  <link rel="stylesheet" href="weui/weui.css" />
+  <link rel="stylesheet" href="stylesheet.css" />
+  <script src="json.js" defer></script>
+  <script src="signup.js" defer></script>
+</head>
+
+<body>
+  <main class="page">
+    <section id="signup-screen" class="weui-form">
+      <h1 class="weui-form__title" style="text-align: center">注册</h1>
+      <form id="signup-form">
+        <div class="weui-form__control-area">
+          <div class="weui-cells__group weui-cells__group_form">
+            <label id="account-cell" class="weui-cell weui-cell_active" for="account">
+              <span class="weui-cell__hd"><span class="weui-label">账号</span></span>
+              <span class="weui-cell__bd">
+                <input id="account" class="weui-input" name="account" type="text" placeholder="请输入账号"
+                  autocomplete="username" required />
+              </span>
+              <span id="account-warning-icon" class="weui-cell__ft" hidden>
+                <i class="weui-icon-warn"></i>
+              </span>
+            </label>
+            <div role="alert" id="account-occupied-warning" class="weui-cells__tips weui-cells__tips_warn" hidden>
+              用户名已被占用
+            </div>
+            <label class="weui-cell weui-cell_active" for="password">
+              <span class="weui-cell__hd"><span class="weui-label">密码</span></span>
+              <span class="weui-cell__bd">
+                <input id="password" class="weui-input" name="password" type="password" placeholder="请输入密码"
+                  autocomplete="new-password" required />
+              </span>
+            </label>
+            <label id="confirm-password-cell" class="weui-cell weui-cell_active" for="confirm-password">
+              <span class="weui-cell__hd"><span class="weui-label">确认密码</span></span>
+              <span class="weui-cell__bd">
+                <input id="confirm-password" class="weui-input" name="confirm-password" type="password"
+                  placeholder="请再次输入密码" autocomplete="new-password" required />
+              </span>
+              <span id="confirm-password-warning" class="weui-cell__ft" hidden>
+                <i class="weui-icon-warn"></i>
+              </span>
+            </label>
+            <div role="alert" id="password-mismatch-warning" class="weui-cells__tips weui-cells__tips_warn" hidden>
+              输入的密码不一致
             </div>
           </div>
-          <div class="weui-form__opr-area">
-            <button
-              class="weui-btn weui-btn_primary weui-btn_disabled"
-              type="submit"
-              disabled
-            >
-              注册
-            </button>
+          <div class="weui-cells__tips">
+            已有账号？<a class="weui-link" href="login.html">去登录</a>
           </div>
-        </form>
-      </section>
+        </div>
+        <div class="weui-form__opr-area">
+          <button class="weui-btn weui-btn_primary weui-btn_disabled" type="submit" disabled>
+            注册
+          </button>
+        </div>
+      </form>
+    </section>
 
-      <section id="success-screen" class="weui-msg" aria-live="polite" hidden>
-        <div class="weui-msg__icon-area">
-          <i class="weui-icon-success weui-icon_msg" aria-hidden="true"></i>
-        </div>
-        <div class="weui-msg__text-area">
-          <h2 class="weui-msg__title">注册成功，已自动登录</h2>
-        </div>
-      </section>
-    </main>
-  </body>
+    <section id="success-screen" class="weui-msg" aria-live="polite" hidden>
+      <div class="weui-msg__icon-area">
+        <i class="weui-icon-success weui-icon_msg" aria-hidden="true"></i>
+      </div>
+      <div class="weui-msg__text-area">
+        <h2 class="weui-msg__title">注册成功，已自动登录</h2>
+      </div>
+    </section>
+  </main>
+</body>
+
 </html>

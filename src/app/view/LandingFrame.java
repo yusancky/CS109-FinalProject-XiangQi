@@ -18,6 +18,8 @@ package app.view;
 
 import app.bridge.JsonBridge;
 import app.model.UserSession;
+import app.util.JsonStore;
+import javafx.animation.PauseTransition;
 import javafx.concurrent.Worker.State;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
@@ -33,6 +35,7 @@ import javafx.scene.text.FontWeight;
 import javafx.scene.web.WebEngine;
 import javafx.scene.web.WebView;
 import javafx.stage.Stage;
+import javafx.util.Duration;
 import netscape.javascript.JSObject;
 
 /**
@@ -47,8 +50,11 @@ public final class LandingFrame extends Stage {
 
     private final Runnable onStart;
     private final VBox root = new VBox(36);
+    private final Scene menuScene = new Scene(root, 1200, 800);
+    private final Scene loginScene;
     private WebView webView;
     private WebEngine engine;
+    private String handledLoginUsername;
 
     /**
      * 创建着陆页窗口。
@@ -64,12 +70,30 @@ public final class LandingFrame extends Stage {
         root.setAlignment(Pos.CENTER);
         root.setPadding(new Insets(30));
         root.setBackground(new Background(new BackgroundFill(BoardPanel.BOARD_BACKGROUND, CornerRadii.EMPTY, Insets.EMPTY)));
-        setScene(new Scene(root, 1200, 800));
+        setScene(menuScene);
         refreshPage();
 
         webView = new WebView();
         engine = webView.getEngine();
+        loginScene = new Scene(webView, 1200, 800);
         JsonBridge jsonBridge = new JsonBridge();
+        JsonStore.onSave(data -> {
+            var currentUser = data.optJSONObject("currentUser");
+            String username = currentUser == null ? "" : currentUser.optString("username", "");
+            if (username.isBlank()) {
+                handledLoginUsername = null;
+                return;
+            }
+            if (username.equals(handledLoginUsername)) {
+                return;
+            }
+            handledLoginUsername = username;
+            UserSession.username = username;
+            UserSession.guestSession = false;
+            PauseTransition delay = new PauseTransition(Duration.seconds(1));
+            delay.setOnFinished(event -> showMenu());
+            delay.play();
+        });
         engine.getLoadWorker().stateProperty().addListener((observable, oldState, newState) -> {
             if (newState == State.SUCCEEDED) {
                 JSObject window = (JSObject) engine.executeScript("window");
@@ -131,11 +155,19 @@ public final class LandingFrame extends Stage {
     }
 
     /**
+     * 刷新并切回主菜单场景。
+     */
+    private void showMenu() {
+        refreshPage();
+        setScene(menuScene);
+    }
+
+    /**
      * 打开登录窗口。
      */
     private void openLogin() {
-        setScene(new Scene(webView, 1200, 800));
-        // TODO: UserSession.setUsername("default");
+        setScene(loginScene);
+        engine.load(getClass().getResource("/app/view/user/login.html").toExternalForm());
     }
 
     private Button createButton(String text, Runnable action) {

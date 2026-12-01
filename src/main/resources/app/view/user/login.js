@@ -1,3 +1,19 @@
+/**
+ * Copyright 2026 yusancky
+ * Copyright 2026 li-ziliu
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
 const loginForm = document.getElementById("login-form");
 const accountInput = document.getElementById("account");
 const passwordInput = document.getElementById("password");
@@ -23,10 +39,12 @@ function showScreen(screen) {
 
 loginForm.addEventListener("submit", (event) => {
   event.preventDefault();
-  // TODO：判断密码是否正确
-  if (passwordInput.value === "1234") {
+  const data = readJson();
+  const storedPassword = data.allUsers?.[accountInput.value];
+  if (storedPassword === passwordInput.value) {
     showScreen(successScreen);
-    // TODO：登录
+    data.currentUser = { username: accountInput.value };
+    writeJson(data);
   } else {
     showScreen(warningScreen);
   }
