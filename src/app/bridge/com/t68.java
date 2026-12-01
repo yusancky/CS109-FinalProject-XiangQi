@@ -27,10 +27,6 @@ import app.model.piece.impl.Horse;
 import app.model.piece.impl.Soldier;
 import com.t68.xiangqi.Notation;
 
-/**
- * Bridges this application's piece model to the integer-board API used by
- * {@link Notation}.
- */
 public final class t68 {
     public static final int COLS = Board.COLS;
     public static final int ROWS = Board.ROWS;

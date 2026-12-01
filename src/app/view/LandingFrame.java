@@ -16,7 +16,9 @@
  */
 package app.view;
 
+import app.bridge.JsonBridge;
 import app.model.UserSession;
+import javafx.concurrent.Worker.State;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
@@ -28,9 +30,10 @@ import javafx.scene.layout.CornerRadii;
 import javafx.scene.layout.VBox;
 import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
-import javafx.scene.web.WebView;
 import javafx.scene.web.WebEngine;
+import javafx.scene.web.WebView;
 import javafx.stage.Stage;
+import netscape.javascript.JSObject;
 
 /**
  * 在同一窗口中实现登录入口和主菜单展示。
@@ -44,6 +47,8 @@ public final class LandingFrame extends Stage {
 
     private final Runnable onStart;
     private final VBox root = new VBox(36);
+    private WebView webView;
+    private WebEngine engine;
 
     /**
      * 创建着陆页窗口。
@@ -61,6 +66,17 @@ public final class LandingFrame extends Stage {
         root.setBackground(new Background(new BackgroundFill(BoardPanel.BOARD_BACKGROUND, CornerRadii.EMPTY, Insets.EMPTY)));
         setScene(new Scene(root, 1200, 800));
         refreshPage();
+
+        webView = new WebView();
+        engine = webView.getEngine();
+        JsonBridge jsonBridge = new JsonBridge();
+        engine.getLoadWorker().stateProperty().addListener((observable, oldState, newState) -> {
+            if (newState == State.SUCCEEDED) {
+                JSObject window = (JSObject) engine.executeScript("window");
+                window.setMember("jsonBridge", jsonBridge);
+            }
+        });
+        engine.load(getClass().getResource("/app/view/user/login.html").toExternalForm());
     }
 
     /**
@@ -118,11 +134,8 @@ public final class LandingFrame extends Stage {
      * 打开登录窗口。
      */
     private void openLogin() {
-        WebView webView = new WebView();
-        WebEngine engine = webView.getEngine();
-        engine.load(getClass().getResource("/app/view/user/login.html").toExternalForm());
-        // UserSession.setUsername("default");
         setScene(new Scene(webView, 1200, 800));
+        // TODO: UserSession.setUsername("default");
     }
 
     private Button createButton(String text, Runnable action) {

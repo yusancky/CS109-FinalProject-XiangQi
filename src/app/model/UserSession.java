@@ -38,12 +38,12 @@ public final class UserSession {
     public static void setUsername(String value) {
         try {
             JSONObject root = JsonStore.data();
-            JSONObject session = root.optJSONObject("session");
-            if (session == null) {
-                session = new JSONObject();
-                root.put("session", session);
+            JSONObject currentUser = root.optJSONObject("currentUser");
+            if (currentUser == null) {
+                currentUser = new JSONObject();
+                root.put("currentUser", currentUser);
             }
-            session.put("username", value == null ? "" : value);
+            currentUser.put("username", value == null ? "" : value);
             JsonStore.save();
             username = value;
             guestSession = false;
@@ -56,8 +56,8 @@ public final class UserSession {
      * 从应用数据读取用户名，空白或未保存时返回 {@code null}。
      */
     private static String loadUsername() {
-        JSONObject session = JsonStore.data().optJSONObject("session");
-        String value = session == null ? "" : session.optString("username", "");
+        JSONObject currentUser = JsonStore.data().optJSONObject("currentUser");
+        String value = currentUser == null ? "" : currentUser.optString("username", "");
         return value.isBlank() ? null : value;
     }
 }
