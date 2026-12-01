@@ -16,9 +16,10 @@
  */
 package app.bridge;
 
-import app.util.JsonStore;
 import java.io.IOException;
 import java.util.List;
+
+import app.util.JsonStore;
 import org.json.JSONObject;
 
 /**

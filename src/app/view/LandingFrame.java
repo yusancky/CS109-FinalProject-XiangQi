@@ -77,30 +77,35 @@ public final class LandingFrame extends Stage {
         engine = webView.getEngine();
         loginScene = new Scene(webView, 1200, 800);
         JsonBridge jsonBridge = new JsonBridge();
-        JsonStore.onSave(data -> {
-            var currentUser = data.optJSONObject("currentUser");
-            String username = currentUser == null ? "" : currentUser.optString("username", "");
-            if (username.isBlank()) {
-                handledLoginUsername = null;
-                return;
-            }
-            if (username.equals(handledLoginUsername)) {
-                return;
-            }
-            handledLoginUsername = username;
-            UserSession.username = username;
-            UserSession.guestSession = false;
-            PauseTransition delay = new PauseTransition(Duration.seconds(1));
-            delay.setOnFinished(event -> showMenu());
-            delay.play();
-        });
-        engine.getLoadWorker().stateProperty().addListener((observable, oldState, newState) -> {
-            if (newState == State.SUCCEEDED) {
-                JSObject window = (JSObject) engine.executeScript("window");
-                window.setMember("jsonBridge", jsonBridge);
-            }
-        });
-        engine.load(getClass().getResource("/app/view/user/login.html").toExternalForm());
+        JsonStore.onSave(
+                data -> {
+                    var currentUser = data.optJSONObject("currentUser");
+                    String username = currentUser == null ? "" : currentUser.optString("username", "");
+                    if (username.isBlank()) {
+                        handledLoginUsername = null;
+                        return;
+                    }
+                    if (username.equals(handledLoginUsername)) {
+                        return;
+                    }
+                    handledLoginUsername = username;
+                    UserSession.username = username;
+                    UserSession.guestSession = false;
+                    PauseTransition delay = new PauseTransition(Duration.seconds(1));
+                    delay.setOnFinished(event -> showMenu());
+                    delay.play();
+                });
+        engine.getLoadWorker()
+              .stateProperty()
+              .addListener((observable, oldState, newState) -> {
+                  if (newState == State.SUCCEEDED) {
+                      JSObject window = (JSObject) engine.executeScript("window");
+                      window.setMember("jsonBridge", jsonBridge);
+                  }
+              });
+        engine.load(getClass()
+                .getResource("/app/view/user/login.html")
+                .toExternalForm());
     }
 
     /**
@@ -167,7 +172,9 @@ public final class LandingFrame extends Stage {
      */
     private void openLogin() {
         setScene(loginScene);
-        engine.load(getClass().getResource("/app/view/user/login.html").toExternalForm());
+        engine.load(getClass()
+                .getResource("/app/view/user/login.html")
+                .toExternalForm());
     }
 
     private Button createButton(String text, Runnable action) {
