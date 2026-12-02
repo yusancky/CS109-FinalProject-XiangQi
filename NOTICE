@@ -2,24 +2,31 @@ CS109-FinalProject-XiangQi
 Copyright 2026 yusancky
 Copyright 2026 li-ziliu
 
-## third-party code
-
-This project uses the following third-party code licensed under a modified MIT License:
+This project uses the following third-party Java source code licensed under a modified MIT License:
 
 - T68 中国象棋电子棋盘 + 记谱器 v1.4 通用版 - 中文标准纵线记谱（纯文本、最紧凑的传统棋谱写法）。
   Source: https://github.com/leadalltheway/t68-xiangqi-board/tree/95a0956f1bfd4df597679168708a4d5a14f61a22/src/main/java/com/t68/xiangqi/Notation.java
   Copyright: 2026 T68 Xiangqi contributors
   File: src/com/t68/xiangqi/Notation.java
   License: src/com/t68/xiangqi/LICENSE
+  LicenseWeb: https://github.com/leadalltheway/t68-xiangqi-board/blob/95a0956f1bfd4df597679168708a4d5a14f61a22/LICENSE
 
-## third-party resources
+This project uses the following third-party CSS binary licensed under the MIT License:
+
+- WeUI v2.6.26
+  Source: https://github.com/Tencent/weui/blob/v2.6.26/dist/style/weui.css
+  Copyright: 2017 THL A29 Limited, a Tencent company
+  Copyright: 2026 Tencent, Inc.
+  File: src/main/resources/app/view/user/weui/weui.css
+  License: src/main/resources/app/view/user/weui/LICENSE.txt
+  LicenseWeb: https://github.com/Tencent/weui/blob/v2.6.26/LICENSE.txt
 
 This project uses the following third-party resource dedicated to the public domain via CC0 1.0 Universal:
 
 - Game Icon Pack v1.4
   Source: https://github.com/Nieobie/game-icon-pack/tree/v1.4
   Resource: src/main/resources/icons/*
-  License:  src/main/resources/icons/license
+  License: src/main/resources/icons/license
   LicenseWeb: https://creativecommons.org/publicdomain/zero/1.0/
 
 This project uses the following third-party resource licensed under Attribution 4.0 International:

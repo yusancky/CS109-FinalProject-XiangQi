@@ -16,7 +16,11 @@
  */
 package app.view;
 
+import app.bridge.JsonBridge;
 import app.model.UserSession;
+import app.util.JsonStore;
+import javafx.animation.PauseTransition;
+import javafx.concurrent.Worker.State;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
@@ -28,7 +32,11 @@ import javafx.scene.layout.CornerRadii;
 import javafx.scene.layout.VBox;
 import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
+import javafx.scene.web.WebEngine;
+import javafx.scene.web.WebView;
 import javafx.stage.Stage;
+import javafx.util.Duration;
+import netscape.javascript.JSObject;
 
 /**
  * 在同一窗口中实现登录入口和主菜单展示。
@@ -41,7 +49,12 @@ public final class LandingFrame extends Stage {
     }
 
     private final Runnable onStart;
-    private final VBox root = new VBox(24);
+    private final VBox root = new VBox(36);
+    private final Scene menuScene = new Scene(root, 1200, 800);
+    private final Scene loginScene;
+    private WebView webView;
+    private WebEngine engine;
+    private String handledLoginUsername;
 
     /**
      * 创建着陆页窗口。
@@ -49,16 +62,50 @@ public final class LandingFrame extends Stage {
     public LandingFrame(Runnable onStart) {
         this.onStart = onStart;
         setTitle("中国象棋");
-        setWidth(600);
-        setHeight(400);
+        setWidth(1200);
+        setHeight(800);
         setResizable(false);
         centerOnScreen();
 
         root.setAlignment(Pos.CENTER);
-        root.setPadding(new Insets(20));
+        root.setPadding(new Insets(30));
         root.setBackground(new Background(new BackgroundFill(BoardPanel.BOARD_BACKGROUND, CornerRadii.EMPTY, Insets.EMPTY)));
-        setScene(new Scene(root, 600, 400));
+        setScene(menuScene);
         refreshPage();
+
+        webView = new WebView();
+        engine = webView.getEngine();
+        loginScene = new Scene(webView, 1200, 800);
+        JsonBridge jsonBridge = new JsonBridge();
+        JsonStore.onSave(
+                data -> {
+                    var currentUser = data.optJSONObject("currentUser");
+                    String username = currentUser == null ? "" : currentUser.optString("username", "");
+                    if (username.isBlank()) {
+                        handledLoginUsername = null;
+                        return;
+                    }
+                    if (username.equals(handledLoginUsername)) {
+                        return;
+                    }
+                    handledLoginUsername = username;
+                    UserSession.username = username;
+                    UserSession.guestSession = false;
+                    PauseTransition delay = new PauseTransition(Duration.seconds(1));
+                    delay.setOnFinished(event -> showMenu());
+                    delay.play();
+                });
+        engine.getLoadWorker()
+              .stateProperty()
+              .addListener((observable, oldState, newState) -> {
+                  if (newState == State.SUCCEEDED) {
+                      JSObject window = (JSObject) engine.executeScript("window");
+                      window.setMember("jsonBridge", jsonBridge);
+                  }
+              });
+        engine.load(getClass()
+                .getResource("/app/view/user/login.html")
+                .toExternalForm());
     }
 
     /**
@@ -66,7 +113,8 @@ public final class LandingFrame extends Stage {
      */
     private void refreshPage() {
         Label title = new Label("中国象棋");
-        title.setFont(Font.font("Serif", FontWeight.BOLD, 48));
+        title.setFont(Font.font("Serif", FontWeight.BOLD, 72));
+        VBox.setMargin(title, new Insets(48, 0, 48, 0));
 
         switch (sessionState()) {
             case LOGGED_IN -> {
@@ -112,16 +160,26 @@ public final class LandingFrame extends Stage {
     }
 
     /**
-     * 打开登录入口，预期未来通过这个方法弹出登录窗口。
+     * 刷新并切回主菜单场景。
+     */
+    private void showMenu() {
+        refreshPage();
+        setScene(menuScene);
+    }
+
+    /**
+     * 打开登录窗口。
      */
     private void openLogin() {
-        UserSession.setUsername("default");
-        refreshPage();
+        setScene(loginScene);
+        engine.load(getClass()
+                .getResource("/app/view/user/login.html")
+                .toExternalForm());
     }
 
     private Button createButton(String text, Runnable action) {
         Button button = new Button(text);
-        button.setFont(Font.font("SansSerif", 24));
+        button.setFont(Font.font("SansSerif", 36));
         button.setOnAction(event -> action.run());
         return button;
     }

@@ -16,7 +16,7 @@ java {
 
 javafx {
     version = '25.0.5'
-    modules = ['javafx.controls', 'javafx.fxml','javafx.media']
+    modules = ['javafx.controls', 'javafx.fxml', 'javafx.media', 'javafx.web']
 }
 
 sourceSets {
@@ -43,10 +43,10 @@ tasks.named('startScripts') {
     doLast {
         unixScript.text = unixScript.text.replace(
                 'exec "$JAVACMD" "$@"',
-                'exec "$JAVACMD" --module-path "$APP_HOME/lib" --add-modules javafx.controls,javafx.fxml,javafx.media "$@"')
+                'exec "$JAVACMD" --module-path "$APP_HOME/lib" --add-modules javafx.controls,javafx.fxml,javafx.media,javafx.web "$@"')
         windowsScript.text = windowsScript.text.replace(
                 '  -classpath "%CLASSPATH%" app.Main',
-                ' --module-path "%APP_HOME%\\lib" --add-modules javafx.controls,javafx.fxml,javafx.media -classpath "%CLASSPATH%" app.Main')
+                ' --module-path "%APP_HOME%\\lib" --add-modules javafx.controls,javafx.fxml,javafx.media,javafx.web -classpath "%CLASSPATH%" app.Main')
     }
 }
 

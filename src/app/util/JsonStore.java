@@ -21,7 +21,10 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Locale;
+import java.util.function.Consumer;
 
 import org.json.JSONObject;
 
@@ -30,9 +33,17 @@ import org.json.JSONObject;
  */
 public final class JsonStore {
     private static final Path FILE = applicationDataFile();
+    private static final List<Consumer<JSONObject>> SAVE_LISTENERS = new ArrayList<>();
     private static JSONObject data;
 
     private JsonStore() {}
+
+    /**
+     * 返回一个保存成功后调用的监听器入口。
+     */
+    public static void onSave(Consumer<JSONObject> listener) {
+        SAVE_LISTENERS.add(listener);
+    }
 
     /**
      * 返回整个存档的根对象。
@@ -53,6 +64,9 @@ public final class JsonStore {
             Files.move(tmp, FILE, StandardCopyOption.REPLACE_EXISTING);
         } catch (IOException | RuntimeException e) {
             throw new IOException("Unable to write " + FILE, e);
+        }
+        for (Consumer<JSONObject> listener : SAVE_LISTENERS) {
+            listener.accept(data());
         }
     }
 
