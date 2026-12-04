@@ -21,12 +21,19 @@ This project uses the following third-party CSS binary licensed under the MIT Li
   License: src/main/resources/app/view/user/weui/LICENSE.txt
   LicenseWeb: https://github.com/Tencent/weui/blob/v2.6.26/LICENSE.txt
 
+This project uses the following third-party resource dedicated to the public domain:
+
+- Pieces for Xiangqi
+  Source: Wikimedia Commons
+  Resource: src/main/resources/images/pieces/*
+  Changes: Split each file into 2 files, one for black pieces, one for white pieces.
+
 This project uses the following third-party resource dedicated to the public domain via CC0 1.0 Universal:
 
 - Game Icon Pack v1.4
   Source: https://github.com/Nieobie/game-icon-pack/tree/v1.4
-  Resource: src/main/resources/icons/*
-  License: src/main/resources/icons/license
+  Resource: src/main/resources/images/icons/*
+  License: src/main/resources/images/icons/license
   LicenseWeb: https://creativecommons.org/publicdomain/zero/1.0/
 
 This project uses the following third-party resource licensed under Attribution 4.0 International:
