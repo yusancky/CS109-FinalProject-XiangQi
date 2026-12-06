@@ -62,7 +62,7 @@
         </TableView>
         <HBox prefHeight="80" alignment="CENTER">
             <ImageView fx:id="timeIcon" fitWidth="50" fitHeight="50"/>
-            <Hbox prefWidth="40"/>
+            <HBox prefWidth="40"/>
             <ImageView fx:id="timeDigit1" fitWidth="50" fitHeight="50"/>
             <ImageView fx:id="timeDigit2" fitWidth="50" fitHeight="50"/>
         </HBox>
