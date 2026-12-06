@@ -21,8 +21,12 @@ import java.util.ArrayList;
 
 import app.model.Board;
 import app.model.piece.Piece;
+import app.util.Svg;
+import javafx.scene.Group;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import javafx.scene.layout.Pane;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
@@ -66,6 +70,10 @@ public final class BoardPanel extends Pane {
     private int highlightedRow = Board.NO_SELECTION;
     private int highlightedCol = Board.NO_SELECTION;
 
+    // qwq版皮肤
+    private Group skinGroup = new Group();
+    private boolean useQwqSkin = true;
+
     /**
      * 为给定棋盘创建面板，并绘制初始棋盘。
      *
@@ -75,7 +83,7 @@ public final class BoardPanel extends Pane {
         this.board = board;
         setPrefSize(BOARD_WIDTH, BOARD_HEIGHT);
         canvas = new Canvas(BOARD_WIDTH, BOARD_HEIGHT);
-        getChildren().add(canvas);
+        getChildren().addAll(canvas, skinGroup);
         syncPieces();
     }
 
@@ -124,9 +132,39 @@ public final class BoardPanel extends Pane {
         g.setFill(BOARD_BACKGROUND);
         g.fillRect(0, 0, BOARD_WIDTH, BOARD_HEIGHT);
         paintComponent(g);
-        drawPieces(g);
+        if (useQwqSkin) {
+            skinGroup.setVisible(true);
+            renderQwqSkin();
+        } else {
+            skinGroup.setVisible(false);
+            drawPieces(g);
+        }
         drawLastMove(g);
         paintChildren(g);
+    }
+
+    public void renderQwqSkin() {
+        skinGroup.getChildren().clear();
+        for (int row = 0; row < Board.ROWS; row++) {
+            for (int col = 0; col < Board.COLS; col++) {
+                Piece piece =board.getPieceAt(row, col);
+                if(piece==null)continue;
+                String color = piece.isRed ? "red" : "black";
+                String svgPath = "/pieces/" + piece.getClass().getSimpleName() + "-" + color + ".svg";
+                Image image = new Svg(svgPath).toImage(CELL_SIZE, piece.isRed ?"#FF0000":"#000000", "#EFDBB3");
+                ImageView imageView = new ImageView();
+                imageView.setImage(image);
+                imageView.setFitWidth(CELL_SIZE); 
+                imageView.setPreserveRatio(true); 
+                imageView.setSmooth(true); 
+                imageView.setMouseTransparent(true);
+                double x=screenX(col)-imageView.getFitWidth()/2;
+                double y=screenY(row)-imageView.getFitHeight()/2;
+                imageView.setX(x);
+                imageView.setY(y);
+                skinGroup.getChildren().add(imageView);
+            }
+        }
     }
 
     private ArrayList<Point> currentValidPositions = new ArrayList<>();
