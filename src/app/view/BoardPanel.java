@@ -70,8 +70,7 @@ public final class BoardPanel extends Pane {
     private int highlightedRow = Board.NO_SELECTION;
     private int highlightedCol = Board.NO_SELECTION;
 
-    // qwq版皮肤
-    private Group skinGroup = new Group();
+    private Group qwqSkinGroup = new Group();
     private boolean useQwqSkin = true;
 
     /**
@@ -83,7 +82,7 @@ public final class BoardPanel extends Pane {
         this.board = board;
         setPrefSize(BOARD_WIDTH, BOARD_HEIGHT);
         canvas = new Canvas(BOARD_WIDTH, BOARD_HEIGHT);
-        getChildren().addAll(canvas, skinGroup);
+        getChildren().addAll(canvas, qwqSkinGroup);
         syncPieces();
     }
 
@@ -133,36 +132,37 @@ public final class BoardPanel extends Pane {
         g.fillRect(0, 0, BOARD_WIDTH, BOARD_HEIGHT);
         paintComponent(g);
         if (useQwqSkin) {
-            skinGroup.setVisible(true);
+            qwqSkinGroup.setVisible(true);
             renderQwqSkin();
         } else {
-            skinGroup.setVisible(false);
+            qwqSkinGroup.setVisible(false);
             drawPieces(g);
+        }
+        if (highlightedRow != Board.NO_SELECTION && highlightedCol != Board.NO_SELECTION) {
+            int radius = PIECE_RADIUS + SELECTION_RING_PADDING;
+            g.setStroke(SELECTION_HIGHLIGHT);
+            g.setLineWidth(SELECTION_RING_WIDTH);
+            g.strokeOval(screenX(highlightedCol) - radius, screenY(highlightedRow) - radius,
+                    radius * 2, radius * 2);
         }
         drawLastMove(g);
         paintChildren(g);
     }
 
     public void renderQwqSkin() {
-        skinGroup.getChildren().clear();
+        qwqSkinGroup.getChildren().clear();
         for (int row = 0; row < Board.ROWS; row++) {
             for (int col = 0; col < Board.COLS; col++) {
                 Piece piece =board.getPieceAt(row, col);
                 if(piece==null)continue;
                 String color = piece.isRed ? "red" : "black";
-                String svgPath = "/pieces/" + piece.getClass().getSimpleName() + "-" + color + ".svg";
-                Image image = new Svg(svgPath).toImage(CELL_SIZE, piece.isRed ?"#FF0000":"#000000", "#EFDBB3");
+                String svgPath = "/images/pieces/" + piece.getClass().getSimpleName() + "-" + color + ".svg";
+                Image image = new Svg(svgPath).toImage(PIECE_RADIUS * 2, piece.isRed ?"#FF0000":"#000000", "transparent");
                 ImageView imageView = new ImageView();
                 imageView.setImage(image);
-                imageView.setFitWidth(CELL_SIZE); 
-                imageView.setPreserveRatio(true); 
-                imageView.setSmooth(true); 
-                imageView.setMouseTransparent(true);
-                double x=screenX(col)-imageView.getFitWidth()/2;
-                double y=screenY(row)-imageView.getFitHeight()/2;
-                imageView.setX(x);
-                imageView.setY(y);
-                skinGroup.getChildren().add(imageView);
+                imageView.setX(screenX(col)-PIECE_RADIUS);
+                imageView.setY(screenY(row)-PIECE_RADIUS);
+                qwqSkinGroup.getChildren().add(imageView);
             }
         }
     }
@@ -196,7 +196,8 @@ public final class BoardPanel extends Pane {
                 g.fillOval(x - radius, y - radius, radius * 2,
                         radius * 2);
             } else {
-                int radius = PIECE_RADIUS - 1;
+                int dRadius = useQwqSkin ? 2 : -1;
+                int radius = PIECE_RADIUS + dRadius;
                 g.strokeOval(x - radius, y - radius, radius * 2,
                         radius * 2);
             }
@@ -284,25 +285,16 @@ public final class BoardPanel extends Pane {
                 if (piece == null) {
                     continue;
                 }
-                double cx = screenX(col);
-                double cy = screenY(row);
-                if (row == highlightedRow && col == highlightedCol) {
-                    int radius = PIECE_RADIUS + SELECTION_RING_PADDING;
-                    g.setStroke(SELECTION_HIGHLIGHT);
-                    g.setLineWidth(SELECTION_RING_WIDTH);
-                    g.strokeOval(cx - radius, cy - radius, radius * 2,
-                            radius * 2);
-                }
                 g.setFill(PIECE_FACE);
-                g.fillOval(cx - PIECE_RADIUS, cy - PIECE_RADIUS, PIECE_RADIUS * 2,
+                g.fillOval(screenX(col) - PIECE_RADIUS, screenY(row) - PIECE_RADIUS, PIECE_RADIUS * 2,
                         PIECE_RADIUS * 2);
                 g.setStroke(PIECE_BORDER);
                 g.setLineWidth(PIECE_BORDER_WIDTH);
-                g.strokeOval(cx - PIECE_RADIUS, cy - PIECE_RADIUS, PIECE_RADIUS * 2,
+                g.strokeOval(screenX(col) - PIECE_RADIUS, screenY(row) - PIECE_RADIUS, PIECE_RADIUS * 2,
                         PIECE_RADIUS * 2);
                 g.setFill(piece.isRed ? RED_PIECE_TEXT : BLACK_PIECE_TEXT);
                 g.setFont(PIECE_FONT);
-                drawCenteredText(g, piece.name, cx, cy);
+                drawCenteredText(g, piece.name, screenX(col), screenY(row));
             }
         }
     }
