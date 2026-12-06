@@ -35,7 +35,16 @@ public class Board {
     public enum GameResult {
         ONGOING,
         RED_WIN,
-        BLACK_WIN
+        BLACK_WIN,
+        DRAW
+    }
+
+    public enum GameEndReason {
+        DRAW,
+        CHECKMATE,
+        STALEMATE,
+        RESIGN,
+        TIMEOUT
     }
 
     public boolean isRedTurn = true;
@@ -295,12 +304,20 @@ public class Board {
     }
 
     /**
-     * 当前回合方认输，立即结束对局并判其对手获胜。若对局已结束则不做任何改变。
+     * 设置对局结果。
+     *
+     * @param isRed  胜方是否为红方
+     * @param reason 结束原因
      */
-    public void resign() {
-        if (!isGameOver()) {
-            gameResult = isRedTurn ? GameResult.BLACK_WIN : GameResult.RED_WIN;
+    public void finishGame(boolean isRed, GameEndReason reason) {
+        if (isGameOver()) {
+            return;
         }
+        gameResult = switch (reason) {
+            case DRAW -> GameResult.DRAW;
+            case CHECKMATE, STALEMATE, RESIGN, TIMEOUT ->
+                    isRed ? GameResult.RED_WIN : GameResult.BLACK_WIN;
+        };
     }
 
     public boolean isGameOver() {
@@ -309,6 +326,13 @@ public class Board {
 
     public GameResult getGameResult() {
         return gameResult;
+    }
+
+    /**
+     * 当前回合方认输。
+     */
+    public void resign() {
+        finishGame(!isRedTurn, GameEndReason.RESIGN);
     }
 
     /**
@@ -367,14 +391,14 @@ public class Board {
         pieces[toRow][toCol] = piece;
         moveHistory.add(move);
         if (eatenPiece instanceof General) {
-            gameResult = isRedTurn ? GameResult.RED_WIN : GameResult.BLACK_WIN;
+            finishGame(isRedTurn, GameEndReason.CHECKMATE);
         }
         isRedTurn = !isRedTurn;
         if (eatenPiece instanceof General) {
             return true;
         }
         if (!hasAnySafeMove()) {
-            gameResult = isRedTurn ? GameResult.BLACK_WIN : GameResult.RED_WIN;
+            finishGame(!isRedTurn, GameEndReason.STALEMATE);
         }
         return true;
     }
