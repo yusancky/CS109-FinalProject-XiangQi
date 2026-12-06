@@ -142,8 +142,8 @@ public final class BoardPanel extends Pane {
             int radius = PIECE_RADIUS + SELECTION_RING_PADDING;
             g.setStroke(SELECTION_HIGHLIGHT);
             g.setLineWidth(SELECTION_RING_WIDTH);
-            g.strokeOval(screenX(highlightedCol) - radius, screenY(highlightedRow) - radius,
-                    radius * 2, radius * 2);
+            g.strokeOval(screenX(highlightedCol) - radius, screenY(highlightedRow) - radius, radius * 2,
+                    radius * 2);
         }
         drawLastMove(g);
         paintChildren(g);
@@ -153,15 +153,17 @@ public final class BoardPanel extends Pane {
         qwqSkinGroup.getChildren().clear();
         for (int row = 0; row < Board.ROWS; row++) {
             for (int col = 0; col < Board.COLS; col++) {
-                Piece piece =board.getPieceAt(row, col);
-                if(piece==null)continue;
+                Piece piece = board.getPieceAt(row, col);
+                if (piece == null) {
+                    continue;
+                }
                 String color = piece.isRed ? "red" : "black";
                 String svgPath = "/images/pieces/" + piece.getClass().getSimpleName() + "-" + color + ".svg";
-                Image image = new Svg(svgPath).toImage(PIECE_RADIUS * 2, piece.isRed ?"#FF0000":"#000000", "transparent");
+                Image image = new Svg(svgPath).toImage(PIECE_RADIUS * 2, piece.isRed ? "#FF0000" : "#000000", "transparent");
                 ImageView imageView = new ImageView();
                 imageView.setImage(image);
-                imageView.setX(screenX(col)-PIECE_RADIUS);
-                imageView.setY(screenY(row)-PIECE_RADIUS);
+                imageView.setX(screenX(col) - PIECE_RADIUS);
+                imageView.setY(screenY(row) - PIECE_RADIUS);
                 qwqSkinGroup.getChildren().add(imageView);
             }
         }
