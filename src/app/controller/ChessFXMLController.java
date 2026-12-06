@@ -224,7 +224,11 @@ public class ChessFXMLController {
     private void setupTimer() {
         timer = new Timeline(new KeyFrame(Duration.seconds(1), event -> refreshTimer()));
         timer.setCycleCount(Timeline.INDEFINITE);
-        board.moveHistory.addListener((ListChangeListener<Object>) change -> Platform.runLater(this::resetTimer));
+        board.moveHistory.addListener((ListChangeListener<Object>) change -> {
+            if (change.wasAdded()) {
+                Platform.runLater(this::resetTimer);
+            }
+        });
         resetTimer();
     }
 
@@ -301,6 +305,7 @@ public class ChessFXMLController {
             board.withdrawMove();
         }
         boardPanel.syncPieces();
+        resetTimer();
     }
 
     @FXML
