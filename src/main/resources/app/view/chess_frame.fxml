@@ -60,18 +60,20 @@
                 <TableColumn fx:id="moveBlackColumn" text="黑方" style="-fx-alignment: CENTER;" prefWidth="150" resizable="false" sortable="false"/>
             </columns>
         </TableView>
-        <HBox prefHeight="80" alignment="CENTER">
-            <ImageView fx:id="timeIcon" fitWidth="50" fitHeight="50"/>
-            <HBox prefWidth="40"/>
-            <ImageView fx:id="timeDigit1" fitWidth="50" fitHeight="50"/>
-            <ImageView fx:id="timeDigit2" fitWidth="50" fitHeight="50"/>
-        </HBox>
         <HBox fx:id="moveHistoryTableControl" prefHeight="30" alignment="CENTER" spacing="20" onMouseClicked="#toggleMoveHistoryTable" style="-fx-border-width: 1; -fx-border-color: transparent transparent #003F43 #003F43; -fx-border-radius: 0 0 0 10;">
             <ImageView fx:id="moveHistoryTableControlLeft" fitWidth="16" fitHeight="10"/>
             <Label fx:id="moveHistoryTableControlLabel" text="收起棋谱栏" style="-fx-font-size: 16px;"/>
             <ImageView fx:id="moveHistoryTableControlRight" fitWidth="16" fitHeight="10"/>
         </HBox>
-        <VBox minHeight="270" VBox.vgrow="ALWAYS" alignment="CENTER" spacing="12">
+        <VBox minHeight="370" VBox.vgrow="ALWAYS" alignment="CENTER" spacing="12">
+            <HBox fx:id="timerBox" prefHeight="50" minHeight="0" maxHeight="80" alignment="CENTER">
+                <ImageView fx:id="timeIcon" fitWidth="50" fitHeight="50"/>
+                <HBox prefWidth="40"/>
+                <ImageView fx:id="timerDigit1" fitWidth="50" fitHeight="50"/>
+                <HBox prefWidth="8"/>
+                <ImageView fx:id="timerDigit2" fitWidth="50" fitHeight="50"/>
+            </HBox>
+            <HBox prefHeight="10"/>
             <Button fx:id="newGameButton" text="新游戏" prefWidth="160" onAction="#newGame"/>
             <Button fx:id="undoButton" text="悔棋" prefWidth="160" onAction="#undo"/>
             <Button fx:id="offerDrawButton" text="提议和棋" prefWidth="160" onAction="#offerDraw"/>

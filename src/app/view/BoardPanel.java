@@ -52,8 +52,10 @@ public final class BoardPanel extends Pane {
     private static final Color TARGETED_PIECE_HIGHLIGHT = Color.rgb(243, 122, 9);
     private static final Color PIECE_FACE = Color.rgb(255, 248, 228);
     private static final Color PIECE_BORDER = Color.rgb(120, 79, 45);
-    private static final Color RED_PIECE_TEXT = Color.rgb(177, 43, 39);
-    private static final Color BLACK_PIECE_TEXT = Color.rgb(43, 43, 43);
+    public static final String RED_PIECE_COLOR = "#B12B27";
+    public static final String BLACK_PIECE_COLOR = "#2B2B2B";
+    private static final Color RED_PIECE_TEXT = Color.web(RED_PIECE_COLOR);
+    private static final Color BLACK_PIECE_TEXT = Color.web(BLACK_PIECE_COLOR);
     // 绘制网格与棋子描边时使用的线宽
     private static final float GRID_LINE_WIDTH = 1.5f;
     private static final float PIECE_BORDER_WIDTH = 2f;
@@ -159,7 +161,7 @@ public final class BoardPanel extends Pane {
                 }
                 String color = piece.isRed ? "red" : "black";
                 String svgPath = "/images/pieces/" + piece.getClass().getSimpleName() + "-" + color + ".svg";
-                Image image = new Svg(svgPath).toImage(PIECE_RADIUS * 2, piece.isRed ? "#FF0000" : "#000000", "transparent");
+                Image image = new Svg(svgPath).toImage(PIECE_RADIUS * 2, piece.isRed ? RED_PIECE_COLOR : BLACK_PIECE_COLOR, "transparent");
                 ImageView imageView = new ImageView();
                 imageView.setImage(image);
                 imageView.setX(screenX(col) - PIECE_RADIUS);
