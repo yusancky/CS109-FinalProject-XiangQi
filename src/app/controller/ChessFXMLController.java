@@ -18,6 +18,7 @@ package app.controller;
 
 import app.Main;
 import app.model.Board;
+import app.model.Board.GameEndReason;
 import app.util.Svg;
 import app.view.BoardPanel;
 import app.view.LandingFrame;
@@ -25,6 +26,7 @@ import javafx.animation.Interpolator;
 import javafx.animation.KeyFrame;
 import javafx.animation.KeyValue;
 import javafx.animation.Timeline;
+import javafx.application.Platform;
 import javafx.beans.property.ReadOnlyObjectWrapper;
 import javafx.collections.FXCollections;
 import javafx.collections.ListChangeListener;
@@ -43,11 +45,17 @@ import javafx.stage.Stage;
 import javafx.util.Duration;
 
 public class ChessFXMLController {
-    private static final Duration TABLE_ANIMATION_DURATION = Duration.millis(250);
-    private static final double TABLE_EXPANDED_MAX_HEIGHT = 500;
-
     private Board board;
     private BoardPanel boardPanel;
+
+    private static final int MOVE_TIME_SECONDS = 30;
+    private int remainingSeconds = MOVE_TIME_SECONDS;
+    private Timeline timer;
+    private Timeline timerBoxAnimation;
+
+    private static final Duration COLLAPSE_ANIMATION_DURATION = Duration.millis(250);
+    private static final double TABLE_EXPANDED_MAX_HEIGHT = 500;
+    private static final double TIMER_BOX_EXPANDED_HEIGHT = 50;
 
     @FXML
     private Group boardContainer;
@@ -57,6 +65,18 @@ public class ChessFXMLController {
 
     @FXML
     private ImageView redPlayerAvatar;
+
+    @FXML
+    private ImageView timeIcon;
+
+    @FXML
+    private ImageView timerDigit1;
+
+    @FXML
+    private ImageView timerDigit2;
+
+    @FXML
+    private HBox timerBox;
 
     @FXML
     private TableView<MoveHistoryRow> moveHistoryTable;
@@ -138,6 +158,7 @@ public class ChessFXMLController {
 
         setupAvatars();
         setupMoveHistoryTable();
+        setupTimer();
     }
 
     private void setupAvatars() {
@@ -190,7 +211,7 @@ public class ChessFXMLController {
             moveHistoryTable.setManaged(true);
         }
         tableAnimation = new Timeline(
-                new KeyFrame(TABLE_ANIMATION_DURATION,
+                new KeyFrame(COLLAPSE_ANIMATION_DURATION,
                         new KeyValue(moveHistoryTable.maxHeightProperty(), show ? TABLE_EXPANDED_MAX_HEIGHT : 0, Interpolator.EASE_BOTH)));
         tableAnimation.setOnFinished(event -> {
             if (!show) {
@@ -201,12 +222,89 @@ public class ChessFXMLController {
         tableAnimation.play();
     }
 
+    private void setupTimer() {
+        timer = new Timeline(new KeyFrame(Duration.seconds(1), event -> refreshTimer()));
+        timer.setCycleCount(Timeline.INDEFINITE);
+        board.moveHistory.addListener((ListChangeListener<Object>) change -> {
+            if (change.wasAdded()) {
+                Platform.runLater(this::resetTimer);
+            }
+        });
+        resetTimer();
+    }
+
+    private void resetTimer() {
+        if (board.isGameOver()) {
+            stopTimer();
+            return;
+        }
+        remainingSeconds = MOVE_TIME_SECONDS;
+        updateTimerDisplay();
+        animateTimerBox(true);
+        timer.playFromStart();
+    }
+
+    private void refreshTimer() {
+        if (board.isGameOver()) {
+            stopTimer();
+            return;
+        }
+        remainingSeconds--;
+        updateTimerDisplay();
+        if (remainingSeconds <= 0) {
+            stopTimer();
+            board.finishGame(!board.isRedTurn, GameEndReason.TIMEOUT);
+            boardPanel.syncPieces();
+        }
+    }
+
+    private void stopTimer() {
+        timer.stop();
+        animateTimerBox(false);
+    }
+
+    private void animateTimerBox(boolean show) {
+        if (show && timerBox.isManaged() && timerBox.getMaxHeight() >= TIMER_BOX_EXPANDED_HEIGHT) {
+            return;
+        }
+        if (!show && !timerBox.isManaged()) {
+            return;
+        }
+        if (timerBoxAnimation != null) {
+            timerBoxAnimation.stop();
+        }
+        if (show) {
+            timerBox.setVisible(true);
+            timerBox.setManaged(true);
+        } else {
+            timerBox.setVisible(false);
+        }
+        timerBoxAnimation = new Timeline(new KeyFrame(COLLAPSE_ANIMATION_DURATION,
+                new KeyValue(timerBox.maxHeightProperty(), show ? TIMER_BOX_EXPANDED_HEIGHT : 0, Interpolator.EASE_BOTH)));
+        timerBoxAnimation.setOnFinished(event -> {
+            if (!show) {
+                timerBox.setManaged(false);
+            }
+        });
+        timerBoxAnimation.play();
+    }
+
+    private void updateTimerDisplay() {
+        String color = board.isRedTurn ? BoardPanel.RED_PIECE_COLOR : BoardPanel.BLACK_PIECE_COLOR;
+        timeIcon.setImage(new Svg("/images/icons/ui/time.svg").toImage(50, color, "transparent"));
+        timerDigit1.setImage(new Svg("/images/icons/digits/digit-" + (remainingSeconds / 10) + ".svg")
+                .toImage(50, color, "transparent"));
+        timerDigit2.setImage(new Svg("/images/icons/digits/digit-" + (remainingSeconds % 10) + ".svg")
+                .toImage(50, color, "transparent"));
+    }
+
     @FXML
     private void newGame() {
         while (!board.moveHistory.isEmpty()) {
             board.withdrawMove();
         }
         boardPanel.syncPieces();
+        resetTimer();
     }
 
     @FXML
