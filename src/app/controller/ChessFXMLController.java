@@ -59,6 +59,15 @@ public class ChessFXMLController {
     private ImageView redPlayerAvatar;
 
     @FXML
+    private ImageView timeIcon;
+
+    @FXML
+    private ImageView timeDigit1;
+
+    @FXML
+    private ImageView timeDigit2;
+
+    @FXML
     private TableView<MoveHistoryRow> moveHistoryTable;
 
     @FXML
