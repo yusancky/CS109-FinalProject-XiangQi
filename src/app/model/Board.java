@@ -314,10 +314,9 @@ public class Board {
             return;
         }
         gameResult = switch (reason) {
-            case DRAW -> GameResult.DRAW;
-            case CHECKMATE, STALEMATE, RESIGN, TIMEOUT ->
-                    isRed ? GameResult.RED_WIN : GameResult.BLACK_WIN;
-        };
+                    case DRAW -> GameResult.DRAW;
+                    case CHECKMATE, STALEMATE, RESIGN, TIMEOUT -> isRed ? GameResult.RED_WIN : GameResult.BLACK_WIN;
+                };
     }
 
     public boolean isGameOver() {

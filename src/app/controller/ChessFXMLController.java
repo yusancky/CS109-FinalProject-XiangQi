@@ -18,6 +18,7 @@ package app.controller;
 
 import app.Main;
 import app.model.Board;
+import app.model.Board.GameEndReason;
 import app.util.Svg;
 import app.view.BoardPanel;
 import app.view.LandingFrame;
@@ -252,7 +253,7 @@ public class ChessFXMLController {
         updateTimerDisplay();
         if (remainingSeconds <= 0) {
             stopTimer();
-            board.finishGame(!board.isRedTurn, Board.GameEndReason.TIMEOUT);
+            board.finishGame(!board.isRedTurn, GameEndReason.TIMEOUT);
             boardPanel.syncPieces();
         }
     }
@@ -263,8 +264,7 @@ public class ChessFXMLController {
     }
 
     private void animateTimerBox(boolean show) {
-        if (show && timerBox.isManaged()
-                && timerBox.getMaxHeight() >= TIMER_BOX_EXPANDED_HEIGHT) {
+        if (show && timerBox.isManaged() && timerBox.getMaxHeight() >= TIMER_BOX_EXPANDED_HEIGHT) {
             return;
         }
         if (!show && !timerBox.isManaged()) {
@@ -279,9 +279,8 @@ public class ChessFXMLController {
         } else {
             timerBox.setVisible(false);
         }
-        timerBoxAnimation = new Timeline(
-                new KeyFrame(COLLAPSE_ANIMATION_DURATION,
-                        new KeyValue(timerBox.maxHeightProperty(), show ? TIMER_BOX_EXPANDED_HEIGHT : 0, Interpolator.EASE_BOTH)));
+        timerBoxAnimation = new Timeline(new KeyFrame(COLLAPSE_ANIMATION_DURATION,
+                new KeyValue(timerBox.maxHeightProperty(), show ? TIMER_BOX_EXPANDED_HEIGHT : 0, Interpolator.EASE_BOTH)));
         timerBoxAnimation.setOnFinished(event -> {
             if (!show) {
                 timerBox.setManaged(false);
