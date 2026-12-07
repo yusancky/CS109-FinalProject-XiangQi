@@ -25,8 +25,16 @@ import app.model.piece.impl.Elephant;
 import app.model.piece.impl.General;
 import app.model.piece.impl.Horse;
 import app.model.piece.impl.Soldier;
+import app.util.JsonStore;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
+import java.util.List;
+
+import org.json.JSONArray;
+import org.json.JSONObject;
 
 /**
  * 维护棋盘状态，提供走子的校验与执行。每枚棋子存储在一个按（行，列）索引的二维数组中。
@@ -333,6 +341,26 @@ public class Board {
                     case DRAW -> GameResult.DRAW;
                     case CHECKMATE, STALEMATE, RESIGN, TIMEOUT -> isRed ? GameResult.RED_WIN : GameResult.BLACK_WIN;
                 };
+        if (UserSession.username != null && !UserSession.username.isBlank()) {
+            List<Integer> moves = new ArrayList<>(moveHistory.size());
+            for (Move move : moveHistory) {
+                moves.add(move.toInt());
+            }
+            String time = DateTimeFormatter.ofPattern("yyyyMMddHHmmss").format(LocalDateTime.now());
+            JSONObject root = JsonStore.data();
+            JSONObject archives = root.optJSONObject("archives");
+            if (archives == null) {
+                archives = new JSONObject();
+                root.put("archives", archives);
+            }
+            JSONObject userArchives = archives.optJSONObject(UserSession.username);
+            if (userArchives == null) {
+                userArchives = new JSONObject();
+                archives.put(UserSession.username, userArchives);
+            }
+            userArchives.put(time, new JSONArray(moves));
+            JsonStore.save();
+        }
     }
 
     public boolean isGameOver() {
