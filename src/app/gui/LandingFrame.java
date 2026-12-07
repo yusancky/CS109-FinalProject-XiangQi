@@ -104,7 +104,7 @@ public final class LandingFrame extends Stage {
                   }
               });
         engine.load(getClass()
-                .getResource("/app/view/user/login.html")
+                .getResource("/app/view/html/user/login.html")
                 .toExternalForm());
     }
 
@@ -173,7 +173,7 @@ public final class LandingFrame extends Stage {
     private void openLogin() {
         setScene(loginScene);
         engine.load(getClass()
-                .getResource("/app/view/user/login.html")
+                .getResource("/app/view/html/user/login.html")
                 .toExternalForm());
     }
 

@@ -17,8 +17,8 @@ This project uses the following third-party CSS binary licensed under the MIT Li
   Source: https://github.com/Tencent/weui/blob/v2.6.26/dist/style/weui.css
   Copyright: 2017 THL A29 Limited, a Tencent company
   Copyright: 2026 Tencent, Inc.
-  File: src/main/resources/app/view/user/weui/weui.css
-  License: src/main/resources/app/view/user/weui/LICENSE.txt
+  File: src/main/resources/app/view/html/weui/weui.css
+  License: src/main/resources/app/view/html/weui/LICENSE.txt
   LicenseWeb: https://github.com/Tencent/weui/blob/v2.6.26/LICENSE.txt
 
 This project uses the following third-party resource dedicated to the public domain:
