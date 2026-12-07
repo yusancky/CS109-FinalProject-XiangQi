@@ -187,7 +187,10 @@ public class Board {
         }
     }
 
-    public Move toMove(int moveInt) {
+    /**
+     * 将存档中的整数走法解码为内部 Move。
+     */
+    private Move toMove(int moveInt) {
         return new Move(
                 Math.abs(moveInt) / 1000 % 10,
                 Math.abs(moveInt) / 100 % 10,
@@ -196,6 +199,20 @@ public class Board {
                 moveInt > 0,
                 null,
                 pieces);
+    }
+
+    /**
+     * 将存档中的整数走法还原到当前棋盘。
+     *
+     * @param moveInt 存档中的走法整数，正数表示红方走子
+     * @return 若走法与当前回合一致且合法、已执行则返回 true
+     */
+    public boolean restoreMove(int moveInt) {
+        Move move = toMove(moveInt);
+        if (move.redMoved != isRedTurn) {
+            return false;
+        }
+        return tryMove(move.fromRow, move.fromCol, move.toRow, move.toCol);
     }
 
     public final ObservableList<Move> moveHistory = FXCollections.observableArrayList();
