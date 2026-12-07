@@ -14,14 +14,13 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package app.controller;
+package app.gui;
 
 import java.awt.Point;
 import java.util.ArrayList;
 
 import app.model.Board;
 import app.model.piece.Piece;
-import app.view.BoardPanel;
 import javafx.event.EventHandler;
 import javafx.scene.input.MouseButton;
 import javafx.scene.input.MouseEvent;

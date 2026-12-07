@@ -14,7 +14,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package app.view;
+package app.gui;
 
 import java.awt.Point;
 import java.util.ArrayList;
