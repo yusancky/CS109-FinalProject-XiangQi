@@ -56,7 +56,7 @@ public class Board {
         TIMEOUT
     }
 
-    public enum MoveResult{
+    public enum MoveResult {
         SUCCESS,
         ILLEGAL_MOVE,
         CHECKMATE,
@@ -452,7 +452,7 @@ public class Board {
      * @return 若走子已执行则返回 true
      */
     public MoveResult tryMove(int fromRow, int fromCol, int toRow,
-                           int toCol) {
+            int toCol) {
         if (!isLegalMove(fromRow, fromCol, toRow, toCol)) {
             return MoveResult.ILLEGAL_MOVE;
         }

@@ -20,6 +20,8 @@ import java.awt.Point;
 import java.util.ArrayList;
 
 import app.model.Board;
+import app.model.Board.GameEndReason;
+import app.model.Board.MoveResult;
 import app.model.piece.Piece;
 import javafx.event.EventHandler;
 import javafx.scene.input.MouseButton;
@@ -119,16 +121,16 @@ public class ChessController implements EventHandler<MouseEvent> {
             select(row, col);
             return;
         }
-        Board.MoveResult result=board.tryMove(selectedRow, selectedCol, row, col);
-        if (result== Board.MoveResult.SUCCESS) {
+        MoveResult result = board.tryMove(selectedRow, selectedCol, row, col);
+        if (result == MoveResult.SUCCESS) {
             boardPanel.syncPieces();
             clearSelection();
             onMoveCompleted.run();
-        } else if(result== Board.MoveResult.CHECKMATE){
+        } else if (result == MoveResult.CHECKMATE) {
             boardPanel.syncPieces();
             clearSelection();
-            board.finishGame(board.isRedTurn, Board.GameEndReason.CHECKMATE);
-            }
+            board.finishGame(board.isRedTurn, GameEndReason.CHECKMATE);
+        }
         clearSelection();
     }
 
