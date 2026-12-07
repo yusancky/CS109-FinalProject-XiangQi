@@ -308,8 +308,8 @@ public class ChessFXMLController {
         if (board == null || board.isGameOver()) {
             return;
         }
-        chessController.clearSelection();
         if (board.moveHistory.size() >= 2) {
+            chessController.clearSelection();
             board.withdrawMove();
             board.withdrawMove();
             boardPanel.syncPieces();
@@ -321,7 +321,7 @@ public class ChessFXMLController {
 
     @FXML
     private void resign() {
-        if (board == null || board.isGameOver()) {
+        if (board == null || board.isGameOver() || board.moveHistory.isEmpty()) {
             return;
         }
         board.resign();
