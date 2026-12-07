@@ -1,0 +1,84 @@
+<!doctype html>
+
+<!--
+    Copyright 2026 yusancky
+    Copyright 2026 li-ziliu
+
+    Licensed under the Apache License, Version 2.0 (the "License");
+    you may not use this file except in compliance with the License.
+    You may obtain a copy of the License at
+
+        http://www.apache.org/licenses/LICENSE-2.0
+
+    Unless required by applicable law or agreed to in writing, software
+    distributed under the License is distributed on an "AS IS" BASIS,
+    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+    See the License for the specific language governing permissions and
+    limitations under the License.
+-->
+
+<html lang="zh-Hans-CN">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>设置</title>
+  <link rel="stylesheet" href="../weui/weui.css" />
+  <link rel="stylesheet" href="stylesheet.css" />
+  <script src="../json.js" defer></script>
+  <script src="index.js" defer></script>
+</head>
+
+<body>
+  <main>
+    <form class="weui-form">
+      <h1 class="weui-form__title">设置</h1>
+
+      <div class="weui-form__control-area">
+        <div class="weui-cells__group_form">
+          <div class="weui-cells">
+            <div class="weui-cell">
+              <div class="weui-cell__hd">
+                <span class="weui-label">音量</span>
+              </div>
+              <div class="weui-cell__bd">
+                <div class="weui-slider-box">
+                  <div id="volume" class="weui-slider">
+                    <div class="weui-slider__inner">
+                      <div class="weui-slider__track"></div>
+                      <div class="weui-slider__handler"></div>
+                    </div>
+                  </div>
+                  <span id="volume-value" class="weui-slider-box__value"></span>
+                </div>
+              </div>
+            </div>
+            <div class="weui-cell weui-cell_switch">
+              <div class="weui-cell__bd">使用 Q 版棋子</div>
+              <div class="weui-cell__ft">
+                <label class="weui-switch-cp" for="qwq-skin">
+                  <input id="qwq-skin" class="weui-switch-cp__input" type="checkbox" aria-label="使用 Q 版棋子" />
+                  <div class="weui-switch-cp__box"></div>
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="weui-form__opr-area">
+        <button class="weui-btn weui-btn_primary" type="submit">
+          保存并退出
+        </button>
+        <button id="exit-without-saving" class="weui-btn weui-btn_default" type="button">
+          放弃修改
+        </button>
+        <button id="logout" class="weui-btn weui-btn_warn" type="button">
+          退出登录
+        </button>
+      </div>
+    </form>
+  </main>
+</body>
+
+</html>

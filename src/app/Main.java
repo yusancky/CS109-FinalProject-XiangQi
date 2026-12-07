@@ -25,6 +25,7 @@ import app.gui.ChessFXMLController;
 import app.gui.LandingFrame;
 import app.model.Board;
 import app.model.UserSession;
+import app.util.AppSettings;
 import app.util.BgmManager;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
@@ -38,6 +39,8 @@ import javafx.stage.Stage;
 public class Main extends Application {
     @Override
     public void start(Stage primaryStage) {
+        AppSettings.ensureExists();
+        AppSettings.applyVolume();
         BgmManager.getInstance().playDefaultBgm();
         UserSession.guestSession = false;
         new LandingFrame(Main::startGame).show();

@@ -18,6 +18,7 @@ package app.gui;
 
 import app.bridge.JsonBridge;
 import app.model.UserSession;
+import app.util.AppSettings;
 import app.util.JsonStore;
 import javafx.animation.PauseTransition;
 import javafx.concurrent.Worker.State;
@@ -51,7 +52,7 @@ public final class LandingFrame extends Stage {
     private final Runnable onStart;
     private final VBox root = new VBox(36);
     private final Scene menuScene = new Scene(root, 1200, 800);
-    private final Scene loginScene;
+    private final Scene webScene;
     private WebView webView;
     private WebEngine engine;
     private String handledLoginUsername;
@@ -75,14 +76,21 @@ public final class LandingFrame extends Stage {
 
         webView = new WebView();
         engine = webView.getEngine();
-        loginScene = new Scene(webView, 1200, 800);
+        webScene = new Scene(webView, 1200, 800);
         JsonBridge jsonBridge = new JsonBridge();
+        SettingsBridge settingsBridge = new SettingsBridge(this::showMenu);
+        var savedUser = JsonStore.data().optJSONObject("currentUser");
+        String savedUsername = savedUser == null ? "" : savedUser.optString("username", "");
+        handledLoginUsername = savedUsername.isBlank() ? null : savedUsername;
         JsonStore.onSave(
                 data -> {
+                    AppSettings.applyVolume();
                     var currentUser = data.optJSONObject("currentUser");
                     String username = currentUser == null ? "" : currentUser.optString("username", "");
                     if (username.isBlank()) {
                         handledLoginUsername = null;
+                        UserSession.username = null;
+                        UserSession.guestSession = false;
                         return;
                     }
                     if (username.equals(handledLoginUsername)) {
@@ -101,10 +109,11 @@ public final class LandingFrame extends Stage {
                   if (newState == State.SUCCEEDED) {
                       JSObject window = (JSObject) engine.executeScript("window");
                       window.setMember("jsonBridge", jsonBridge);
+                      window.setMember("settingsBridge", settingsBridge);
                   }
               });
         engine.load(getClass()
-                .getResource("/app/view/user/login.html")
+                .getResource("/app/view/html/user/login.html")
                 .toExternalForm());
     }
 
@@ -119,11 +128,8 @@ public final class LandingFrame extends Stage {
         switch (sessionState()) {
             case LOGGED_IN -> {
                 Button startButton = createButton("快速开始", this::startGame);
-                Button logoutButton = createButton("登出账号", () -> {
-                    UserSession.setUsername(null);
-                    refreshPage();
-                });
-                root.getChildren().setAll(title, startButton, logoutButton);
+                Button settingsButton = createButton("设置", this::openSettings);
+                root.getChildren().setAll(title, startButton, settingsButton);
             }
             case GUEST -> {
                 Button startButton = createButton("快速开始", this::startGame);
@@ -145,7 +151,7 @@ public final class LandingFrame extends Stage {
      * 根据 {@link UserSession#username} 和 {@link UserSession#guestSession} 计算页面状态。
      */
     private static SessionState sessionState() {
-        if (UserSession.username != null) {
+        if (UserSession.isLoggedIn()) {
             return SessionState.LOGGED_IN;
         }
         return UserSession.guestSession ? SessionState.GUEST : SessionState.LOGGED_OUT;
@@ -168,12 +174,22 @@ public final class LandingFrame extends Stage {
     }
 
     /**
-     * 打开登录窗口。
+     * 在 WebView 中打开登录页。
      */
     private void openLogin() {
-        setScene(loginScene);
+        setScene(webScene);
         engine.load(getClass()
-                .getResource("/app/view/user/login.html")
+                .getResource("/app/view/html/user/login.html")
+                .toExternalForm());
+    }
+
+    /**
+     * 在 WebView 中打开设置页。
+     */
+    private void openSettings() {
+        setScene(webScene);
+        engine.load(getClass()
+                .getResource("/app/view/html/settings/index.html")
                 .toExternalForm());
     }
 
@@ -182,5 +198,18 @@ public final class LandingFrame extends Stage {
         button.setFont(Font.font("SansSerif", 36));
         button.setOnAction(event -> action.run());
         return button;
+    }
+
+    /** 设置页返回主菜单时需要调用。 */
+    public static final class SettingsBridge {
+        private final Runnable onClose;
+
+        public SettingsBridge(Runnable onClose) {
+            this.onClose = onClose;
+        }
+
+        public void closeSettings() {
+            onClose.run();
+        }
     }
 }
