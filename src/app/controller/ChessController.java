@@ -144,7 +144,7 @@ public class ChessController implements EventHandler<MouseEvent> {
     /**
      * 清除当前选择，并通知视图移除选中高亮与落点标记。
      */
-    private void clearSelection() {
+    public void clearSelection() {
         selectedRow = Board.NO_SELECTION;
         selectedCol = Board.NO_SELECTION;
         boardPanel.showSelection(Board.NO_SELECTION, Board.NO_SELECTION);

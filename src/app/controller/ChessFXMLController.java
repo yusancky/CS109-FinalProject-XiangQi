@@ -46,6 +46,7 @@ import javafx.util.Duration;
 public class ChessFXMLController {
     private Board board;
     private BoardPanel boardPanel;
+    private ChessController chessController;
 
     private static final int MOVE_TIME_SECONDS = 30;
     private int remainingSeconds = MOVE_TIME_SECONDS;
@@ -144,11 +145,14 @@ public class ChessFXMLController {
     /**
      * 将棋盘面板放入 FXML 的棋盘容器，并以棋盘中心为轴放大 1.1 倍。
      *
-     * @param boardPanel 要装入的棋盘面板
+     * @param boardPanel      要装入的棋盘面板
+     * @param chessController 处理棋盘交互的控制器
      */
-    public void setupBoardPanel(BoardPanel boardPanel) {
+    public void setupBoardPanel(BoardPanel boardPanel, ChessController chessController) {
         this.boardPanel = boardPanel;
         this.board = boardPanel.getBoard();
+        this.chessController = chessController;
+        boardPanel.setOnMouseClicked(this.chessController);
         boardPanel.autosize();
         boardContainer.getChildren().setAll(boardPanel);
         double pivotX = boardPanel.getPrefWidth() / 2;
@@ -306,6 +310,7 @@ public class ChessFXMLController {
         if (board == null || board.isGameOver()) {
             return;
         }
+        chessController.clearSelection();
         if (board.moveHistory.size() >= 2) {
             board.withdrawMove();
             board.withdrawMove();
