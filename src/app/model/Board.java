@@ -30,6 +30,7 @@ import app.model.piece.impl.Elephant;
 import app.model.piece.impl.General;
 import app.model.piece.impl.Horse;
 import app.model.piece.impl.Soldier;
+import app.util.GameDialogs;
 import app.util.JsonStore;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
@@ -357,6 +358,7 @@ public class Board {
                     case DRAW -> GameResult.DRAW;
                     case CHECKMATE, STALEMATE, RESIGN, TIMEOUT -> isRed ? GameResult.RED_WIN : GameResult.BLACK_WIN;
                 };
+        GameDialogs.finishingAlert(isRed, reason);
         if (UserSession.isLoggedIn()) {
             List<Integer> moves = new ArrayList<>(moveHistory.size());
             for (Move move : moveHistory) {
