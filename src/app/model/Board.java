@@ -178,7 +178,7 @@ public class Board {
         }
 
         public int toInt() {
-            return (redMoved ? 1 : -1) * ((fromRow * 10 + fromCol) * 10 + toRow) * 10 + toCol;
+            return (redMoved ? 1 : -1) * (((fromRow * 10 + fromCol) * 10 + toRow) * 10 + toCol);
         }
 
         @Override
