@@ -30,6 +30,7 @@ import app.model.piece.impl.Elephant;
 import app.model.piece.impl.General;
 import app.model.piece.impl.Horse;
 import app.model.piece.impl.Soldier;
+import app.util.GameDialogs;
 import app.util.JsonStore;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
@@ -392,6 +393,7 @@ public class Board {
      */
     public void resign() {
         finishGame(!isRedTurn, GameEndReason.RESIGN);
+        GameDialogs.finishingAlert(isRedTurn, GameEndReason.RESIGN);
     }
 
     /**
