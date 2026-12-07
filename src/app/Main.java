@@ -19,7 +19,6 @@ package app;
 import java.io.IOException;
 import java.io.UncheckedIOException;
 
-import app.controller.ChessController;
 import app.controller.ChessFXMLController;
 import app.model.Board;
 import app.model.UserSession;
@@ -62,7 +61,6 @@ public class Main extends Application {
         Board board = new Board();
         BoardPanel panel = new BoardPanel(board);
         fxmlController.setupBoardPanel(panel);
-        panel.setOnMouseClicked(new ChessController(board, panel));
 
         Stage stage = new Stage();
         stage.setTitle("中国象棋");

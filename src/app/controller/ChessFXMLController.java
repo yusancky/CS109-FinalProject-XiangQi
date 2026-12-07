@@ -47,6 +47,7 @@ import javafx.util.Duration;
 public class ChessFXMLController {
     private Board board;
     private BoardPanel boardPanel;
+    private ChessController chessController;
 
     private static final int MOVE_TIME_SECONDS = 30;
     private int remainingSeconds = MOVE_TIME_SECONDS;
@@ -150,6 +151,8 @@ public class ChessFXMLController {
     public void setupBoardPanel(BoardPanel boardPanel) {
         this.boardPanel = boardPanel;
         this.board = boardPanel.getBoard();
+        chessController = new ChessController(board, boardPanel);
+        boardPanel.setOnMouseClicked(chessController);
         boardPanel.autosize();
         boardContainer.getChildren().setAll(boardPanel);
         double pivotX = boardPanel.getPrefWidth() / 2;
@@ -312,6 +315,7 @@ public class ChessFXMLController {
         if (board == null || board.isGameOver()) {
             return;
         }
+        chessController.clearSelection();
         if (board.moveHistory.size() >= 2) {
             board.withdrawMove();
             board.withdrawMove();
