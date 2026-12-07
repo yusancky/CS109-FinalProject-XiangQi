@@ -1,9 +1,9 @@
 package app.util;
 
-import javax.swing.JFrame;
-import javax.swing.JLabel;
-
 import app.model.Board.GameEndReason;
+import javafx.scene.control.Alert;
+import javafx.scene.control.ButtonBar;
+import javafx.scene.control.ButtonType;
 
 public class GameDialogs {
     public static void finishingAlert(boolean isRedTurn, GameEndReason reason) {
@@ -15,12 +15,12 @@ public class GameDialogs {
             case TIMEOUT -> message = isRedTurn ? "红方超时！黑方获胜。" : "黑方超时！红方获胜。";
             default -> message = "和棋！游戏结束。";
         }
-        JFrame frame = new JFrame();
-        JLabel label = new JLabel(message, JLabel.CENTER);
-        frame.getContentPane().add(label);
-        frame.setSize(300, 200);
-        frame.setLocationRelativeTo(null);
-        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        frame.setVisible(true);
+        Alert alert = new Alert(Alert.AlertType.NONE);
+        alert.getDialogPane().setHeader(null);
+        alert.getDialogPane().setContentText(message);
+        alert.setTitle("游戏结束");
+        ButtonType okButton = new ButtonType("确定",ButtonBar.ButtonData.OK_DONE);
+        alert.getDialogPane().getButtonTypes().setAll(okButton);
+        alert.showAndWait();
     }
 }
