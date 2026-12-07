@@ -2,7 +2,8 @@ package app.util;
 
 import app.model.Board.GameEndReason;
 import javafx.scene.control.Alert;
-import javafx.scene.control.ButtonBar;
+import javafx.scene.control.Alert.AlertType;
+import javafx.scene.control.ButtonBar.ButtonData;
 import javafx.scene.control.ButtonType;
 
 public class GameDialogs {
@@ -15,12 +16,14 @@ public class GameDialogs {
             case TIMEOUT -> message = isRedTurn ? "红方超时！黑方获胜。" : "黑方超时！红方获胜。";
             default -> message = "和棋！游戏结束。";
         }
-        Alert alert = new Alert(Alert.AlertType.NONE);
+        Alert alert = new Alert(AlertType.NONE);
         alert.getDialogPane().setHeader(null);
         alert.getDialogPane().setContentText(message);
         alert.setTitle("游戏结束");
-        ButtonType okButton = new ButtonType("确定",ButtonBar.ButtonData.OK_DONE);
-        alert.getDialogPane().getButtonTypes().setAll(okButton);
+        ButtonType okButton = new ButtonType("确定", ButtonData.OK_DONE);
+        alert.getDialogPane()
+             .getButtonTypes()
+             .setAll(okButton);
         alert.showAndWait();
     }
 }
