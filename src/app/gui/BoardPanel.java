@@ -21,6 +21,7 @@ import java.util.ArrayList;
 
 import app.model.Board;
 import app.model.piece.Piece;
+import app.util.AppSettings;
 import app.util.Svg;
 import javafx.scene.Group;
 import javafx.scene.canvas.Canvas;
@@ -73,7 +74,7 @@ public final class BoardPanel extends Pane {
     private int highlightedCol = Board.NO_SELECTION;
 
     private Group qwqSkinGroup = new Group();
-    private boolean useQwqSkin = true;
+    private boolean useQwqSkin;
 
     /**
      * 为给定棋盘创建面板，并绘制初始棋盘。
@@ -82,6 +83,7 @@ public final class BoardPanel extends Pane {
      */
     public BoardPanel(Board board) {
         this.board = board;
+        useQwqSkin = AppSettings.getUseQwqSkin();
         setPrefSize(BOARD_WIDTH, BOARD_HEIGHT);
         canvas = new Canvas(BOARD_WIDTH, BOARD_HEIGHT);
         getChildren().addAll(canvas, qwqSkinGroup);

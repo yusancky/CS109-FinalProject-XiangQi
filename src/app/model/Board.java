@@ -357,7 +357,7 @@ public class Board {
                     case DRAW -> GameResult.DRAW;
                     case CHECKMATE, STALEMATE, RESIGN, TIMEOUT -> isRed ? GameResult.RED_WIN : GameResult.BLACK_WIN;
                 };
-        if (UserSession.username != null && !UserSession.username.isBlank()) {
+        if (UserSession.isLoggedIn()) {
             List<Integer> moves = new ArrayList<>(moveHistory.size());
             for (Move move : moveHistory) {
                 moves.add(move.toInt());

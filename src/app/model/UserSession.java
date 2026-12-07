@@ -28,6 +28,10 @@ public final class UserSession {
 
     private UserSession() {}
 
+    public static boolean isLoggedIn() {
+        return username != null && !username.isBlank();
+    }
+
     /**
      * 保存当前用户名并结束访客会话。
      *
