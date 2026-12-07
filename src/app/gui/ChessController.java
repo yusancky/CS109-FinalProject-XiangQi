@@ -119,11 +119,16 @@ public class ChessController implements EventHandler<MouseEvent> {
             select(row, col);
             return;
         }
-
-        if (board.tryMove(selectedRow, selectedCol, row, col)) {
+        Board.MoveResult result=board.tryMove(selectedRow, selectedCol, row, col);
+        if (result== Board.MoveResult.SUCCESS) {
             boardPanel.syncPieces();
+            clearSelection();
             onMoveCompleted.run();
-        }
+        } else if(result== Board.MoveResult.CHECKMATE){
+            boardPanel.syncPieces();
+            clearSelection();
+            board.finishGame(board.isRedTurn, Board.GameEndReason.CHECKMATE);
+            }
         clearSelection();
     }
 

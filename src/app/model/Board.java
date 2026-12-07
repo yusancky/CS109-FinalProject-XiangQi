@@ -56,6 +56,12 @@ public class Board {
         TIMEOUT
     }
 
+    public enum MoveResult{
+        SUCCESS,
+        ILLEGAL_MOVE,
+        CHECKMATE,
+    }
+
     public boolean isRedTurn = true;
     private GameResult gameResult = GameResult.ONGOING;
 
@@ -208,10 +214,10 @@ public class Board {
      * @param moveInt 存档中的走法整数，正数表示红方走子
      * @return 若走法与当前回合一致且合法、已执行则返回 true
      */
-    public boolean restoreMove(int moveInt) {
+    public MoveResult restoreMove(int moveInt) {
         Move move = toMove(moveInt);
         if (move.redMoved != isRedTurn) {
-            return false;
+            return MoveResult.ILLEGAL_MOVE;
         }
         return tryMove(move.fromRow, move.fromCol, move.toRow, move.toCol);
     }
@@ -358,6 +364,13 @@ public class Board {
                     case DRAW -> GameResult.DRAW;
                     case CHECKMATE, STALEMATE, RESIGN, TIMEOUT -> isRed ? GameResult.RED_WIN : GameResult.BLACK_WIN;
                 };
+        GameDialogs.finishingAlert(isRedTurn, switch (reason) {
+            case RESIGN -> GameEndReason.RESIGN;
+            case TIMEOUT -> GameEndReason.TIMEOUT;
+            case CHECKMATE -> GameEndReason.CHECKMATE;
+            case STALEMATE -> GameEndReason.STALEMATE;
+            case DRAW -> GameEndReason.DRAW;
+        });
         if (UserSession.username != null && !UserSession.username.isBlank()) {
             List<Integer> moves = new ArrayList<>(moveHistory.size());
             for (Move move : moveHistory) {
@@ -393,7 +406,6 @@ public class Board {
      */
     public void resign() {
         finishGame(!isRedTurn, GameEndReason.RESIGN);
-        GameDialogs.finishingAlert(isRedTurn, GameEndReason.RESIGN);
     }
 
     /**
@@ -439,10 +451,10 @@ public class Board {
      * @param toCol   终点列
      * @return 若走子已执行则返回 true
      */
-    public boolean tryMove(int fromRow, int fromCol, int toRow,
+    public MoveResult tryMove(int fromRow, int fromCol, int toRow,
                            int toCol) {
         if (!isLegalMove(fromRow, fromCol, toRow, toCol)) {
-            return false;
+            return MoveResult.ILLEGAL_MOVE;
         }
         Piece piece = pieces[fromRow][fromCol];
         Piece eatenPiece = pieces[toRow][toCol];
@@ -451,17 +463,11 @@ public class Board {
         pieces[fromRow][fromCol] = null;
         pieces[toRow][toCol] = piece;
         moveHistory.add(move);
-        if (eatenPiece instanceof General) {
-            finishGame(isRedTurn, GameEndReason.CHECKMATE);
-        }
         isRedTurn = !isRedTurn;
-        if (eatenPiece instanceof General) {
-            return true;
-        }
         if (!hasAnySafeMove()) {
-            finishGame(!isRedTurn, GameEndReason.STALEMATE);
+            return MoveResult.CHECKMATE;
         }
-        return true;
+        return MoveResult.SUCCESS;
     }
 
     /**
