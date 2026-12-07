@@ -26,7 +26,6 @@ sourceSets {
 }
 
 dependencies {
-    implementation 'org.controlsfx:controlsfx:11.2.7'
     implementation 'com.github.hervegirod:fxsvgimage:1.9.1'
     implementation 'com.github.hervegirod:fxsvgimage:1.9.1:cssparser'
     implementation 'org.json:json:20260814'
