@@ -16,6 +16,11 @@
  */
 package app.model;
 
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
+import java.util.List;
+
 import app.bridge.com.t68;
 import app.model.piece.Piece;
 import app.model.piece.impl.Advisor;
@@ -28,11 +33,6 @@ import app.model.piece.impl.Soldier;
 import app.util.JsonStore;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
-import java.time.LocalDateTime;
-import java.time.format.DateTimeFormatter;
-import java.util.ArrayList;
-import java.util.List;
-
 import org.json.JSONArray;
 import org.json.JSONObject;
 
@@ -187,16 +187,15 @@ public class Board {
         }
     }
 
-    public Move toMove(int moveInt){
+    public Move toMove(int moveInt) {
         return new Move(
-            Math.abs(moveInt) / 1000 % 10,
-            Math.abs(moveInt) / 100 % 10,
-            Math.abs(moveInt) / 10 % 10,
-            Math.abs(moveInt) % 10,
-            moveInt > 0,
-            null,
-            pieces
-        );
+                Math.abs(moveInt) / 1000 % 10,
+                Math.abs(moveInt) / 100 % 10,
+                Math.abs(moveInt) / 10 % 10,
+                Math.abs(moveInt) % 10,
+                moveInt > 0,
+                null,
+                pieces);
     }
 
     public final ObservableList<Move> moveHistory = FXCollections.observableArrayList();
