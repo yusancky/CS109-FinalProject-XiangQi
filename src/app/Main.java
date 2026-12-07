@@ -62,7 +62,7 @@ public class Main extends Application {
         Board board = new Board();
         BoardPanel panel = new BoardPanel(board);
         fxmlController.setupBoardPanel(panel);
-        panel.setOnMouseClicked(new ChessController(board, panel));
+        panel.setOnMouseClicked(new ChessController(board, panel, fxmlController::resetTimer));
 
         Stage stage = new Stage();
         stage.setTitle("中国象棋");

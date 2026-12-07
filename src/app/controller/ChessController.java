@@ -33,6 +33,7 @@ public class ChessController implements EventHandler<MouseEvent> {
     // 未选中任何棋子时使用的哨兵值
     private final Board board;
     private final BoardPanel boardPanel;
+    private final Runnable onMoveCompleted;
     private int selectedRow = Board.NO_SELECTION;
     private int selectedCol = Board.NO_SELECTION;
 
@@ -42,9 +43,10 @@ public class ChessController implements EventHandler<MouseEvent> {
      * @param board      棋盘模型
      * @param boardPanel 用于命中测试与重绘的棋盘视图
      */
-    public ChessController(Board board, BoardPanel boardPanel) {
+    public ChessController(Board board, BoardPanel boardPanel, Runnable onMoveCompleted) {
         this.board = board;
         this.boardPanel = boardPanel;
+        this.onMoveCompleted = onMoveCompleted;
     }
 
     /**
@@ -121,6 +123,7 @@ public class ChessController implements EventHandler<MouseEvent> {
 
         if (board.tryMove(selectedRow, selectedCol, row, col)) {
             boardPanel.syncPieces();
+            onMoveCompleted.run();
         }
         clearSelection();
     }

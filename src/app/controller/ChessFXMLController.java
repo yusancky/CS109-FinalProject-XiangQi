@@ -26,7 +26,6 @@ import javafx.animation.Interpolator;
 import javafx.animation.KeyFrame;
 import javafx.animation.KeyValue;
 import javafx.animation.Timeline;
-import javafx.application.Platform;
 import javafx.beans.property.ReadOnlyObjectWrapper;
 import javafx.collections.FXCollections;
 import javafx.collections.ListChangeListener;
@@ -225,15 +224,10 @@ public class ChessFXMLController {
     private void setupTimer() {
         timer = new Timeline(new KeyFrame(Duration.seconds(1), event -> refreshTimer()));
         timer.setCycleCount(Timeline.INDEFINITE);
-        board.moveHistory.addListener((ListChangeListener<Object>) change -> {
-            if (change.wasAdded()) {
-                Platform.runLater(this::resetTimer);
-            }
-        });
         resetTimer();
     }
 
-    private void resetTimer() {
+    public void resetTimer() {
         if (board.isGameOver()) {
             stopTimer();
             return;
