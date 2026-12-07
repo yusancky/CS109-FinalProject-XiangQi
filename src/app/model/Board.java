@@ -169,10 +169,26 @@ public class Board {
             this.notation = t68.formatMove(boardBeforeMove, fromRow, fromCol, toRow, toCol);
         }
 
+        public int toInt() {
+            return (redMoved ? 1 : -1) * ((fromRow * 10 + fromCol) * 10 + toRow) * 10 + toCol;
+        }
+
         @Override
         public String toString() {
             return notation;
         }
+    }
+
+    public Move toMove(int moveInt){
+        return new Move(
+            Math.abs(moveInt) / 1000 % 10,
+            Math.abs(moveInt) / 100 % 10,
+            Math.abs(moveInt) / 10 % 10,
+            Math.abs(moveInt) % 10,
+            moveInt > 0,
+            null,
+            pieces
+        );
     }
 
     public final ObservableList<Move> moveHistory = FXCollections.observableArrayList();
