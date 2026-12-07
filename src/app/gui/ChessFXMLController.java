@@ -185,6 +185,11 @@ public class ChessFXMLController {
     }
 
     private void refreshMoveHistoryTable() {
+        boolean buttonsDisabled = board.moveHistory.size() < 2;
+        undoButton.setDisable(buttonsDisabled);
+        offerDrawButton.setDisable(buttonsDisabled);
+        resignButton.setDisable(buttonsDisabled);
+
         moveHistoryRows.clear();
         for (int i = 0; i < board.moveHistory.size(); i += 2) {
             Object redMove = board.moveHistory.get(i);
@@ -308,12 +313,10 @@ public class ChessFXMLController {
         if (board == null || board.isGameOver()) {
             return;
         }
-        if (board.moveHistory.size() >= 2) {
-            chessController.clearSelection();
-            board.withdrawMove();
-            board.withdrawMove();
-            boardPanel.syncPieces();
-        }
+        chessController.clearSelection();
+        board.withdrawMove();
+        board.withdrawMove();
+        boardPanel.syncPieces();
     }
 
     @FXML
@@ -321,7 +324,7 @@ public class ChessFXMLController {
 
     @FXML
     private void resign() {
-        if (board == null || board.isGameOver() || board.moveHistory.isEmpty()) {
+        if (board == null || board.isGameOver()) {
             return;
         }
         board.resign();
