@@ -16,6 +16,11 @@
  */
 package app.model;
 
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
+import java.util.List;
+
 import app.bridge.com.t68;
 import app.model.piece.Piece;
 import app.model.piece.impl.Advisor;
@@ -25,8 +30,11 @@ import app.model.piece.impl.Elephant;
 import app.model.piece.impl.General;
 import app.model.piece.impl.Horse;
 import app.model.piece.impl.Soldier;
+import app.util.JsonStore;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
+import org.json.JSONArray;
+import org.json.JSONObject;
 
 /**
  * 维护棋盘状态，提供走子的校验与执行。每枚棋子存储在一个按（行，列）索引的二维数组中。
@@ -169,10 +177,42 @@ public class Board {
             this.notation = t68.formatMove(boardBeforeMove, fromRow, fromCol, toRow, toCol);
         }
 
+        public int toInt() {
+            return (redMoved ? 1 : -1) * (((fromRow * 10 + fromCol) * 10 + toRow) * 10 + toCol);
+        }
+
         @Override
         public String toString() {
             return notation;
         }
+    }
+
+    /**
+     * 将存档中的整数走法解码为内部 Move。
+     */
+    private Move toMove(int moveInt) {
+        return new Move(
+                Math.abs(moveInt) / 1000 % 10,
+                Math.abs(moveInt) / 100 % 10,
+                Math.abs(moveInt) / 10 % 10,
+                Math.abs(moveInt) % 10,
+                moveInt > 0,
+                null,
+                pieces);
+    }
+
+    /**
+     * 将存档中的整数走法还原到当前棋盘。
+     *
+     * @param moveInt 存档中的走法整数，正数表示红方走子
+     * @return 若走法与当前回合一致且合法、已执行则返回 true
+     */
+    public boolean restoreMove(int moveInt) {
+        Move move = toMove(moveInt);
+        if (move.redMoved != isRedTurn) {
+            return false;
+        }
+        return tryMove(move.fromRow, move.fromCol, move.toRow, move.toCol);
     }
 
     public final ObservableList<Move> moveHistory = FXCollections.observableArrayList();
@@ -317,6 +357,26 @@ public class Board {
                     case DRAW -> GameResult.DRAW;
                     case CHECKMATE, STALEMATE, RESIGN, TIMEOUT -> isRed ? GameResult.RED_WIN : GameResult.BLACK_WIN;
                 };
+        if (UserSession.username != null && !UserSession.username.isBlank()) {
+            List<Integer> moves = new ArrayList<>(moveHistory.size());
+            for (Move move : moveHistory) {
+                moves.add(move.toInt());
+            }
+            String time = DateTimeFormatter.ofPattern("yyyyMMddHHmmss").format(LocalDateTime.now());
+            JSONObject root = JsonStore.data();
+            JSONObject archives = root.optJSONObject("archives");
+            if (archives == null) {
+                archives = new JSONObject();
+                root.put("archives", archives);
+            }
+            JSONObject userArchives = archives.optJSONObject(UserSession.username);
+            if (userArchives == null) {
+                userArchives = new JSONObject();
+                archives.put(UserSession.username, userArchives);
+            }
+            userArchives.put(time, new JSONArray(moves));
+            JsonStore.save();
+        }
     }
 
     public boolean isGameOver() {

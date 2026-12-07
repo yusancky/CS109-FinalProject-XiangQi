@@ -16,8 +16,6 @@
  */
 package app.model;
 
-import java.io.IOException;
-
 import app.util.JsonStore;
 import org.json.JSONObject;
 
@@ -36,20 +34,16 @@ public final class UserSession {
      * @param value 用户名，{@code null} 表示清除
      */
     public static void setUsername(String value) {
-        try {
-            JSONObject root = JsonStore.data();
-            JSONObject currentUser = root.optJSONObject("currentUser");
-            if (currentUser == null) {
-                currentUser = new JSONObject();
-                root.put("currentUser", currentUser);
-            }
-            currentUser.put("username", value == null ? "" : value);
-            JsonStore.save();
-            username = value;
-            guestSession = false;
-        } catch (IOException e) {
-            throw new IllegalStateException("Unable to save username", e);
+        JSONObject root = JsonStore.data();
+        JSONObject currentUser = root.optJSONObject("currentUser");
+        if (currentUser == null) {
+            currentUser = new JSONObject();
+            root.put("currentUser", currentUser);
         }
+        currentUser.put("username", value == null ? "" : value);
+        JsonStore.save();
+        username = value;
+        guestSession = false;
     }
 
     /**

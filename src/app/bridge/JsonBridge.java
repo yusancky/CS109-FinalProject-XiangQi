@@ -16,7 +16,6 @@
  */
 package app.bridge;
 
-import java.io.IOException;
 import java.util.List;
 
 import app.util.JsonStore;
@@ -30,14 +29,14 @@ public final class JsonBridge {
         return JsonStore.data().toString();
     }
 
-    public void write(String json) throws IOException {
+    public void write(String json) {
         JSONObject source = new JSONObject(json);
         JSONObject target = JsonStore.data();
         JSONObject previous = new JSONObject(target.toString());
         try {
             replace(target, source);
             JsonStore.save();
-        } catch (IOException | RuntimeException e) {
+        } catch (RuntimeException e) {
             replace(target, previous);
             throw e;
         }
