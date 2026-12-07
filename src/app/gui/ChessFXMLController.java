@@ -14,14 +14,12 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package app.controller;
+package app.gui;
 
 import app.Main;
 import app.model.Board;
 import app.model.Board.GameEndReason;
 import app.util.Svg;
-import app.view.BoardPanel;
-import app.view.LandingFrame;
 import javafx.animation.Interpolator;
 import javafx.animation.KeyFrame;
 import javafx.animation.KeyValue;

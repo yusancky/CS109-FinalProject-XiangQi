@@ -19,13 +19,13 @@ package app;
 import java.io.IOException;
 import java.io.UncheckedIOException;
 
-import app.controller.ChessController;
-import app.controller.ChessFXMLController;
+import app.gui.BoardPanel;
+import app.gui.ChessController;
+import app.gui.ChessFXMLController;
+import app.gui.LandingFrame;
 import app.model.Board;
 import app.model.UserSession;
 import app.util.BgmManager;
-import app.view.BoardPanel;
-import app.view.LandingFrame;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
