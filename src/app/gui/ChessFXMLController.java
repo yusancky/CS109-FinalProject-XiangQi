@@ -16,6 +16,8 @@
  */
 package app.gui;
 
+import java.util.Optional;
+
 import app.Main;
 import app.model.Board;
 import app.model.Board.GameEndReason;
@@ -30,7 +32,10 @@ import javafx.collections.ListChangeListener;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.scene.Group;
+import javafx.scene.control.Alert;
+import javafx.scene.control.Alert.AlertType;
 import javafx.scene.control.Button;
+import javafx.scene.control.ButtonType;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
@@ -50,6 +55,7 @@ public class ChessFXMLController {
     private int remainingSeconds = MOVE_TIME_SECONDS;
     private Timeline timer;
     private Timeline timerBoxAnimation;
+    private boolean timePaused;
 
     private static final Duration COLLAPSE_ANIMATION_DURATION = Duration.millis(250);
     private static final double TABLE_EXPANDED_MAX_HEIGHT = 500;
@@ -250,6 +256,7 @@ public class ChessFXMLController {
             stopTimer();
             return;
         }
+        if(timePaused)return;
         remainingSeconds--;
         updateTimerDisplay();
         if (remainingSeconds <= 0) {
@@ -310,6 +317,17 @@ public class ChessFXMLController {
 
     @FXML
     public void undo() {
+        //TODO: 2026/6/5 这里的逻辑有点问题，应该是撤销上一步棋，而不是两步棋
+        if(true){
+            timePaused = true;
+            Alert alert = new Alert(AlertType.CONFIRMATION, "您同意悔棋吗?");
+            Optional<ButtonType> result = alert.showAndWait();
+            timePaused = false;
+            if (!(result.isPresent() && result.get() == ButtonType.OK)) {
+                return;
+            }
+            
+        }
         if (board == null || board.isGameOver()) {
             return;
         }
