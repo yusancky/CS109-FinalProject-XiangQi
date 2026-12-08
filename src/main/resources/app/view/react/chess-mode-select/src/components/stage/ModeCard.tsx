@@ -114,7 +114,7 @@ export function ModeCard({
               <Badge
                 variant="outline"
                 className={cn(
-                  "h-5 rounded-md px-1.5 font-mono text-[10.5px] tracking-wider transition-colors duration-300",
+                  "h-5 rounded-md px-1.5 font-sans text-[10.5px] tracking-wider transition-colors duration-300",
                   selected
                     ? "border-[#ED6C00]/40 bg-[#ED6C00]/14 text-[#C25600]"
                     : "border-[#8a6d4a]/20 bg-white/50 text-[#9a7b55]",

@@ -30,7 +30,6 @@ const ROW_LEFT = (STAGE_W - CONFIRM_ROW_WIDTH) / 2;
 const ROW_TOP = PICKED.top + PICKED.cardH + 36;
 const ROW_HEIGHT = 40;
 const CONFIRM_W = 76;
-const EXIT_TOTAL_MS = 2200;
 
 type ModeItem = {
   id: ModeId;
@@ -72,7 +71,6 @@ export default function App() {
 
   const stageRef = useRef<HTMLDivElement>(null);
   const confirmRef = useRef<HTMLButtonElement>(null);
-  const timerRef = useRef<number | undefined>(undefined);
 
   const exiting = stage === "exiting";
   const phase: StagePhase =
@@ -136,10 +134,7 @@ export default function App() {
 
     setError(null);
     setStage("exiting");
-    timerRef.current = window.setTimeout(() => setStage("gone"), EXIT_TOTAL_MS);
   }, [selected, exiting, engine]);
-
-  useEffect(() => () => window.clearTimeout(timerRef.current), []);
 
   useEffect(() => {
     const onKey = (event: globalThis.KeyboardEvent) => {

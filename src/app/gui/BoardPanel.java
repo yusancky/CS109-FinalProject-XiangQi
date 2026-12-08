@@ -31,7 +31,6 @@ import javafx.scene.image.ImageView;
 import javafx.scene.layout.Pane;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
-import javafx.scene.text.FontWeight;
 
 /**
  * 主棋盘视图。它绘制棋盘背景（网格、九宫斜线、河界文字），并处理鼠标输入。
@@ -65,8 +64,8 @@ public final class BoardPanel extends Pane {
     // 棋子被选中时在周围额外增加的半径
     private static final int SELECTION_RING_PADDING = 5;
     // 河界文字与棋子名称使用的字体
-    private static final Font RIVER_FONT = Font.font("Serif", FontWeight.BOLD, 23);
-    private static final Font PIECE_FONT = Font.font("Serif", FontWeight.BOLD, 28);
+    private static final Font RIVER_FONT = Font.font("Source Han Serif SC", 24);
+    private static final Font PIECE_FONT = Font.font("Source Han Serif SC", 28);
 
     private final Board board;
     private final Canvas canvas;

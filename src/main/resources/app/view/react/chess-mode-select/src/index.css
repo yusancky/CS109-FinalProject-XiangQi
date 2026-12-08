@@ -45,12 +45,8 @@
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
-  --font-sans:
-    "Inter", "SF Pro Text", -apple-system, BlinkMacSystemFont, "PingFang SC",
-    "HarmonyOS Sans SC", "Microsoft YaHei", "Noto Sans SC", "Noto Sans CJK SC",
-    sans-serif;
-  --font-mono:
-    "SF Mono", "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+  --font-sans: "Source Han Serif SC";
+  --font-mono: "Source Han Serif SC";
 }
 
 @layer base {
@@ -71,7 +67,7 @@
   body {
     background-color: rgb(239, 218, 179);
     color: #2b1d0e;
-    font-family: var(--font-sans);
+    font-family: "Source Han Serif SC";
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;

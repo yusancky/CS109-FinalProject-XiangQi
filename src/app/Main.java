@@ -27,6 +27,7 @@ import app.model.Board;
 import app.model.UserSession;
 import app.util.AppSettings;
 import app.util.BgmManager;
+import app.util.JsonStore;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
@@ -43,12 +44,28 @@ public class Main extends Application {
         AppSettings.applyVolume();
         BgmManager.getInstance().playDefaultBgm();
         UserSession.guestSession = false;
-        new LandingFrame(Main::startQuickGame).show();
+        new LandingFrame(Main::startGame, Main::startQuickGame).show();
     }
 
     @Override
     public void stop() {
         BgmManager.getInstance().stop();
+    }
+
+    public static void startGame() {
+        var options = JsonStore.data().optJSONObject("gameOptions");
+        String mode = options == null ? "pvp" : options.optString("mode", "pvp");
+        switch (mode) {
+            case "pve" -> {
+                // TODO: 接入 AI 对弈，目前仍进入本地双人。
+                startQuickGame();
+            }
+            case "replay" -> {
+                // TODO: 接入棋谱复盘，目前仍进入本地双人。
+                startQuickGame();
+            }
+            default -> startQuickGame();
+        }
     }
 
     public static void startQuickGame() {

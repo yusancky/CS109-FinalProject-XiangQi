@@ -32,6 +32,7 @@ public class GameDialogs {
             case DRAW -> "双方和棋！游戏结束。";
         };
         Alert alert = new Alert(AlertType.NONE);
+        alert.getDialogPane().setStyle("-fx-font-family: 'Source Han Serif SC';");
         alert.getDialogPane().setHeader(null);
         alert.getDialogPane().setContentText(message);
         alert.setTitle("游戏结束");
