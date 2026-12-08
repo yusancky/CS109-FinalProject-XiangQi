@@ -254,8 +254,8 @@ public class ChessFXMLController {
         updateTimerDisplay();
         if (remainingSeconds <= 0) {
             stopTimer();
-            board.finishGame(!board.isRedTurn, GameEndReason.TIMEOUT);
             boardPanel.syncPieces();
+            board.finishGame(!board.isRedTurn, GameEndReason.TIMEOUT);
         }
     }
 
