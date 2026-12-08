@@ -339,14 +339,37 @@ public class ChessFXMLController {
     }
 
     @FXML
-    private void offerDraw() {}
-
-    @FXML
-    private void resign() {
+    private void offerDraw() {
+        //TODO: 2026/6/5 这里的逻辑有点问题，应该是悔棋，而不是认输
+        if (true) {
+            timePaused = true;
+            Alert alert = new Alert(AlertType.CONFIRMATION, "您同意和棋吗?");
+            Optional<ButtonType> result = alert.showAndWait();
+            timePaused = false;
+            if (!(result.isPresent() && result.get() == ButtonType.OK)) {
+                return;
+            }
+        }
         if (board == null || board.isGameOver()) {
             return;
         }
-        board.resign();
+        board.finishGame(!board.isRedTurn, GameEndReason.DRAW);
+    }
+
+    @FXML
+    private void resign() {
+        //TODO: 2026/6/5 这里的逻辑有点问题，应该是悔棋，而不是认输
+        if (true) {
+            Alert alert = new Alert(AlertType.CONFIRMATION, "您确定认输吗?");
+            Optional<ButtonType> result = alert.showAndWait();
+            if (!(result.isPresent() && result.get() == ButtonType.OK)) {
+                return;
+            }
+        }
+        if (board == null || board.isGameOver()) {
+            return;
+        }
+        board.finishGame(!board.isRedTurn, GameEndReason.RESIGN);
     }
 
     @FXML
