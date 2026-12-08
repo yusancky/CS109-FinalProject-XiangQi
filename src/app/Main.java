@@ -55,7 +55,7 @@ public class Main extends Application {
         Parent root;
         ChessFXMLController fxmlController;
         try {
-            FXMLLoader loader = new FXMLLoader(Main.class.getResource("/app/view/chess_frame.fxml"));
+            FXMLLoader loader = new FXMLLoader(Main.class.getResource("/app/view/fxml/chess_frame.fxml"));
             root = loader.load();
             fxmlController = loader.getController();
         } catch (IOException e) {
