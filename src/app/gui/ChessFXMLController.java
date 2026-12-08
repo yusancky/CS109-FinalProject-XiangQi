@@ -256,7 +256,9 @@ public class ChessFXMLController {
             stopTimer();
             return;
         }
-        if(timePaused)return;
+        if (timePaused) {
+            return;
+        }
         remainingSeconds--;
         updateTimerDisplay();
         if (remainingSeconds <= 0) {
@@ -318,7 +320,7 @@ public class ChessFXMLController {
     @FXML
     public void undo() {
         //TODO: 2026/6/5 这里的逻辑有点问题，应该是撤销上一步棋，而不是两步棋
-        if(true){
+        if (true) {
             timePaused = true;
             Alert alert = new Alert(AlertType.CONFIRMATION, "您同意悔棋吗?");
             Optional<ButtonType> result = alert.showAndWait();
@@ -326,7 +328,6 @@ public class ChessFXMLController {
             if (!(result.isPresent() && result.get() == ButtonType.OK)) {
                 return;
             }
-            
         }
         if (board == null || board.isGameOver()) {
             return;
