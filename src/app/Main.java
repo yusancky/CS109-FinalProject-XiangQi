@@ -43,7 +43,7 @@ public class Main extends Application {
         AppSettings.applyVolume();
         BgmManager.getInstance().playDefaultBgm();
         UserSession.guestSession = false;
-        new LandingFrame(Main::startGame).show();
+        new LandingFrame(Main::startQuickGame).show();
     }
 
     @Override
@@ -51,7 +51,7 @@ public class Main extends Application {
         BgmManager.getInstance().stop();
     }
 
-    public static void startGame() {
+    public static void startQuickGame() {
         Parent root;
         ChessFXMLController fxmlController;
         try {

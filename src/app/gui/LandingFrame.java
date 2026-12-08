@@ -49,7 +49,7 @@ public final class LandingFrame extends Stage {
         LOGGED_OUT
     }
 
-    private final Runnable onStart;
+    private final Runnable startQuickGame;
     private final VBox root = new VBox(36);
     private final Scene menuScene = new Scene(root, 1200, 800);
     private final Scene webScene;
@@ -61,7 +61,7 @@ public final class LandingFrame extends Stage {
      * 创建着陆页窗口。
      */
     public LandingFrame(Runnable onStart) {
-        this.onStart = onStart;
+        this.startQuickGame = onStart;
         setTitle("中国象棋");
         setWidth(1200);
         setHeight(800);
@@ -127,7 +127,7 @@ public final class LandingFrame extends Stage {
 
         switch (sessionState()) {
             case LOGGED_IN -> {
-                Button startButton = createButton("快速开始", this::startGame);
+                Button startButton = createButton("快速开始", this::quickStart);
                 Button settingsButton = createButton("设置", this::openSettings);
                 root.getChildren().setAll(title, startButton, settingsButton);
             }
@@ -158,11 +158,19 @@ public final class LandingFrame extends Stage {
     }
 
     /**
+     * 关闭着陆页并开始本地双人对局。
+     */
+    private void quickStart() {
+        close();
+        startQuickGame.run();
+    }
+
+    /**
      * 关闭着陆页并开始对局。
      */
     private void startGame() {
         close();
-        onStart.run();
+        startQuickGame.run();
     }
 
     /**
