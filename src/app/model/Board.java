@@ -431,16 +431,11 @@ public class Board {
     }
 
     /**
-     * 校验并在合法时执行一次走子：复用 {@link #isLegalMove} 完成全部规则判断，然后更新棋盘数组。
-     *
-     * @param fromRow 起点行
-     * @param fromCol 起点列
-     * @param toRow   终点行
-     * @param toCol   终点列
-     * @return 若走子已执行则返回 true
+     * 校验并在合法时执行一次走子：复用 {@link #isLegalMove} 完成全部规则判断，然后执行 {@code afterMove} 更新棋盘并判断对局是否结束。
+     * @return 走子是否已执行
      */
     public boolean tryMove(int fromRow, int fromCol, int toRow,
-                           int toCol) {
+                           int toCol, Runnable afterMove) {
         if (!isLegalMove(fromRow, fromCol, toRow, toCol)) {
             return false;
         }
@@ -451,17 +446,19 @@ public class Board {
         pieces[fromRow][fromCol] = null;
         pieces[toRow][toCol] = piece;
         moveHistory.add(move);
-        if (eatenPiece instanceof General) {
-            finishGame(isRedTurn, GameEndReason.CHECKMATE);
-        }
         isRedTurn = !isRedTurn;
+        afterMove.run();
         if (eatenPiece instanceof General) {
-            return true;
-        }
-        if (!hasAnySafeMove()) {
+            finishGame(!isRedTurn, GameEndReason.CHECKMATE);
+        } else if (!hasAnySafeMove()) {
             finishGame(!isRedTurn, GameEndReason.STALEMATE);
         }
         return true;
+    }
+
+    public boolean tryMove(int fromRow, int fromCol, int toRow,
+                           int toCol) {
+        return tryMove(fromRow, fromCol, toRow, toCol, () -> {});
     }
 
     /**
