@@ -369,7 +369,7 @@ public class ChessFXMLController {
         if (board == null || board.isGameOver()) {
             return;
         }
-        board.finishGame(!board.isRedTurn, GameEndReason.RESIGN);
+        board.resign();
     }
 
     @FXML
