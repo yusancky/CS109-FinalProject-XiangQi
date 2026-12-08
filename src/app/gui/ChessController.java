@@ -120,12 +120,11 @@ public class ChessController implements EventHandler<MouseEvent> {
             return;
         }
 
-        boolean moved = board.tryMove(selectedRow, selectedCol, row, col, boardPanel::syncPieces);
+        boolean moved = board.tryMove(selectedRow, selectedCol, row, col, this::clearSelection);
         if (moved) {
             onMoveCompleted.run();
-        } else {
-            clearSelection();
         }
+        clearSelection();
     }
 
     /**
