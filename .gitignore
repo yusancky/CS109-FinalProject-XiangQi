@@ -2,4 +2,6 @@ bin/
 build/
 .gradle/
 
+engines/
+
 .DS_Store

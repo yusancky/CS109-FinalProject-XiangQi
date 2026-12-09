@@ -12,7 +12,7 @@ This project implements a JavaFX XiangQi (Chinese chess) game. It is our Final P
 
 This project uses the following third-party libraries, declared in `build.gradle`:
 
-- [JavaFX](https://openjfx.io/) 25.0.5 — modules `javafx.controls`, `javafx.fxml`, `javafx.media`, `javafx.web` (GPL-2.0 with Classpath Exception)
+- [JavaFX](https://openjfx.io/) 27.0.1 — modules `javafx.controls`, `javafx.fxml`, `javafx.media`, `javafx.web` (GPL-2.0 with Classpath Exception)
 - [fxsvgimage](https://github.com/hervegirod/fxsvgimage) 1.9.1 — BSD 3-Clause / Apache-2.0
 - [JSON-java](https://github.com/stleary/JSON-java) 20260814 — Public Domain
 

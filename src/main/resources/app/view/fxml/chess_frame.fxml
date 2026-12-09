@@ -26,7 +26,7 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 
-<HBox xmlns:fx="http://javafx.com/fxml" fx:controller="app.gui.ChessFXMLController" prefWidth="1200" prefHeight="800" style="-fx-background-color: #efdbb3;">
+<HBox xmlns:fx="http://javafx.com/fxml" fx:controller="app.gui.ChessFXMLController" prefWidth="1200" prefHeight="800" style="-fx-font-family: 'Source Han Serif SC'; -fx-background-color: #efdbb3;">
 
     <VBox prefWidth="868.4">
         <HBox prefHeight="23"/>
@@ -62,7 +62,7 @@
         </TableView>
         <HBox fx:id="moveHistoryTableControl" prefHeight="30" alignment="CENTER" spacing="20" onMouseClicked="#toggleMoveHistoryTable" style="-fx-border-width: 1; -fx-border-color: transparent transparent #003F43 #003F43; -fx-border-radius: 0 0 0 10;">
             <ImageView fx:id="moveHistoryTableControlLeft" fitWidth="16" fitHeight="10"/>
-            <Label fx:id="moveHistoryTableControlLabel" text="收起棋谱栏" style="-fx-font-size: 16px;"/>
+            <Label fx:id="moveHistoryTableControlLabel" text="收起棋谱栏" style="-fx-font-family: 'Source Han Serif SC'; -fx-font-size: 16px;"/>
             <ImageView fx:id="moveHistoryTableControlRight" fitWidth="16" fitHeight="10"/>
         </HBox>
         <VBox minHeight="370" VBox.vgrow="ALWAYS" alignment="CENTER" spacing="12">

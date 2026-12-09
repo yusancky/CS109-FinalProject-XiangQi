@@ -32,7 +32,6 @@ import javafx.scene.layout.BackgroundFill;
 import javafx.scene.layout.CornerRadii;
 import javafx.scene.layout.VBox;
 import javafx.scene.text.Font;
-import javafx.scene.text.FontWeight;
 import javafx.scene.web.WebEngine;
 import javafx.scene.web.WebView;
 import javafx.stage.Stage;
@@ -49,7 +48,8 @@ public final class LandingFrame extends Stage {
         LOGGED_OUT
     }
 
-    private final Runnable onStart;
+    private final Runnable startGame;
+    private final Runnable startQuickGame;
     private final VBox root = new VBox(36);
     private final Scene menuScene = new Scene(root, 1200, 800);
     private final Scene webScene;
@@ -60,8 +60,9 @@ public final class LandingFrame extends Stage {
     /**
      * 创建着陆页窗口。
      */
-    public LandingFrame(Runnable onStart) {
-        this.onStart = onStart;
+    public LandingFrame(Runnable onGameStart, Runnable onQuickStart) {
+        this.startGame = onGameStart;
+        this.startQuickGame = onQuickStart;
         setTitle("中国象棋");
         setWidth(1200);
         setHeight(800);
@@ -84,6 +85,10 @@ public final class LandingFrame extends Stage {
         handledLoginUsername = savedUsername.isBlank() ? null : savedUsername;
         JsonStore.onSave(
                 data -> {
+                    if (engine.getLocation().contains("chess-mode-select") && data.optJSONObject("gameOptions") != null) {
+                        startSelectedGame();
+                        return;
+                    }
                     AppSettings.applyVolume();
                     var currentUser = data.optJSONObject("currentUser");
                     String username = currentUser == null ? "" : currentUser.optString("username", "");
@@ -122,17 +127,17 @@ public final class LandingFrame extends Stage {
      */
     private void refreshPage() {
         Label title = new Label("中国象棋");
-        title.setFont(Font.font("Serif", FontWeight.BOLD, 72));
+        title.setFont(Font.font("Source Han Serif SC", 72));
         VBox.setMargin(title, new Insets(48, 0, 48, 0));
 
         switch (sessionState()) {
             case LOGGED_IN -> {
-                Button startButton = createButton("快速开始", this::startGame);
+                Button startButton = createButton("开始", this::openModeSelection);
                 Button settingsButton = createButton("设置", this::openSettings);
                 root.getChildren().setAll(title, startButton, settingsButton);
             }
             case GUEST -> {
-                Button startButton = createButton("快速开始", this::startGame);
+                Button startButton = createButton("快速开始", this::quickStart);
                 Button loginButton = createButton("去登录", this::openLogin);
                 root.getChildren().setAll(title, startButton, loginButton);
             }
@@ -158,17 +163,35 @@ public final class LandingFrame extends Stage {
     }
 
     /**
-     * 关闭着陆页并开始对局。
+     * 关闭着陆页并开始本地双人对局。
      */
-    private void startGame() {
+    private void quickStart() {
         close();
-        onStart.run();
+        startQuickGame.run();
+    }
+
+    /**
+     * 关闭着陆页并按模式选择结果开始对局。
+     */
+    private void startSelectedGame() {
+        close();
+        startGame.run();
+    }
+
+    /**
+     * 打开模式选择页。
+     */
+    private void openModeSelection() {
+        setScene(webScene);
+        engine.load(getClass()
+                .getResource("/app/view/react/chess-mode-select/dist/index.html")
+                .toExternalForm());
     }
 
     /**
      * 刷新并切回主菜单场景。
      */
-    private void showMenu() {
+    public void showMenu() {
         refreshPage();
         setScene(menuScene);
     }
@@ -195,7 +218,7 @@ public final class LandingFrame extends Stage {
 
     private Button createButton(String text, Runnable action) {
         Button button = new Button(text);
-        button.setFont(Font.font("SansSerif", 36));
+        button.setFont(Font.font("Source Han Serif SC", 36));
         button.setOnAction(event -> action.run());
         return button;
     }

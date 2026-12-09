@@ -11,13 +11,20 @@ This project uses the following third-party Java source code licensed under a mo
   License: src/com/t68/xiangqi/LICENSE
   LicenseWeb: https://github.com/leadalltheway/t68-xiangqi-board/blob/95a0956f1bfd4df597679168708a4d5a14f61a22/LICENSE
 
+This project uses the following third-party page licensed under the MIT License:
+
+- chess-mode-select
+  Copyright: 2026 yusancky
+  Resource: src/main/resources/app/view/react/chess-mode-select/*
+  License: src/main/resources/app/view/react/chess-mode-select/LICENSE
+
 This project uses the following third-party CSS binary licensed under the MIT License:
 
 - WeUI v2.6.26
   Source: https://github.com/Tencent/weui/blob/v2.6.26/dist/style/weui.css
   Copyright: 2017 THL A29 Limited, a Tencent company
   Copyright: 2026 Tencent, Inc.
-  File: src/main/resources/app/view/html/weui/weui.css
+  Resource: src/main/resources/app/view/html/weui/weui.css
   License: src/main/resources/app/view/html/weui/LICENSE.txt
   LicenseWeb: https://github.com/Tencent/weui/blob/v2.6.26/LICENSE.txt
 

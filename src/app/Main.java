@@ -27,6 +27,7 @@ import app.model.Board;
 import app.model.UserSession;
 import app.util.AppSettings;
 import app.util.BgmManager;
+import app.util.JsonStore;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
@@ -37,13 +38,21 @@ import javafx.stage.Stage;
  * 程序入口，展示着陆页。
  */
 public class Main extends Application {
+    private static LandingFrame landingFrame;
+
     @Override
     public void start(Stage primaryStage) {
         AppSettings.ensureExists();
         AppSettings.applyVolume();
         BgmManager.getInstance().playDefaultBgm();
         UserSession.guestSession = false;
-        new LandingFrame(Main::startGame).show();
+        landingFrame = new LandingFrame(Main::startGame, Main::startQuickGame);
+        landingFrame.show();
+    }
+
+    public static void showLandingFrame() {
+        landingFrame.showMenu();
+        landingFrame.show();
     }
 
     @Override
@@ -52,10 +61,26 @@ public class Main extends Application {
     }
 
     public static void startGame() {
+        var options = JsonStore.data().optJSONObject("gameOptions");
+        String mode = options == null ? "pvp" : options.optString("mode", "pvp");
+        switch (mode) {
+            case "pve" -> {
+                // TODO: 接入 AI 对弈，目前仍进入本地双人。
+                startQuickGame();
+            }
+            case "replay" -> {
+                // TODO: 接入棋谱复盘，目前仍进入本地双人。
+                startQuickGame();
+            }
+            default -> startQuickGame();
+        }
+    }
+
+    public static void startQuickGame() {
         Parent root;
         ChessFXMLController fxmlController;
         try {
-            FXMLLoader loader = new FXMLLoader(Main.class.getResource("/app/view/chess_frame.fxml"));
+            FXMLLoader loader = new FXMLLoader(Main.class.getResource("/app/view/fxml/chess_frame.fxml"));
             root = loader.load();
             fxmlController = loader.getController();
         } catch (IOException e) {
