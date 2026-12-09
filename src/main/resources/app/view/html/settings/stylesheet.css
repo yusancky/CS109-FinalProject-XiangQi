@@ -19,7 +19,7 @@ button,
 input,
 textarea,
 select {
-  font-family: "Source Han Serif SC" !important;
+    font-family: "Source Han Serif SC" !important;
 }
 
 main {
@@ -44,10 +44,11 @@ main {
 }
 
 .weui-form__control-area {
-    margin: 24px 0 64px;
+    margin: 0 0 64px;
 }
 
-h1 {
+h1,
+h2 {
     margin-bottom: 8px;
     text-align: center;
 }
