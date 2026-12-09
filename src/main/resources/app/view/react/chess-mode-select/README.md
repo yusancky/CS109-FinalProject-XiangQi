@@ -10,7 +10,9 @@ npm run dev
 npm run build
 ```
 
-`npm run build` generates `dist/index.html` (using  `vite-plugin-singlefile` to inline CSS and JavaScript into this HTML file).
+`npm run dev` can be used to inspect the interface, but confirming a selection requires the JavaFX host to provide `window.jsonBridge`.
+
+`npm run build` generates `dist/index.html` (using `vite-plugin-singlefile` to inline CSS and JavaScript into this HTML file).
 
 ## Data
 
@@ -23,7 +25,7 @@ type GameOptions =
   | { mode: "pve"; model: string; effort: string; fast: boolean };
 ```
 
-The page prefers `window.jsonBridge` for reading and writing JSON data. The interface is defined as follows:
+The page requires `window.jsonBridge` for reading and writing JSON data. The interface is defined as follows:
 
 ```ts
 interface JsonBridge {
@@ -31,8 +33,6 @@ interface JsonBridge {
   write(payload: string): void;
 }
 ```
-
-If `window.jsonBridge` is unavailable, the page uses `localStorage` with the key `chess-mode-select:database`. This fallback is only for local preview.
 
 The page does not restore the selection from `gameOptions` at startup.
 

@@ -38,13 +38,21 @@ import javafx.stage.Stage;
  * 程序入口，展示着陆页。
  */
 public class Main extends Application {
+    private static LandingFrame landingFrame;
+
     @Override
     public void start(Stage primaryStage) {
         AppSettings.ensureExists();
         AppSettings.applyVolume();
         BgmManager.getInstance().playDefaultBgm();
         UserSession.guestSession = false;
-        new LandingFrame(Main::startGame, Main::startQuickGame).show();
+        landingFrame = new LandingFrame(Main::startGame, Main::startQuickGame);
+        landingFrame.show();
+    }
+
+    public static void showLandingFrame() {
+        landingFrame.showMenu();
+        landingFrame.show();
     }
 
     @Override

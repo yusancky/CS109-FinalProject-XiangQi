@@ -61,13 +61,13 @@ export function ModeCard({
   return (
     <motion.div
       className="absolute"
-      initial={geometry}
+      initial={false}
       animate={geometry}
       transition={cardSpring}
     >
       <motion.div
         className="h-full w-full"
-        initial={{ opacity: 0, y: 46, scale: 0.95 }}
+        initial={{ opacity: 0, scale: 1, x: 0, y: 0, filter: "none" }}
         animate={
           exiting
             ? {
@@ -78,35 +78,48 @@ export function ModeCard({
               filter: "blur(18px)",
             }
             : {
-              opacity: dimmed ? 0.62 : 1,
+              opacity: 1,
               scale: 1,
               x: 0,
               y: 0,
-              filter: "blur(0px)",
+              filter: "none",
             }
         }
         transition={
           exiting
             ? { duration: 0.75, delay: exit.delay, ease: [0.32, 0, 0.2, 1] }
             : {
-              ...cardSpring,
-              delay: index * 0.06,
-              opacity: { duration: 0.35, delay: index * 0.06 },
-              filter: { duration: 0.25 },
+              opacity: { duration: 0.18 },
+              scale: { duration: 0.18 },
+              x: { duration: 0.18 },
+              y: { type: "spring", stiffness: 400, damping: 30 },
+              filter: { duration: 0.18 },
             }
         }
         whileHover={exiting ? undefined : { y: -6 }}
       >
+        <motion.div
+          aria-hidden
+          className={cn(
+            "pointer-events-none absolute inset-0 rounded-[28px]",
+            selected ? "card-glow" : dimmed ? "card-dim" : "card-rest",
+          )}
+          initial={false}
+          animate={{ opacity: exiting ? 0 : dimmed ? 0.62 : 1 }}
+          transition={{
+            duration: exiting ? 0.75 : 0.18,
+            delay: exiting ? exit.delay : 0,
+          }}
+        />
         <Button
           type="button"
           variant="outline"
           aria-pressed={selected}
           onClick={onSelect}
           className={cn(
-            "group relative h-full w-full flex-col items-stretch justify-between gap-5 rounded-[28px] border-0 p-6 text-left whitespace-normal",
+            "group relative h-full w-full flex-col items-stretch justify-between gap-5 rounded-[28px] border-0 bg-transparent p-6 text-left shadow-none whitespace-normal",
             "transition-colors duration-300",
             "focus-visible:ring-2 focus-visible:ring-[#ED6C00]/50",
-            selected ? "card-glow" : dimmed ? "card-dim" : "card-rest",
           )}
         >
           <div className="flex w-full items-center justify-between">
@@ -134,7 +147,8 @@ export function ModeCard({
             <span className="grid size-6 place-items-center rounded-full border border-[#8a6d4a]/25">
               {selected && (
                 <motion.span
-                  layoutId="mode-selected-dot"
+                  initial={{ opacity: 0, scale: 0.5 }}
+                  animate={{ opacity: 1, scale: 1 }}
                   className="size-2.5 rounded-full bg-[#ED6C00] shadow-[0_0_12px_2px_rgba(237,108,0,0.55)]"
                   transition={{ type: "spring", stiffness: 520, damping: 34 }}
                 />
@@ -219,7 +233,7 @@ export function ConfirmRow({
       }
     >
       <div className="flex w-full items-center gap-1.5">
-        <AnimatePresence initial={false}>
+        <AnimatePresence initial={false} mode="popLayout">
           {withPicker && (
             <motion.div
               key="picker"
@@ -249,7 +263,7 @@ export function ConfirmRow({
           )}
         </AnimatePresence>
         <motion.div
-          className="shrink-0"
+          className="ml-auto shrink-0"
           initial={false}
           animate={{ width: withPicker ? confirmWidth : width }}
           whileHover={exiting ? undefined : { scale: 1.02 }}

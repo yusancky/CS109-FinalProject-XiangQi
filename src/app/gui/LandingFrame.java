@@ -87,9 +87,7 @@ public final class LandingFrame extends Stage {
                 data -> {
                     if (engine.getLocation().contains("chess-mode-select")
                             && data.optJSONObject("gameOptions") != null) {
-                        PauseTransition delay = new PauseTransition(Duration.millis(2400));
-                        delay.setOnFinished(event -> startSelectedGame());
-                        delay.play();
+                        startSelectedGame();
                         return;
                     }
                     AppSettings.applyVolume();
@@ -194,7 +192,7 @@ public final class LandingFrame extends Stage {
     /**
      * 刷新并切回主菜单场景。
      */
-    private void showMenu() {
+    public void showMenu() {
         refreshPage();
         setScene(menuScene);
     }

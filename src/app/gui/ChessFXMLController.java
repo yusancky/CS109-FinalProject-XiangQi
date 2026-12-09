@@ -337,7 +337,6 @@ public class ChessFXMLController {
     private void backToMenu() {
         Stage currentStage = (Stage) boardPanel.getScene().getWindow();
         currentStage.close();
-        LandingFrame landingFrame = new LandingFrame(Main::startGame, Main::startQuickGame);
-        landingFrame.show();
+        Main.showLandingFrame();
     }
 }

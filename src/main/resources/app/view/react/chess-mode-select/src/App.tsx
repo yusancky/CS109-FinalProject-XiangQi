@@ -3,11 +3,6 @@ import { AnimatePresence, motion } from "motion/react";
 import { Bot, History, Users, type LucideIcon } from "lucide-react";
 
 import {
-  Backdrop,
-  WAVE_SPEED,
-  type StagePhase,
-} from "@/components/stage/Backdrop";
-import {
   ConfirmRow,
   ModeCard,
   type CardGeometry,
@@ -21,6 +16,7 @@ import {
 import { cn } from "@/lib/utils";
 
 const STAGE_W = 1200;
+const WAVE_SPEED = 1100;
 
 const IDLE = { cardW: 280, cardH: 560, gap: 40, top: 120 } as const;
 const PICKED = { cardW: 320, cardH: 450, gap: 30, top: 80 } as const;
@@ -73,14 +69,6 @@ export default function App() {
   const confirmRef = useRef<HTMLButtonElement>(null);
 
   const exiting = stage === "exiting";
-  const phase: StagePhase =
-    stage === "gone"
-      ? "gone"
-      : exiting
-        ? "exiting"
-        : selected
-          ? "picked"
-          : "idle";
 
   const geometryFor = useCallback(
     (index: number): CardGeometry => {
@@ -169,8 +157,6 @@ export default function App() {
       data-popover-bounds
       className={cn("stage", exiting && "pointer-events-none")}
     >
-      <Backdrop phase={phase} origin={origin} />
-
       {stage !== "gone" && (
         <motion.div
           className="absolute inset-0"
@@ -179,13 +165,13 @@ export default function App() {
             setSelected(null);
             setError(null);
           }}
-          initial={{ opacity: 0 }}
+          initial={false}
           animate={
             exiting
               ? { opacity: 0, scale: 1.04, filter: "blur(10px)" }
-              : { opacity: 1, scale: 1, filter: "blur(0px)" }
+              : { opacity: 1, scale: 1, filter: "none" }
           }
-          transition={{ duration: exiting ? 1.5 : 0.4, ease: [0.4, 0, 0.2, 1] }}
+          transition={{ duration: exiting ? 1.5 : 0.2, ease: [0.4, 0, 0.2, 1] }}
         >
           {MODES.map((mode, index) => (
             <ModeCard

@@ -9,7 +9,6 @@ The source code of the page is licensed under the MIT License. A copy of the lic
 This codebase contains the following first-party source code:
 
 - [`src/App.tsx`](src/App.tsx)
-- [`src/components/stage/Backdrop.tsx`](src/components/stage/Backdrop.tsx)
 - [`src/components/stage/ModeCard.tsx`](src/components/stage/ModeCard.tsx)
 - [`src/components/stage/BoardMotif.tsx`](src/components/stage/BoardMotif.tsx)
 - [`src/components/stage/board-primitives.tsx`](src/components/stage/board-primitives.tsx)

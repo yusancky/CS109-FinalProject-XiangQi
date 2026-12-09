@@ -7,14 +7,14 @@ export type ModeId = "pvp" | "pve" | "replay";
 
 export const ENGINE_MODELS = [
   {
-    id: "pikafish",
-    name: "Pikafish - 皮卡鱼",
-    note: "official-pikafish/Pikafish",
-  },
-  {
     id: "fairy-stockfish",
     name: "Fairy-Stockfish",
     note: "fairy-stockfish/Fairy-Stockfish",
+  },
+  {
+    id: "pikafish",
+    name: "Pikafish - 皮卡鱼",
+    note: "official-pikafish/Pikafish",
   },
 ] as const satisfies readonly ModelOption[];
 
@@ -57,29 +57,18 @@ declare global {
   }
 }
 
-const FALLBACK_KEY = "chess-mode-select:database";
-
-function getBridge(): JsonBridge {
-  return (
-    window.jsonBridge ?? {
-      read: () => window.localStorage.getItem(FALLBACK_KEY) ?? "{}",
-      write: (payload) => window.localStorage.setItem(FALLBACK_KEY, payload),
-    }
-  );
-}
-
 export type WriteResult = { ok: true } | { ok: false; error: string };
 
 export function writeGameOptions(gameOptions: GameOptions): WriteResult {
   try {
-    const bridge = getBridge();
-    const text = bridge.read();
-    const parsed: unknown = text.trim() ? JSON.parse(text) : {};
-    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
-      throw new TypeError("JSON 数据库的根节点必须是对象");
+    const bridge = window.jsonBridge;
+    if (!bridge) {
+      throw new Error(
+        "jsonBridge is unavailable; run this page inside the JavaFX application",
+      );
     }
-
-    const db = parsed as Record<string, unknown>;
+    const text = bridge.read();
+    const db = (text.trim() ? JSON.parse(text) : {}) as Record<string, unknown>;
     db.gameOptions = gameOptions;
     bridge.write(JSON.stringify(db));
     return { ok: true };
