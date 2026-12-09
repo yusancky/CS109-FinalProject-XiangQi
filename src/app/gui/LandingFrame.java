@@ -85,8 +85,7 @@ public final class LandingFrame extends Stage {
         handledLoginUsername = savedUsername.isBlank() ? null : savedUsername;
         JsonStore.onSave(
                 data -> {
-                    if (engine.getLocation().contains("chess-mode-select")
-                            && data.optJSONObject("gameOptions") != null) {
+                    if (engine.getLocation().contains("chess-mode-select") && data.optJSONObject("gameOptions") != null) {
                         startSelectedGame();
                         return;
                     }
