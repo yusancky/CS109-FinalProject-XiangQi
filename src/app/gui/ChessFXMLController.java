@@ -16,6 +16,7 @@
  */
 package app.gui;
 
+import java.util.List;
 import java.util.Optional;
 
 import app.Main;
@@ -32,6 +33,7 @@ import javafx.collections.ListChangeListener;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.scene.Group;
+import javafx.scene.Node;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Alert.AlertType;
 import javafx.scene.control.Button;
@@ -50,6 +52,9 @@ public class ChessFXMLController {
     private Board board;
     private BoardPanel boardPanel;
     private ChessController chessController;
+    private boolean isReplay;
+    private List<Integer> replayMoves = List.of();
+    private int step;
 
     private static final int MOVE_TIME_SECONDS = 30;
     private int remainingSeconds = MOVE_TIME_SECONDS;
@@ -146,13 +151,25 @@ public class ChessFXMLController {
     @FXML
     private Button backToMenuButton;
 
+    @FXML
+    private Button previousMoveButton;
+
+    @FXML
+    private Button nextMoveButton;
+
     /**
      * 将棋盘面板放入 FXML 的棋盘容器，并以棋盘中心为轴放大 1.1 倍。
      *
      * @param boardPanel      要装入的棋盘面板
      * @param chessController 处理棋盘交互的控制器
      */
-    public void setupBoardPanel(BoardPanel boardPanel, ChessController chessController) {
+    public void setupBoardPanel(BoardPanel boardPanel, ChessController chessController,
+            boolean replay, List<Integer> moves) {
+        this.isReplay = replay;
+        if (replay) {
+            this.replayMoves = List.copyOf(moves);
+            this.step = 0;
+        } 
         this.boardPanel = boardPanel;
         this.board = boardPanel.getBoard();
         this.chessController = chessController;
@@ -165,7 +182,31 @@ public class ChessFXMLController {
 
         setupAvatars();
         setupMoveHistoryTable();
-        setupTimer();
+        if (!isReplay) {
+            setupTimer();
+        }
+    }
+    /**
+     * 装入棋盘，启动复盘模式。
+     *
+     * @param boardPanel      要装入的棋盘面板
+     * @param chessController 处理棋盘交互的控制器
+     * @param moves           存档中的走法序列
+     */
+    public void setupReplay(BoardPanel boardPanel, ChessController chessController, List<Integer> moves) {
+        setupBoardPanel(boardPanel, chessController, true, moves);
+
+        for (Node node : List.<Node>of(timerBox, newGameButton, undoButton,
+                offerDrawButton, resignButton, saveButton)) {
+            node.setVisible(false);
+            node.setManaged(false);
+        }
+        for (Button button : List.of(previousMoveButton, nextMoveButton)) {
+            button.setVisible(true);
+            button.setManaged(true);
+        }
+
+        updateReplay();
     }
 
     private void setupAvatars() {
@@ -204,6 +245,29 @@ public class ChessFXMLController {
                     new MoveHistoryRow(i / 2 + 1, redMove.toString(),
                             blackMove == null ? "" : blackMove.toString()));
         }
+    }
+
+    private void updateReplay() {
+        boardPanel.syncPieces();
+        chessController.clearSelection();
+        previousMoveButton.setDisable(step == 0 || step == replayMoves.size());
+        nextMoveButton.setDisable(step == replayMoves.size());
+    }
+
+    @FXML
+    private void previousMove() {
+        board.withdrawMove();
+        step--;
+        updateReplay();
+    }
+
+    @FXML
+    private void nextMove() {
+        if (!board.restoreMove(replayMoves.get(step))) {
+            return;
+        }
+        step++;
+        updateReplay();
     }
 
     @FXML

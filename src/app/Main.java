@@ -18,6 +18,8 @@ package app;
 
 import java.io.IOException;
 import java.io.UncheckedIOException;
+import java.util.ArrayList;
+import java.util.List;
 
 import app.gui.BoardPanel;
 import app.gui.ChessController;
@@ -33,6 +35,8 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
+import org.json.JSONArray;
+import org.json.JSONObject;
 
 /**
  * 程序入口，展示着陆页。
@@ -68,10 +72,7 @@ public class Main extends Application {
                 // TODO: 接入 AI 对弈，目前仍进入本地双人。
                 startQuickGame();
             }
-            case "replay" -> {
-                // TODO: 接入棋谱复盘，目前仍进入本地双人。
-                startQuickGame();
-            }
+            case "replay" -> startReplay();
             default -> startQuickGame();
         }
     }
@@ -90,7 +91,7 @@ public class Main extends Application {
         Board board = new Board();
         BoardPanel panel = new BoardPanel(board);
         ChessController chessController = new ChessController(board, panel, fxmlController::resetTimer);
-        fxmlController.setupBoardPanel(panel, chessController);
+        fxmlController.setupBoardPanel(panel, chessController, false, List.of());
 
         Stage stage = new Stage();
         stage.setTitle("中国象棋");
@@ -98,6 +99,46 @@ public class Main extends Application {
         stage.setResizable(false);
         stage.centerOnScreen();
         stage.show();
+    }
+
+    public static void startReplay() {
+        Parent root;
+        ChessFXMLController fxmlController;
+        try {
+            FXMLLoader loader = new FXMLLoader(Main.class.getResource("/app/view/fxml/chess_frame.fxml"));
+            root = loader.load();
+            fxmlController = loader.getController();
+        } catch (IOException e) {
+            throw new UncheckedIOException(e);
+        }
+
+        Board board = new Board();
+        BoardPanel panel = new BoardPanel(board);
+        // TODO: 复盘时禁止真正落子
+        ChessController chessController = new ChessController(board, panel, () -> {});
+        fxmlController.setupReplay(panel, chessController, loadArchive());
+
+        Stage stage = new Stage();
+        stage.setTitle("中国象棋");
+        stage.setScene(new Scene(root, 1200, 800));
+        stage.setResizable(false);
+        stage.centerOnScreen();
+        stage.show();
+    }
+
+    private static List<Integer> loadArchive() {
+        JSONObject archives = JsonStore.data().optJSONObject("archives");
+        JSONObject userArchives = archives == null ? null : archives.optJSONObject(UserSession.username);
+        // TODO: 未来改为让用户选择要复盘的存档，目前直接取当前用户名下 cnt 对应的那份。无存档时暂不处理，未来给出提示并返回主菜单。
+        JSONArray encoded = userArchives == null ? null
+                : userArchives.optJSONArray(Integer.toString(userArchives.optInt("cnt", 0)));
+        List<Integer> moves = new ArrayList<>();
+        if (encoded != null) {
+            for (int i = 0; i < encoded.length(); i++) {
+                moves.add(encoded.optInt(i, 0));
+            }
+        }
+        return moves;
     }
 
     public static void main(String[] args) {

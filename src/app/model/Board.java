@@ -16,8 +16,6 @@
  */
 package app.model;
 
-import java.time.LocalDateTime;
-import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -351,6 +349,7 @@ public class Board {
      * @param reason 结束原因
      */
     public void finishGame(boolean isRed, GameEndReason reason) {
+        // TODO: 复盘到最后一步时 restoreMove() 仍会进入本方法
         if (isGameOver()) {
             return;
         }
@@ -364,7 +363,6 @@ public class Board {
             for (Move move : moveHistory) {
                 moves.add(move.toInt());
             }
-            String time = DateTimeFormatter.ofPattern("yyyyMMddHHmmss").format(LocalDateTime.now());
             JSONObject root = JsonStore.data();
             JSONObject archives = root.optJSONObject("archives");
             if (archives == null) {
@@ -376,7 +374,9 @@ public class Board {
                 userArchives = new JSONObject();
                 archives.put(UserSession.username, userArchives);
             }
-            userArchives.put(time, new JSONArray(moves));
+            int cnt = userArchives.optInt("cnt", 0);
+            userArchives.put(Integer.toString(cnt + 1), new JSONArray(moves));
+            userArchives.put("cnt", cnt + 1);
             JsonStore.save();
         }
     }

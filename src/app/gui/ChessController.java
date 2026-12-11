@@ -120,6 +120,7 @@ public class ChessController implements EventHandler<MouseEvent> {
             return;
         }
 
+        // TODO: 复盘模式下只允许查看合法落点，不允许真正落子；未来在此拦截 tryMove。
         boolean moved = board.tryMove(selectedRow, selectedCol, row, col, this::clearSelection);
         if (moved) {
             onMoveCompleted.run();
