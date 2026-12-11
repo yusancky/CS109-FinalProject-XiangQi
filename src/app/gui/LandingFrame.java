@@ -229,7 +229,9 @@ public final class LandingFrame extends Stage {
                 root.setManaged(false);
             }
         };
-        engine.getLoadWorker().stateProperty().addListener(listener[0]);
+        engine.getLoadWorker()
+              .stateProperty()
+              .addListener(listener[0]);
         engine.load(url);
     }
 
