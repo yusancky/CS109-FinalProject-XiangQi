@@ -21,6 +21,7 @@ import app.model.UserSession;
 import app.util.AppSettings;
 import app.util.JsonStore;
 import javafx.animation.PauseTransition;
+import javafx.beans.value.ChangeListener;
 import javafx.concurrent.Worker.State;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
@@ -30,6 +31,7 @@ import javafx.scene.control.Label;
 import javafx.scene.layout.Background;
 import javafx.scene.layout.BackgroundFill;
 import javafx.scene.layout.CornerRadii;
+import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.text.Font;
 import javafx.scene.web.WebEngine;
@@ -51,8 +53,6 @@ public final class LandingFrame extends Stage {
     private final Runnable startGame;
     private final Runnable startQuickGame;
     private final VBox root = new VBox(36);
-    private final Scene menuScene = new Scene(root, 1200, 800);
-    private final Scene webScene;
     private WebView webView;
     private WebEngine engine;
     private String handledLoginUsername;
@@ -72,12 +72,11 @@ public final class LandingFrame extends Stage {
         root.setAlignment(Pos.CENTER);
         root.setPadding(new Insets(30));
         root.setBackground(new Background(new BackgroundFill(BoardPanel.BOARD_BACKGROUND, CornerRadii.EMPTY, Insets.EMPTY)));
-        setScene(menuScene);
         refreshPage();
 
         webView = new WebView();
         engine = webView.getEngine();
-        webScene = new Scene(webView, 1200, 800);
+        setScene(new Scene(new StackPane(webView, root), 1200, 800));
         JsonBridge jsonBridge = new JsonBridge();
         SettingsBridge settingsBridge = new SettingsBridge(this::showMenu);
         var savedUser = JsonStore.data().optJSONObject("currentUser");
@@ -182,8 +181,7 @@ public final class LandingFrame extends Stage {
      * 打开模式选择页。
      */
     private void openModeSelection() {
-        setScene(webScene);
-        engine.load(getClass()
+        loadWebPage(getClass()
                 .getResource("/app/view/react/chess-mode-select/dist/index.html")
                 .toExternalForm());
     }
@@ -193,15 +191,15 @@ public final class LandingFrame extends Stage {
      */
     public void showMenu() {
         refreshPage();
-        setScene(menuScene);
+        root.setVisible(true);
+        root.setManaged(true);
     }
 
     /**
      * 在 WebView 中打开登录页。
      */
     private void openLogin() {
-        setScene(webScene);
-        engine.load(getClass()
+        loadWebPage(getClass()
                 .getResource("/app/view/html/user/login.html")
                 .toExternalForm());
     }
@@ -210,10 +208,29 @@ public final class LandingFrame extends Stage {
      * 在 WebView 中打开设置页。
      */
     private void openSettings() {
-        setScene(webScene);
-        engine.load(getClass()
+        loadWebPage(getClass()
                 .getResource("/app/view/html/settings/index.html")
                 .toExternalForm());
+    }
+
+    /**
+     * 使用 WebView 加载页面后等待首帧绘制完成，再展示。
+     */
+    private void loadWebPage(String url) {
+        @SuppressWarnings("unchecked")
+        ChangeListener<State>[] listener = new ChangeListener[1];
+        listener[0] = (observable, oldState, newState) -> {
+            if (newState != State.SUCCEEDED && newState != State.FAILED) {
+                return;
+            }
+            observable.removeListener(listener[0]);
+            if (newState == State.SUCCEEDED) {
+                root.setVisible(false);
+                root.setManaged(false);
+            }
+        };
+        engine.getLoadWorker().stateProperty().addListener(listener[0]);
+        engine.load(url);
     }
 
     private Button createButton(String text, Runnable action) {
