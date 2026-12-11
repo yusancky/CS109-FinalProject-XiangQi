@@ -21,9 +21,6 @@ on:
     branches:
       - main
 
-permissions:
-  contents: write
-
 jobs:
   ci:
     runs-on: ${{ matrix.os }}
@@ -47,61 +44,3 @@ jobs:
       - name: Build
         shell: bash
         run: ./gradlew build --no-daemon
-  format:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v7
-        with:
-          ref: ${{ github.event.pull_request.head.sha || github.sha }}
-      - name: Setup JDK 25
-        uses: actions/setup-java@v6
-        with:
-          distribution: temurin
-          java-version: "25"
-      - name: Setup Gradle
-        uses: gradle/actions/setup-gradle@v6
-        with:
-          cache-read-only: ${{ github.event_name == 'pull_request' }}
-      - name: Download jfmt
-        env:
-          JFMT_VERSION: "0.9.0"
-        run: |
-          curl -fL \
-            "https://repo.maven.apache.org/maven2/com/netflix/com.netflix.tools.jfmt/${JFMT_VERSION}/com.netflix.tools.jfmt-${JFMT_VERSION}.jar" \
-            -o "$RUNNER_TEMP/jfmt.jar"
-      - name: Format Java sources
-        shell: bash
-        run: |
-          ./gradlew writeRuntimeClasspath --no-daemon -q
-          JAVAC_CLASSPATH="$(cat build/runtime-classpath.txt)"
-          mapfile -d '' SOURCES < <(git ls-files -z -- '*.java')
-          if [ "${#SOURCES[@]}" -eq 0 ]; then
-            echo "::error::No Java source files found."
-            exit 1
-          fi
-          java \
-            --add-exports jdk.compiler/com.sun.tools.javac.api=ALL-UNNAMED \
-            --add-exports jdk.compiler/com.sun.tools.javac.code=ALL-UNNAMED \
-            --add-exports jdk.compiler/com.sun.tools.javac.file=ALL-UNNAMED \
-            --add-exports jdk.compiler/com.sun.tools.javac.model=ALL-UNNAMED \
-            --add-exports jdk.compiler/com.sun.tools.javac.parser=ALL-UNNAMED \
-            --add-exports jdk.compiler/com.sun.tools.javac.tree=ALL-UNNAMED \
-            --add-exports jdk.compiler/com.sun.tools.javac.util=ALL-UNNAMED \
-            -jar "$RUNNER_TEMP/jfmt.jar" \
-            --class-path "$JAVAC_CLASSPATH" \
-            "${SOURCES[@]}"
-      - name: Commit and push
-        if: github.event.pull_request.head.repo.full_name == github.repository
-        env:
-          PR_BRANCH: ${{ github.event.pull_request.head.ref }}
-        run: |
-          git add -u -- '*.java'
-          if git diff --cached --quiet; then
-            echo "No formatting changes."
-            exit 0
-          fi
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Format Java sources with jfmt"
-          git push origin "HEAD:refs/heads/${PR_BRANCH}"
