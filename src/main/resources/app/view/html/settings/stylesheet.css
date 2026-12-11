@@ -29,6 +29,7 @@ main {
     justify-content: center;
     padding: 24px 16px;
     box-sizing: border-box;
+    background-color: rgb(239, 218, 179);
 }
 
 .weui-form {
@@ -37,6 +38,7 @@ main {
     margin: 0 auto;
     padding-top: 0;
     padding-bottom: 0;
+    background-color: rgb(239, 218, 179);
 }
 
 .weui-form__opr-area:last-child {
@@ -51,6 +53,10 @@ h1,
 h2 {
     margin-bottom: 8px;
     text-align: center;
+}
+
+.weui-cells {
+    background-color: rgb(239, 218, 179);
 }
 
 .weui-slider-box {
