@@ -55,6 +55,7 @@ public class ChessFXMLController {
     private boolean isReplay;
     private List<Integer> replayMoves = List.of();
     private int step;
+    private GameEndHandler gameEndHandler;
 
     private static final int MOVE_TIME_SECONDS = 30;
     private int remainingSeconds = MOVE_TIME_SECONDS;
@@ -164,16 +165,17 @@ public class ChessFXMLController {
      * @param chessController 处理棋盘交互的控制器
      */
     public void setupBoardPanel(BoardPanel boardPanel, ChessController chessController,
-            boolean replay, List<Integer> moves) {
-        this.isReplay = replay;
-        if (replay) {
+            boolean isReplay, List<Integer> moves) {
+        this.isReplay = isReplay;
+        if (isReplay) {
             this.replayMoves = List.copyOf(moves);
             this.step = 0;
         } 
         this.boardPanel = boardPanel;
         this.board = boardPanel.getBoard();
         this.chessController = chessController;
-        chessController.setReplay(replay);
+        this.gameEndHandler = new GameEndHandler(board, isReplay);
+        chessController.setIsReplay(isReplay);
         boardPanel.setOnMouseClicked(this.chessController);
         boardPanel.autosize();
         boardContainer.getChildren().setAll(boardPanel);
@@ -228,16 +230,15 @@ public class ChessFXMLController {
         moveNumberColumn.setCellValueFactory(cellData -> new ReadOnlyObjectWrapper<>(cellData.getValue().moveNumber));
         moveRedColumn.setCellValueFactory(cellData -> new ReadOnlyObjectWrapper<>(cellData.getValue().redMove));
         moveBlackColumn.setCellValueFactory(cellData -> new ReadOnlyObjectWrapper<>(cellData.getValue().blackMove));
-        board.moveHistory.addListener((ListChangeListener<Object>) change -> refreshMoveHistoryTable());
+        board.moveHistory.addListener((ListChangeListener<Object>) change -> {
+            refreshMoveHistoryTable();
+            refreshGameActionButtons();
+        });
         refreshMoveHistoryTable();
+        refreshGameActionButtons();
     }
 
     private void refreshMoveHistoryTable() {
-        boolean buttonsDisabled = board.moveHistory.size() < 2;
-        undoButton.setDisable(buttonsDisabled);
-        offerDrawButton.setDisable(buttonsDisabled);
-        resignButton.setDisable(buttonsDisabled);
-
         moveHistoryRows.clear();
         for (int i = 0; i < board.moveHistory.size(); i += 2) {
             Object redMove = board.moveHistory.get(i);
@@ -248,11 +249,20 @@ public class ChessFXMLController {
         }
     }
 
+    private void refreshGameActionButtons() {
+        boolean buttonsDisabled = board.isGameOver() || board.moveHistory.size() < 2;
+        undoButton.setDisable(buttonsDisabled);
+        offerDrawButton.setDisable(buttonsDisabled);
+        resignButton.setDisable(buttonsDisabled);
+    }
+
     private void updateReplay() {
         boardPanel.syncPieces();
         chessController.clearSelection();
         previousMoveButton.setDisable(step == 0 || step == replayMoves.size());
         nextMoveButton.setDisable(step == replayMoves.size());
+        refreshGameActionButtons();
+        gameEndHandler.onBoardUpdated();
     }
 
     @FXML
@@ -308,6 +318,10 @@ public class ChessFXMLController {
     public void resetTimer() {
         if (board.isGameOver()) {
             stopTimer();
+        }
+        refreshGameActionButtons();
+        gameEndHandler.onBoardUpdated();
+        if (board.isGameOver()) {
             return;
         }
         remainingSeconds = MOVE_TIME_SECONDS;
@@ -330,6 +344,8 @@ public class ChessFXMLController {
             stopTimer();
             boardPanel.syncPieces();
             board.finishGame(!board.isRedTurn, GameEndReason.TIMEOUT);
+            refreshGameActionButtons();
+            gameEndHandler.onBoardUpdated();
         }
     }
 
@@ -419,6 +435,8 @@ public class ChessFXMLController {
             return;
         }
         board.finishGame(!board.isRedTurn, GameEndReason.DRAW);
+        refreshGameActionButtons();
+        gameEndHandler.onBoardUpdated();
     }
 
     @FXML
@@ -435,6 +453,8 @@ public class ChessFXMLController {
             return;
         }
         board.resign();
+        refreshGameActionButtons();
+        gameEndHandler.onBoardUpdated();
     }
 
     @FXML

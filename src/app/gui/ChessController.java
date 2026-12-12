@@ -49,8 +49,8 @@ public class ChessController implements EventHandler<MouseEvent> {
         this.onMoveCompleted = onMoveCompleted;
     }
 
-    public void setReplay(boolean replayMode) {
-        this.isReplay = replayMode;
+    public void setIsReplay(boolean isReplay) {
+        this.isReplay = isReplay;
     }
 
     /**
