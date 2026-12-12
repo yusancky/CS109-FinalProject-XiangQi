@@ -33,6 +33,7 @@ public class ChessController implements EventHandler<MouseEvent> {
     private final Board board;
     private final BoardPanel boardPanel;
     private final Runnable onMoveCompleted;
+    private boolean isReplay;
     private int selectedRow = Board.NO_SELECTION;
     private int selectedCol = Board.NO_SELECTION;
 
@@ -46,6 +47,10 @@ public class ChessController implements EventHandler<MouseEvent> {
         this.board = board;
         this.boardPanel = boardPanel;
         this.onMoveCompleted = onMoveCompleted;
+    }
+
+    public void setIsReplay(boolean isReplay) {
+        this.isReplay = isReplay;
     }
 
     /**
@@ -117,6 +122,11 @@ public class ChessController implements EventHandler<MouseEvent> {
         Piece selectedPiece = board.getPieceAt(selectedRow, selectedCol);
         if (clickedPiece != null && selectedPiece != null && clickedPiece.isRed == selectedPiece.isRed) {
             select(row, col);
+            return;
+        }
+
+        if (isReplay) {
+            clearSelection();
             return;
         }
 

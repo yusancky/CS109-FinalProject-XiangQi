@@ -16,8 +16,6 @@
  */
 package app.model;
 
-import java.time.LocalDateTime;
-import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -30,12 +28,8 @@ import app.model.piece.impl.Elephant;
 import app.model.piece.impl.General;
 import app.model.piece.impl.Horse;
 import app.model.piece.impl.Soldier;
-import app.util.GameDialogs;
-import app.util.JsonStore;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
-import org.json.JSONArray;
-import org.json.JSONObject;
 
 /**
  * 维护棋盘状态，提供走子的校验与执行。每枚棋子存储在一个按（行，列）索引的二维数组中。
@@ -58,6 +52,7 @@ public class Board {
 
     public boolean isRedTurn = true;
     private GameResult gameResult = GameResult.ONGOING;
+    private GameEndReason endReason;
 
     // 棋盘尺寸（交叉点数量）
     public static final int ROWS = 10;
@@ -358,27 +353,7 @@ public class Board {
                     case DRAW -> GameResult.DRAW;
                     case CHECKMATE, STALEMATE, RESIGN, TIMEOUT -> isRed ? GameResult.RED_WIN : GameResult.BLACK_WIN;
                 };
-        GameDialogs.finishingAlert(isRed, reason);
-        if (UserSession.isLoggedIn()) {
-            List<Integer> moves = new ArrayList<>(moveHistory.size());
-            for (Move move : moveHistory) {
-                moves.add(move.toInt());
-            }
-            String time = DateTimeFormatter.ofPattern("yyyyMMddHHmmss").format(LocalDateTime.now());
-            JSONObject root = JsonStore.data();
-            JSONObject archives = root.optJSONObject("archives");
-            if (archives == null) {
-                archives = new JSONObject();
-                root.put("archives", archives);
-            }
-            JSONObject userArchives = archives.optJSONObject(UserSession.username);
-            if (userArchives == null) {
-                userArchives = new JSONObject();
-                archives.put(UserSession.username, userArchives);
-            }
-            userArchives.put(time, new JSONArray(moves));
-            JsonStore.save();
-        }
+        endReason = reason;
     }
 
     public boolean isGameOver() {
@@ -387,6 +362,21 @@ public class Board {
 
     public GameResult getGameResult() {
         return gameResult;
+    }
+
+    public GameEndReason getEndReason() {
+        return endReason;
+    }
+
+    /**
+     * 返回用于存档的编码走法序列。
+     */
+    public List<Integer> getEncodedMoves() {
+        List<Integer> moves = new ArrayList<>(moveHistory.size());
+        for (Move move : moveHistory) {
+            moves.add(move.toInt());
+        }
+        return moves;
     }
 
     /**
@@ -483,7 +473,6 @@ public class Board {
             pieces[lastMove.fromRow][lastMove.fromCol] = pieces[lastMove.toRow][lastMove.toCol];
             pieces[lastMove.toRow][lastMove.toCol] = lastMove.capturedPiece;
             isRedTurn = lastMove.redMoved;
-            gameResult = GameResult.ONGOING;
         }
     }
 }
