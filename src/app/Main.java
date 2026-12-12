@@ -92,7 +92,7 @@ public class Main extends Application {
         fxmlController.setupBoardPanel(panel, chessController, false, List.of());
 
         Stage stage = new Stage();
-        stage.setTitle("中国象棋");
+        stage.setTitle("中国象棋 - 双人对弈");
         stage.setScene(new Scene(root, 1200, 800));
         stage.setResizable(false);
         stage.centerOnScreen();
@@ -116,7 +116,7 @@ public class Main extends Application {
         fxmlController.setupReplay(panel, chessController, loadArchive());
 
         Stage stage = new Stage();
-        stage.setTitle("中国象棋");
+        stage.setTitle("中国象棋 - 棋谱复盘");
         stage.setScene(new Scene(root, 1200, 800));
         stage.setResizable(false);
         stage.centerOnScreen();
