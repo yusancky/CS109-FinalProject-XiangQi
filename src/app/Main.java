@@ -50,7 +50,7 @@ public class Main extends Application {
         AppSettings.applyVolume();
         BgmManager.getInstance().playDefaultBgm();
         UserSession.guestSession = false;
-        landingFrame = new LandingFrame(Main::startGame, Main::startQuickGame);
+        landingFrame = new LandingFrame(Main::startGame, Main::startPvpGame);
         landingFrame.show();
     }
 
@@ -68,16 +68,14 @@ public class Main extends Application {
         var options = JsonStore.data().optJSONObject("gameOptions");
         String mode = options == null ? "pvp" : options.optString("mode", "pvp");
         switch (mode) {
-            case "pve" -> {
-                // TODO: 接入 AI 对弈，目前仍进入本地双人。
-                startQuickGame();
-            }
+            case "pve" -> startPveGame(PveOptions.fromJson(JsonStore.data()));
+            case "pvp" -> startPvpGame();
             case "replay" -> startReplay();
-            default -> startQuickGame();
+            default -> startPvpGame();
         }
     }
 
-    public static void startQuickGame() {
+    public static void startPvpGame() {
         Parent root;
         ChessFXMLController fxmlController;
         try {
