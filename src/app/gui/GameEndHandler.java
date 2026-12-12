@@ -65,7 +65,7 @@ public final class GameEndHandler {
         int cnt = userArchives.optInt("cnt", 0);
         userArchives.put(Integer.toString(cnt + 1), new JSONArray(board.getEncodedMoves()));
         userArchives.put("cnt", cnt + 1);
-        JsonStore.save();
+        JsonStore.write();
     }
 
     private static void showFinishingAlert(GameResult gameResult, GameEndReason gameEndReason) {

@@ -55,7 +55,7 @@ public final class JsonStore {
         return data;
     }
 
-    public static void save() {
+    public static void write() {
         try {
             Files.createDirectories(FILE.getParent());
             Path tmp = Files.createTempFile(FILE.getParent(), "data-", ".tmp");
@@ -65,9 +65,16 @@ public final class JsonStore {
         } catch (IOException | RuntimeException e) {
             throw new IllegalStateException("Unable to write " + FILE, e);
         }
+    }
+
+    private static void notifyListeners() {
         for (Consumer<JSONObject> listener : SAVE_LISTENERS) {
             listener.accept(data());
         }
+    }
+    public static void save() {
+        write();
+        notifyListeners();
     }
 
     private static Path applicationDataFile() {

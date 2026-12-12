@@ -41,7 +41,7 @@ public final class AppSettings {
         if (!(settings.opt("useQwqSkin") instanceof Boolean)) {
             settings.put("useQwqSkin", DEFAULT_USE_QWQ_SKIN);
         }
-        JsonStore.save();
+        JsonStore.write();
     }
 
     /** 当前音量。 */
