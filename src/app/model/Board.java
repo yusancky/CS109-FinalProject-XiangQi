@@ -364,8 +364,16 @@ public class Board {
         return gameResult;
     }
 
+    public void setGameResult(GameResult gameResult) {
+        this.gameResult = gameResult;
+    }
+
     public GameEndReason getEndReason() {
         return endReason;
+    }
+
+    public void setEndReason(GameEndReason endReason) {
+        this.endReason = endReason;
     }
 
     /**
