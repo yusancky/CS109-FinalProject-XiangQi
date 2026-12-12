@@ -22,6 +22,7 @@ import java.util.Optional;
 import app.Main;
 import app.model.Board;
 import app.model.Board.GameEndReason;
+import app.model.Board.GameResult;
 import app.util.Svg;
 import javafx.animation.Interpolator;
 import javafx.animation.KeyFrame;
@@ -394,6 +395,8 @@ public class ChessFXMLController {
         while (!board.moveHistory.isEmpty()) {
             board.withdrawMove();
         }
+        board.setGameResult(GameResult.ONGOING);
+        board.setEndReason(null);
         boardPanel.syncPieces();
         resetTimer();
     }
