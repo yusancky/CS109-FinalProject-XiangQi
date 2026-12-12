@@ -114,7 +114,6 @@ public class Main extends Application {
 
         Board board = new Board();
         BoardPanel panel = new BoardPanel(board);
-        // TODO: 复盘时禁止真正落子
         ChessController chessController = new ChessController(board, panel, () -> {});
         fxmlController.setupReplay(panel, chessController, loadArchive());
 

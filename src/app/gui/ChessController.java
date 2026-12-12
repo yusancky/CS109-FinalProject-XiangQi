@@ -33,6 +33,7 @@ public class ChessController implements EventHandler<MouseEvent> {
     private final Board board;
     private final BoardPanel boardPanel;
     private final Runnable onMoveCompleted;
+    private boolean isReplay;
     private int selectedRow = Board.NO_SELECTION;
     private int selectedCol = Board.NO_SELECTION;
 
@@ -46,6 +47,10 @@ public class ChessController implements EventHandler<MouseEvent> {
         this.board = board;
         this.boardPanel = boardPanel;
         this.onMoveCompleted = onMoveCompleted;
+    }
+
+    public void setReplay(boolean replayMode) {
+        this.isReplay = replayMode;
     }
 
     /**
@@ -120,7 +125,11 @@ public class ChessController implements EventHandler<MouseEvent> {
             return;
         }
 
-        // TODO: 复盘模式下只允许查看合法落点，不允许真正落子；未来在此拦截 tryMove。
+        if (isReplay) {
+            clearSelection();
+            return;
+        }
+
         boolean moved = board.tryMove(selectedRow, selectedCol, row, col, this::clearSelection);
         if (moved) {
             onMoveCompleted.run();

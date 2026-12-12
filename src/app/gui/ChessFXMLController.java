@@ -173,6 +173,7 @@ public class ChessFXMLController {
         this.boardPanel = boardPanel;
         this.board = boardPanel.getBoard();
         this.chessController = chessController;
+        chessController.setReplay(replay);
         boardPanel.setOnMouseClicked(this.chessController);
         boardPanel.autosize();
         boardContainer.getChildren().setAll(boardPanel);
