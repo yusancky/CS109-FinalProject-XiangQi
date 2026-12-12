@@ -164,13 +164,13 @@ public class ChessFXMLController {
      * @param boardPanel      要装入的棋盘面板
      * @param chessController 处理棋盘交互的控制器
      */
-    public void setupBoardPanel(BoardPanel boardPanel, ChessController chessController,
-            boolean isReplay, List<Integer> moves) {
+    public void setupBoardPanel(BoardPanel boardPanel, ChessController chessController, boolean isReplay,
+            List<Integer> moves) {
         this.isReplay = isReplay;
         if (isReplay) {
             this.replayMoves = List.copyOf(moves);
             this.step = 0;
-        } 
+        }
         this.boardPanel = boardPanel;
         this.board = boardPanel.getBoard();
         this.chessController = chessController;
@@ -189,6 +189,7 @@ public class ChessFXMLController {
             setupTimer();
         }
     }
+
     /**
      * 装入棋盘，启动复盘模式。
      *
@@ -199,8 +200,7 @@ public class ChessFXMLController {
     public void setupReplay(BoardPanel boardPanel, ChessController chessController, List<Integer> moves) {
         setupBoardPanel(boardPanel, chessController, true, moves);
 
-        for (Node node : List.<Node>of(timerBox, newGameButton, undoButton,
-                offerDrawButton, resignButton, saveButton)) {
+        for (Node node : List.<Node>of(timerBox, newGameButton, undoButton, offerDrawButton, resignButton, saveButton)) {
             node.setVisible(false);
             node.setManaged(false);
         }

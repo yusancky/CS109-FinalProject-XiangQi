@@ -72,6 +72,7 @@ public final class JsonStore {
             listener.accept(data());
         }
     }
+
     public static void save() {
         write();
         notifyListeners();

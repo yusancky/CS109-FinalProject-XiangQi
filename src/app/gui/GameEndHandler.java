@@ -69,7 +69,7 @@ public final class GameEndHandler {
     }
 
     private static void showFinishingAlert(GameResult gameResult, GameEndReason gameEndReason) {
-        boolean redWon = gameResult == Board.GameResult.RED_WIN;
+        boolean redWon = gameResult == GameResult.RED_WIN;
         String message = switch (gameEndReason) {
             case CHECKMATE -> redWon ? "绝杀！红方获胜。" : "绝杀！黑方获胜。";
             case STALEMATE -> redWon ? "困毙！红方获胜。" : "困毙！黑方获胜。";
@@ -83,7 +83,9 @@ public final class GameEndHandler {
         alert.getDialogPane().setContentText(message);
         alert.setTitle("游戏结束");
         ButtonType okButton = new ButtonType("确定", ButtonData.OK_DONE);
-        alert.getDialogPane().getButtonTypes().setAll(okButton);
+        alert.getDialogPane()
+             .getButtonTypes()
+             .setAll(okButton);
         alert.showAndWait();
     }
 }

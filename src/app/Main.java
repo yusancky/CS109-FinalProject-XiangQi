@@ -129,8 +129,7 @@ public class Main extends Application {
         JSONObject archives = JsonStore.data().optJSONObject("archives");
         JSONObject userArchives = archives == null ? null : archives.optJSONObject(UserSession.username);
         // TODO: 未来改为让用户选择要复盘的存档，目前直接取当前用户名下 cnt 对应的那份。无存档时暂不处理，未来给出提示并返回主菜单。
-        JSONArray encoded = userArchives == null ? null
-                : userArchives.optJSONArray(Integer.toString(userArchives.optInt("cnt", 0)));
+        JSONArray encoded = userArchives == null ? null : userArchives.optJSONArray(Integer.toString(userArchives.optInt("cnt", 0)));
         List<Integer> moves = new ArrayList<>();
         if (encoded != null) {
             for (int i = 0; i < encoded.length(); i++) {
