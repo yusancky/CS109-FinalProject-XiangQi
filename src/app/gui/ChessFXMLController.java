@@ -213,10 +213,11 @@ public class ChessFXMLController {
     }
 
     private void setupAvatars() {
-        blackPlayerAvatar.setImage(new Svg("/images/icons/avatars-default/boss.svg")
-                .toImage(64, "#003F43", "#EFDBB3"));
         redPlayerAvatar.setImage(new Svg("/images/icons/avatars-default/character.svg")
                 .toImage(64, "#ED6C00", "#EFDBB3"));
+        // TODO: 2026/6/5 这里的逻辑有点问题，应该是根据玩家选择的角色来显示头像，而不是固定显示一个头像
+        blackPlayerAvatar.setImage(new Svg(true ? "/images/icons/avatars-default/character.svg" : "/images/icons/avatars-default/boss.svg")
+                .toImage(64, "#003F43", "#EFDBB3"));
     }
 
     private void setupMoveHistoryTable() {
