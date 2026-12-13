@@ -251,7 +251,9 @@ public class ChessFXMLController {
     }
 
     private void refreshGameActionButtons() {
-        boolean buttonsDisabled = board.isGameOver() || board.moveHistory.size() < 2;
+        boolean buttonsDisabled = board.isGameOver()
+                || board.moveHistory.size() < 2
+                || chessController.isAiTurn();
         undoButton.setDisable(buttonsDisabled);
         offerDrawButton.setDisable(buttonsDisabled);
         resignButton.setDisable(buttonsDisabled);
@@ -345,6 +347,7 @@ public class ChessFXMLController {
             stopTimer();
             boardPanel.syncPieces();
             board.finishGame(!board.isRedTurn, GameEndReason.TIMEOUT);
+            chessController.engineCancelGame();
             refreshGameActionButtons();
             gameEndHandler.onBoardUpdated();
         }
@@ -392,10 +395,12 @@ public class ChessFXMLController {
 
     @FXML
     private void newGame() {
+        chessController.engineCancelGame();
         while (!board.moveHistory.isEmpty()) {
             board.withdrawMove();
         }
         boardPanel.syncPieces();
+        chessController.engineRestartGame();
         resetTimer();
     }
 
@@ -414,10 +419,13 @@ public class ChessFXMLController {
         if (board == null || board.isGameOver()) {
             return;
         }
+        chessController.engineCancelGame();
         chessController.clearSelection();
         board.withdrawMove();
         board.withdrawMove();
         boardPanel.syncPieces();
+        chessController.engineRestartGame();
+        resetTimer();
     }
 
     @FXML
@@ -436,6 +444,7 @@ public class ChessFXMLController {
             return;
         }
         board.finishGame(!board.isRedTurn, GameEndReason.DRAW);
+        chessController.engineCancelGame();
         refreshGameActionButtons();
         gameEndHandler.onBoardUpdated();
     }
@@ -454,6 +463,7 @@ public class ChessFXMLController {
             return;
         }
         board.resign();
+        chessController.engineCancelGame();
         refreshGameActionButtons();
         gameEndHandler.onBoardUpdated();
     }
@@ -463,6 +473,7 @@ public class ChessFXMLController {
 
     @FXML
     private void backToMenu() {
+        chessController.engineCancelGame();
         Stage currentStage = (Stage) boardPanel.getScene().getWindow();
         currentStage.close();
         Main.showLandingFrame();

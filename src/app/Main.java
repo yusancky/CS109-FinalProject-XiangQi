@@ -18,6 +18,7 @@ package app;
 
 import java.io.IOException;
 import java.io.UncheckedIOException;
+import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -25,6 +26,10 @@ import app.gui.BoardPanel;
 import app.gui.ChessController;
 import app.gui.ChessFXMLController;
 import app.gui.LandingFrame;
+import app.engine.EngineDifficulty;
+import app.engine.EngineFileResolver;
+import app.engine.EnginePlayer;
+import app.engine.PveOptions;
 import app.model.Board;
 import app.model.UserSession;
 import app.util.AppSettings;
@@ -68,7 +73,7 @@ public class Main extends Application {
         var options = JsonStore.data().optJSONObject("gameOptions");
         String mode = options == null ? "pvp" : options.optString("mode", "pvp");
         switch (mode) {
-            case "pve" -> startPveGame(PveOptions.fromJson(JsonStore.data()));
+            case "pve" -> startPveGame();
             case "pvp" -> startPvpGame();
             case "replay" -> startReplay();
             default -> startPvpGame();
@@ -88,7 +93,47 @@ public class Main extends Application {
 
         Board board = new Board();
         BoardPanel panel = new BoardPanel(board);
+        
         ChessController chessController = new ChessController(board, panel, fxmlController::resetTimer);
+        
+        fxmlController.setupBoardPanel(panel, chessController, false, List.of());
+
+        Stage stage = new Stage();
+        stage.setTitle("中国象棋 - 双人对弈");
+        stage.setScene(new Scene(root, 1200, 800));
+        stage.setResizable(false);
+        stage.centerOnScreen();
+        stage.show();
+    }
+
+    private static void startPveGame() {
+        Parent root;
+        ChessFXMLController fxmlController;
+        try {
+            FXMLLoader loader = new FXMLLoader(Main.class.getResource("/app/view/fxml/chess_frame.fxml"));
+            root = loader.load();
+            fxmlController = loader.getController();
+        } catch (IOException e) {
+            throw new UncheckedIOException(e);
+        }
+
+        Board board = new Board();
+        BoardPanel panel = new BoardPanel(board);
+
+        PveOptions options = PveOptions.fromJson(JsonStore.data());
+        EnginePlayer enginePlayer = new EnginePlayer(
+                EngineFileResolver.find(options.model, Path.of("engines")),
+                options.model,
+                EngineDifficulty.valueOf(options.effort.trim().toUpperCase()));
+        ChessController chessController = new ChessController(board, panel,
+                () -> {
+                    panel.syncPieces();
+                    fxmlController.resetTimer();
+                },
+                enginePlayer,
+                options.fast);
+        chessController.engineStart();
+
         fxmlController.setupBoardPanel(panel, chessController, false, List.of());
 
         Stage stage = new Stage();
@@ -112,7 +157,9 @@ public class Main extends Application {
 
         Board board = new Board();
         BoardPanel panel = new BoardPanel(board);
+
         ChessController chessController = new ChessController(board, panel, () -> {});
+
         fxmlController.setupReplay(panel, chessController, loadArchive());
 
         Stage stage = new Stage();
