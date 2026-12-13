@@ -213,10 +213,11 @@ public class ChessFXMLController {
     }
 
     private void setupAvatars() {
-        redPlayerAvatar.setImage(new Svg("/images/icons/avatars-default/character.svg")
+        String redIcon = chessController.isPve() && chessController.isAiRed() ? "boss" : "character";
+        String blackIcon = chessController.isPve() && !chessController.isAiRed() ? "boss" : "character";
+        redPlayerAvatar.setImage(new Svg("/images/icons/avatars-default/" + redIcon + ".svg")
                 .toImage(64, "#ED6C00", "#EFDBB3"));
-        // TODO: 2026/6/5 这里的逻辑有点问题，应该是根据玩家选择的角色来显示头像，而不是固定显示一个头像
-        blackPlayerAvatar.setImage(new Svg(true ? "/images/icons/avatars-default/character.svg" : "/images/icons/avatars-default/boss.svg")
+        blackPlayerAvatar.setImage(new Svg("/images/icons/avatars-default/" + blackIcon + ".svg")
                 .toImage(64, "#003F43", "#EFDBB3"));
     }
 
@@ -406,8 +407,7 @@ public class ChessFXMLController {
 
     @FXML
     public void undo() {
-        //TODO: 2026/6/5 这里的逻辑有点问题，应该是撤销上一步棋，而不是两步棋
-        if (true) {
+        if (!chessController.isPve()) {
             timePaused = true;
             Alert alert = new Alert(AlertType.CONFIRMATION, "您同意悔棋吗?");
             Optional<ButtonType> result = alert.showAndWait();
@@ -430,8 +430,7 @@ public class ChessFXMLController {
 
     @FXML
     private void offerDraw() {
-        //TODO: 2026/6/5 这里的逻辑有点问题，应该是悔棋，而不是认输
-        if (true) {
+        if (!chessController.isPve()) {
             timePaused = true;
             Alert alert = new Alert(AlertType.CONFIRMATION, "您同意和棋吗?");
             Optional<ButtonType> result = alert.showAndWait();
@@ -451,13 +450,10 @@ public class ChessFXMLController {
 
     @FXML
     private void resign() {
-        //TODO: 2026/6/5 这里的逻辑有点问题，应该是悔棋，而不是认输
-        if (true) {
-            Alert alert = new Alert(AlertType.CONFIRMATION, "您确定认输吗?");
-            Optional<ButtonType> result = alert.showAndWait();
-            if (!(result.isPresent() && result.get() == ButtonType.OK)) {
-                return;
-            }
+        Alert alert = new Alert(AlertType.CONFIRMATION, "您确定认输吗?");
+        Optional<ButtonType> result = alert.showAndWait();
+        if (!(result.isPresent() && result.get() == ButtonType.OK)) {
+            return;
         }
         if (board == null || board.isGameOver()) {
             return;

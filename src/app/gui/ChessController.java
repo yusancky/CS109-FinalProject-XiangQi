@@ -99,6 +99,14 @@ public class ChessController implements EventHandler<MouseEvent> {
         engineStart();
     }
 
+    public boolean isPve() {
+        return enginePlayer != null;
+    }
+
+    public boolean isAiRed() {
+        return enginePlayer != null && aiRed;
+    }
+
     public boolean isAiTurn() {
         return enginePlayer != null && !board.isGameOver() && board.isRedTurn == aiRed;
     }
