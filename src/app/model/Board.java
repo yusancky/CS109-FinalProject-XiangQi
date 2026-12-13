@@ -19,7 +19,6 @@ package app.model;
 import java.util.ArrayList;
 import java.util.List;
 
-import app.bridge.com.t68;
 import app.model.piece.Piece;
 import app.model.piece.impl.Advisor;
 import app.model.piece.impl.Cannon;
@@ -145,56 +144,18 @@ public class Board {
     }
 
     /**
-     * 记录一次走子，包括起点、终点、行棋方、被吃掉的棋子。
-     */
-    private static final class Move {
-        private final int fromRow;
-        private final int fromCol;
-        private final int toRow;
-        private final int toCol;
-        private final boolean redMoved;
-        private final Piece capturedPiece;
-        private final String notation;
-
-        private Move(
-                int fromRow,
-                int fromCol,
-                int toRow,
-                int toCol,
-                boolean redMoved,
-                Piece capturedPiece,
-                Piece[][] boardBeforeMove) {
-            this.fromRow = fromRow;
-            this.fromCol = fromCol;
-            this.toRow = toRow;
-            this.toCol = toCol;
-            this.redMoved = redMoved;
-            this.capturedPiece = capturedPiece;
-            this.notation = t68.formatMove(boardBeforeMove, fromRow, fromCol, toRow, toCol);
-        }
-
-        public int toInt() {
-            return (redMoved ? 1 : -1) * (((fromRow * 10 + fromCol) * 10 + toRow) * 10 + toCol);
-        }
-
-        @Override
-        public String toString() {
-            return notation;
-        }
-    }
-
-    /**
      * 将存档中的整数走法解码为内部 Move。
      */
     private Move toMove(int moveInt) {
-        return new Move(
-                Math.abs(moveInt) / 1000 % 10,
-                Math.abs(moveInt) / 100 % 10,
-                Math.abs(moveInt) / 10 % 10,
-                Math.abs(moveInt) % 10,
-                moveInt > 0,
-                null,
-                pieces);
+        int fromRow = Math.abs(moveInt) / 1000 % 10;
+        int fromCol = Math.abs(moveInt) / 100 % 10;
+        int toRow = Math.abs(moveInt) / 10 % 10;
+        int toCol = Math.abs(moveInt) % 10;
+        Piece movingPiece = getPieceAt(fromRow, fromCol);
+        if (movingPiece == null || movingPiece.isRed != (moveInt > 0)) {
+            return null;
+        }
+        return new Move(fromRow, fromCol, toRow, toCol, movingPiece);
     }
 
     /**
@@ -205,13 +166,14 @@ public class Board {
      */
     public boolean restoreMove(int moveInt) {
         Move move = toMove(moveInt);
-        if (move.redMoved != isRedTurn) {
+        if (move == null || move.movingPiece.isRed != isRedTurn) {
             return false;
         }
         return tryMove(move.fromRow, move.fromCol, move.toRow, move.toCol);
     }
 
     public final ObservableList<Move> moveHistory = FXCollections.observableArrayList();
+    private final List<Piece> capturedPieces = new ArrayList<>();
 
     /**
      * 判断在给定走子逻辑应用后，两将是否照面；不修改棋盘。红将必在己方九宫，找到它后沿同列向上，
@@ -439,11 +401,11 @@ public class Board {
         }
         Piece piece = pieces[fromRow][fromCol];
         Piece eatenPiece = pieces[toRow][toCol];
-        Move move = new Move(fromRow, fromCol, toRow, toCol, isRedTurn, eatenPiece,
-                pieces);
+        Move move = new Move(fromRow, fromCol, toRow, toCol, piece);
         pieces[fromRow][fromCol] = null;
         pieces[toRow][toCol] = piece;
         moveHistory.add(move);
+        capturedPieces.add(eatenPiece);
         isRedTurn = !isRedTurn;
         afterMove.run();
         if (eatenPiece instanceof General) {
@@ -478,9 +440,10 @@ public class Board {
     public void withdrawMove() {
         if (!moveHistory.isEmpty()) {
             Move lastMove = moveHistory.removeLast();
+            Piece capturedPiece = capturedPieces.removeLast();
             pieces[lastMove.fromRow][lastMove.fromCol] = pieces[lastMove.toRow][lastMove.toCol];
-            pieces[lastMove.toRow][lastMove.toCol] = lastMove.capturedPiece;
-            isRedTurn = lastMove.redMoved;
+            pieces[lastMove.toRow][lastMove.toCol] = capturedPiece;
+            isRedTurn = lastMove.movingPiece.isRed;
         }
     }
 }

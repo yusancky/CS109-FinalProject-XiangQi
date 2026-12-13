@@ -18,9 +18,15 @@ package app.gui;
 
 import java.awt.Point;
 import java.util.ArrayList;
+import java.util.List;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 
+import app.engine.EnginePlayer;
 import app.model.Board;
+import app.model.Move;
 import app.model.piece.Piece;
+import javafx.application.Platform;
 import javafx.event.EventHandler;
 import javafx.scene.input.MouseButton;
 import javafx.scene.input.MouseEvent;
@@ -29,10 +35,12 @@ import javafx.scene.input.MouseEvent;
  * 将棋盘上的鼠标点击转换为选子与走子操作。记录当前选中的棋子，并请求棋盘对走子进行校验与执行。
  */
 public class ChessController implements EventHandler<MouseEvent> {
-    // 未选中任何棋子时使用的哨兵值
     private final Board board;
     private final BoardPanel boardPanel;
     private final Runnable onMoveCompleted;
+    private final EnginePlayer enginePlayer;
+    private final boolean aiRed;
+    private final ExecutorService worker = Executors.newSingleThreadExecutor();
     private boolean isReplay;
     private int selectedRow = Board.NO_SELECTION;
     private int selectedCol = Board.NO_SELECTION;
@@ -44,9 +52,62 @@ public class ChessController implements EventHandler<MouseEvent> {
      * @param boardPanel 用于命中测试与重绘的棋盘视图
      */
     public ChessController(Board board, BoardPanel boardPanel, Runnable onMoveCompleted) {
+        this(board, boardPanel, onMoveCompleted, null, false);
+    }
+
+    public ChessController(Board board, BoardPanel boardPanel, Runnable onMoveCompleted,
+                           EnginePlayer enginePlayer, boolean aiRed) {
         this.board = board;
         this.boardPanel = boardPanel;
         this.onMoveCompleted = onMoveCompleted;
+        this.enginePlayer = enginePlayer;
+        this.aiRed = aiRed;
+    }
+
+    public void engineStart() {
+        if (enginePlayer == null || board.isGameOver() || board.isRedTurn != aiRed) {
+            return;
+        }
+        List<Integer> history = List.copyOf(board.getEncodedMoves());
+        worker.execute(() -> {
+            Move move = enginePlayer.requestMove(history);
+            Platform.runLater(() -> {
+                if (move == null || board.isGameOver()) {
+                    return;
+                }
+                board.tryMove(move.fromRow, move.fromCol, move.toRow, move.toCol);
+                onMoveCompleted.run();
+                engineStart();
+            });
+        });
+    }
+
+    public void engineCancelGame() {
+        if (enginePlayer == null) {
+            return;
+        }
+        enginePlayer.cancel();
+    }
+
+    public void engineRestartGame() {
+        if (enginePlayer == null) {
+            return;
+        }
+        engineCancelGame();
+        enginePlayer.newGame();
+        engineStart();
+    }
+
+    public boolean isPve() {
+        return enginePlayer != null;
+    }
+
+    public boolean isAiRed() {
+        return enginePlayer != null && aiRed;
+    }
+
+    public boolean isAiTurn() {
+        return enginePlayer != null && !board.isGameOver() && board.isRedTurn == aiRed;
     }
 
     public void setIsReplay(boolean isReplay) {
@@ -63,14 +124,12 @@ public class ChessController implements EventHandler<MouseEvent> {
         if (event.getButton() != MouseButton.PRIMARY) {
             return;
         }
-        if (board.isGameOver()) {
+        if (board.isGameOver() || isAiTurn()) {
             return;
         }
         Point hit = boardPanel.getIntersectionAt(event.getX(), event.getY());
         if (hit != null) {
-            int col = hit.x;
-            int row = hit.y;
-            handleClick(row, col);
+            handleClick(hit.y, hit.x);
         }
     }
 
@@ -110,10 +169,8 @@ public class ChessController implements EventHandler<MouseEvent> {
 
         // 尚未选中棋子：只有当前回合方的棋子可以被选中
         if (selectedRow == Board.NO_SELECTION) {
-            if (clickedPiece != null) {
-                if (clickedPiece.isRed == board.isRedTurn) {
-                    select(row, col);
-                }
+            if (clickedPiece != null && clickedPiece.isRed == board.isRedTurn) {
+                select(row, col);
             }
             return;
         }
@@ -133,6 +190,9 @@ public class ChessController implements EventHandler<MouseEvent> {
         boolean moved = board.tryMove(selectedRow, selectedCol, row, col, this::clearSelection);
         if (moved) {
             onMoveCompleted.run();
+            if (enginePlayer != null) {
+                engineStart();
+            }
         }
         clearSelection();
     }

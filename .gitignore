@@ -2,6 +2,7 @@ bin/
 build/
 .gradle/
 
-engines/
+engines/*
+!engines/README.md
 
 .DS_Store

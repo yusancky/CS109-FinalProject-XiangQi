@@ -214,10 +214,16 @@ public class ChessFXMLController {
     }
 
     private void setupAvatars() {
-        blackPlayerAvatar.setImage(new Svg("/images/icons/avatars-default/boss.svg")
-                .toImage(64, "#003F43", "#EFDBB3"));
-        redPlayerAvatar.setImage(new Svg("/images/icons/avatars-default/character.svg")
+        String redIcon = chessController.isPve() && chessController.isAiRed()
+                ? "boss"
+                : "character";
+        String blackIcon = chessController.isPve() && !chessController.isAiRed()
+                ? "boss"
+                : "character";
+        redPlayerAvatar.setImage(new Svg("/images/icons/avatars-default/" + redIcon + ".svg")
                 .toImage(64, "#ED6C00", "#EFDBB3"));
+        blackPlayerAvatar.setImage(new Svg("/images/icons/avatars-default/" + blackIcon + ".svg")
+                .toImage(64, "#003F43", "#EFDBB3"));
     }
 
     private void setupMoveHistoryTable() {
@@ -251,7 +257,7 @@ public class ChessFXMLController {
     }
 
     private void refreshGameActionButtons() {
-        boolean buttonsDisabled = board.isGameOver() || board.moveHistory.size() < 2;
+        boolean buttonsDisabled = board.isGameOver() || board.moveHistory.size() < 2 || chessController.isAiTurn();
         undoButton.setDisable(buttonsDisabled);
         offerDrawButton.setDisable(buttonsDisabled);
         resignButton.setDisable(buttonsDisabled);
@@ -345,6 +351,7 @@ public class ChessFXMLController {
             stopTimer();
             boardPanel.syncPieces();
             board.finishGame(!board.isRedTurn, GameEndReason.TIMEOUT);
+            chessController.engineCancelGame();
             refreshGameActionButtons();
             gameEndHandler.onBoardUpdated();
         }
@@ -392,19 +399,20 @@ public class ChessFXMLController {
 
     @FXML
     private void newGame() {
+        chessController.engineCancelGame();
         while (!board.moveHistory.isEmpty()) {
             board.withdrawMove();
         }
         board.setGameResult(GameResult.ONGOING);
         board.setEndReason(null);
         boardPanel.syncPieces();
+        chessController.engineRestartGame();
         resetTimer();
     }
 
     @FXML
     public void undo() {
-        //TODO: 2026/6/5 这里的逻辑有点问题，应该是撤销上一步棋，而不是两步棋
-        if (true) {
+        if (!chessController.isPve()) {
             timePaused = true;
             Alert alert = new Alert(AlertType.CONFIRMATION, "您同意悔棋吗?");
             Optional<ButtonType> result = alert.showAndWait();
@@ -416,16 +424,18 @@ public class ChessFXMLController {
         if (board == null || board.isGameOver()) {
             return;
         }
+        chessController.engineCancelGame();
         chessController.clearSelection();
         board.withdrawMove();
         board.withdrawMove();
         boardPanel.syncPieces();
+        chessController.engineRestartGame();
+        resetTimer();
     }
 
     @FXML
     private void offerDraw() {
-        //TODO: 2026/6/5 这里的逻辑有点问题，应该是悔棋，而不是认输
-        if (true) {
+        if (!chessController.isPve()) {
             timePaused = true;
             Alert alert = new Alert(AlertType.CONFIRMATION, "您同意和棋吗?");
             Optional<ButtonType> result = alert.showAndWait();
@@ -438,24 +448,23 @@ public class ChessFXMLController {
             return;
         }
         board.finishGame(!board.isRedTurn, GameEndReason.DRAW);
+        chessController.engineCancelGame();
         refreshGameActionButtons();
         gameEndHandler.onBoardUpdated();
     }
 
     @FXML
     private void resign() {
-        //TODO: 2026/6/5 这里的逻辑有点问题，应该是悔棋，而不是认输
-        if (true) {
-            Alert alert = new Alert(AlertType.CONFIRMATION, "您确定认输吗?");
-            Optional<ButtonType> result = alert.showAndWait();
-            if (!(result.isPresent() && result.get() == ButtonType.OK)) {
-                return;
-            }
+        Alert alert = new Alert(AlertType.CONFIRMATION, "您确定认输吗?");
+        Optional<ButtonType> result = alert.showAndWait();
+        if (!(result.isPresent() && result.get() == ButtonType.OK)) {
+            return;
         }
         if (board == null || board.isGameOver()) {
             return;
         }
         board.resign();
+        chessController.engineCancelGame();
         refreshGameActionButtons();
         gameEndHandler.onBoardUpdated();
     }
@@ -465,6 +474,7 @@ public class ChessFXMLController {
 
     @FXML
     private void backToMenu() {
+        chessController.engineCancelGame();
         Stage currentStage = (Stage) boardPanel.getScene().getWindow();
         currentStage.close();
         Main.showLandingFrame();

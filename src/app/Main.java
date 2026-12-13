@@ -18,9 +18,14 @@ package app;
 
 import java.io.IOException;
 import java.io.UncheckedIOException;
+import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 
+import app.engine.EngineDifficulty;
+import app.engine.EngineFileResolver;
+import app.engine.EnginePlayer;
+import app.engine.PveOptions;
 import app.gui.BoardPanel;
 import app.gui.ChessController;
 import app.gui.ChessFXMLController;
@@ -50,7 +55,7 @@ public class Main extends Application {
         AppSettings.applyVolume();
         BgmManager.getInstance().playDefaultBgm();
         UserSession.guestSession = false;
-        landingFrame = new LandingFrame(Main::startGame, Main::startQuickGame);
+        landingFrame = new LandingFrame(Main::startGame, Main::startPvpGame);
         landingFrame.show();
     }
 
@@ -68,16 +73,14 @@ public class Main extends Application {
         var options = JsonStore.data().optJSONObject("gameOptions");
         String mode = options == null ? "pvp" : options.optString("mode", "pvp");
         switch (mode) {
-            case "pve" -> {
-                // TODO: 接入 AI 对弈，目前仍进入本地双人。
-                startQuickGame();
-            }
+            case "pve" -> startPveGame();
+            case "pvp" -> startPvpGame();
             case "replay" -> startReplay();
-            default -> startQuickGame();
+            default -> startPvpGame();
         }
     }
 
-    public static void startQuickGame() {
+    public static void startPvpGame() {
         Parent root;
         ChessFXMLController fxmlController;
         try {
@@ -90,11 +93,51 @@ public class Main extends Application {
 
         Board board = new Board();
         BoardPanel panel = new BoardPanel(board);
+
         ChessController chessController = new ChessController(board, panel, fxmlController::resetTimer);
+
         fxmlController.setupBoardPanel(panel, chessController, false, List.of());
 
         Stage stage = new Stage();
-        stage.setTitle("中国象棋");
+        stage.setTitle("中国象棋 - 双人对弈");
+        stage.setScene(new Scene(root, 1200, 800));
+        stage.setResizable(false);
+        stage.centerOnScreen();
+        stage.show();
+    }
+
+    private static void startPveGame() {
+        Parent root;
+        ChessFXMLController fxmlController;
+        try {
+            FXMLLoader loader = new FXMLLoader(Main.class.getResource("/app/view/fxml/chess_frame.fxml"));
+            root = loader.load();
+            fxmlController = loader.getController();
+        } catch (IOException e) {
+            throw new UncheckedIOException(e);
+        }
+
+        Board board = new Board();
+        BoardPanel panel = new BoardPanel(board);
+
+        PveOptions options = PveOptions.fromJson(JsonStore.data());
+        EnginePlayer enginePlayer = new EnginePlayer(EngineFileResolver.find(options.model, Path.of("engines")), options.model,
+                EngineDifficulty.valueOf(options.effort.trim().toUpperCase()));
+        ChessController chessController = new ChessController(
+                board,
+                panel,
+                () -> {
+                    panel.syncPieces();
+                    fxmlController.resetTimer();
+                },
+                enginePlayer,
+                options.fast);
+        chessController.engineStart();
+
+        fxmlController.setupBoardPanel(panel, chessController, false, List.of());
+
+        Stage stage = new Stage();
+        stage.setTitle("中国象棋 - 双人对弈");
         stage.setScene(new Scene(root, 1200, 800));
         stage.setResizable(false);
         stage.centerOnScreen();
@@ -114,11 +157,13 @@ public class Main extends Application {
 
         Board board = new Board();
         BoardPanel panel = new BoardPanel(board);
+
         ChessController chessController = new ChessController(board, panel, () -> {});
+
         fxmlController.setupReplay(panel, chessController, loadArchive());
 
         Stage stage = new Stage();
-        stage.setTitle("中国象棋");
+        stage.setTitle("中国象棋 - 棋谱复盘");
         stage.setScene(new Scene(root, 1200, 800));
         stage.setResizable(false);
         stage.centerOnScreen();

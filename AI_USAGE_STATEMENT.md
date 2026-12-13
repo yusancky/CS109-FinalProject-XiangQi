@@ -4,10 +4,11 @@
 
 This project uses AI agents as development assistants. Specifically, we have used [GitHub Copilot](https://github.com/features/copilot) and [Codex](https://chatgpt.com/codex/) to:
 
-- Draft [README](./README.md) and [NOTICE](./NOTICE) files;
+- Draft Markdown files;
 - Review changes;
 - Resolve Git conflicts;
-- Perform relatively mechanical edits (e.g. replacing class names across the codebase, adjusting the position and size of elements when resizing GUI windows, etc.).
+- Perform relatively mechanical edits (e.g. replacing class names across the codebase, adjusting the position and size of elements when resizing GUI windows, etc.);
+- Draft Java I/O code for process interaction (e.g. reading/writing an engine's stdin/stdout/stderr streams, draining stderr to prevent pipe-buffer blocking, and coordinating the reader/writer threads).
 
 During PR review, the agents raised logic-related issues and suggestions. Apart from those, all logic-related changes were made by human contributors.
 

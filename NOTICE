@@ -2,15 +2,6 @@ CS109-FinalProject-XiangQi
 Copyright 2026 yusancky
 Copyright 2026 li-ziliu
 
-This project uses the following third-party Java source code licensed under a modified MIT License:
-
-- T68 中国象棋电子棋盘 + 记谱器 v1.4 通用版 - 中文标准纵线记谱（纯文本、最紧凑的传统棋谱写法）。
-  Source: https://github.com/leadalltheway/t68-xiangqi-board/tree/95a0956f1bfd4df597679168708a4d5a14f61a22/src/main/java/com/t68/xiangqi/Notation.java
-  Copyright: 2026 T68 Xiangqi contributors
-  File: src/com/t68/xiangqi/Notation.java
-  License: src/com/t68/xiangqi/LICENSE
-  LicenseWeb: https://github.com/leadalltheway/t68-xiangqi-board/blob/95a0956f1bfd4df597679168708a4d5a14f61a22/LICENSE
-
 This project uses the following third-party page licensed under the MIT License:
 
 - chess-mode-select
