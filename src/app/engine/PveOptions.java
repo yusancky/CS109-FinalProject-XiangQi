@@ -30,12 +30,7 @@ public final class PveOptions {
     }
 
     public static PveOptions fromJson(JSONObject root) {
-        JSONObject options = root == null
-                ? null
-                : root.optJSONObject("gameOptions");
-        return new PveOptions(
-                options.getString("model"),
-                options.getString("effort"),
-                options.getBoolean("fast"));
+        JSONObject options = root == null ? null : root.optJSONObject("gameOptions");
+        return new PveOptions(options.getString("model"), options.getString("effort"), options.getBoolean("fast"));
     }
 }

@@ -28,10 +28,8 @@ public final class MoveUciConverter {
                 result.append(' ');
             }
             int value = Math.abs(encoded);
-            result.append((char) ('a' + value / 100 % 10))
-                    .append(rankBase + 9 - value / 1000 % 10);
-            result.append((char) ('a' + value % 10))
-                    .append(rankBase + 9 - value / 10 % 10);
+            result.append((char) ('a' + value / 100 % 10)).append(rankBase + 9 - value / 1000 % 10);
+            result.append((char) ('a' + value % 10)).append(rankBase + 9 - value / 10 % 10);
         }
         return result.toString();
     }
@@ -48,7 +46,6 @@ public final class MoveUciConverter {
                 ranks[index] = ranks[index] * 10 + ch - '0';
             }
         }
-        return new Move(9 + rankBase - ranks[0], cols[0],
-                9 + rankBase - ranks[1], cols[1]);
+        return new Move(9 + rankBase - ranks[0], cols[0], 9 + rankBase - ranks[1], cols[1]);
     }
 }

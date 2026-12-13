@@ -213,8 +213,12 @@ public class ChessFXMLController {
     }
 
     private void setupAvatars() {
-        String redIcon = chessController.isPve() && chessController.isAiRed() ? "boss" : "character";
-        String blackIcon = chessController.isPve() && !chessController.isAiRed() ? "boss" : "character";
+        String redIcon = chessController.isPve() && chessController.isAiRed()
+                ? "boss"
+                : "character";
+        String blackIcon = chessController.isPve() && !chessController.isAiRed()
+                ? "boss"
+                : "character";
         redPlayerAvatar.setImage(new Svg("/images/icons/avatars-default/" + redIcon + ".svg")
                 .toImage(64, "#ED6C00", "#EFDBB3"));
         blackPlayerAvatar.setImage(new Svg("/images/icons/avatars-default/" + blackIcon + ".svg")
@@ -252,9 +256,7 @@ public class ChessFXMLController {
     }
 
     private void refreshGameActionButtons() {
-        boolean buttonsDisabled = board.isGameOver()
-                || board.moveHistory.size() < 2
-                || chessController.isAiTurn();
+        boolean buttonsDisabled = board.isGameOver() || board.moveHistory.size() < 2 || chessController.isAiTurn();
         undoButton.setDisable(buttonsDisabled);
         offerDrawButton.setDisable(buttonsDisabled);
         resignButton.setDisable(buttonsDisabled);

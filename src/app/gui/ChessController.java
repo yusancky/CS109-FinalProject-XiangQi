@@ -56,7 +56,7 @@ public class ChessController implements EventHandler<MouseEvent> {
     }
 
     public ChessController(Board board, BoardPanel boardPanel, Runnable onMoveCompleted,
-            EnginePlayer enginePlayer, boolean aiRed) {
+                           EnginePlayer enginePlayer, boolean aiRed) {
         this.board = board;
         this.boardPanel = boardPanel;
         this.onMoveCompleted = onMoveCompleted;
@@ -65,8 +65,7 @@ public class ChessController implements EventHandler<MouseEvent> {
     }
 
     public void engineStart() {
-        if (enginePlayer == null || board.isGameOver()
-                || board.isRedTurn != aiRed) {
+        if (enginePlayer == null || board.isGameOver() || board.isRedTurn != aiRed) {
             return;
         }
         List<Integer> history = List.copyOf(board.getEncodedMoves());

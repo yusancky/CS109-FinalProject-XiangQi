@@ -74,8 +74,7 @@ public final class EnginePlayer {
      * 阻塞直到引擎输出指定行。
      */
     private void await(String expected) {
-        while (!readLine().equals(expected)) {
-        }
+        while (!readLine().equals(expected)) {}
     }
 
     public void newGame() {
@@ -92,23 +91,23 @@ public final class EnginePlayer {
         }
 
         String moves = MoveUciConverter.MoveHistoryToUci(encodedMoves, model.equalsIgnoreCase("pikafish") ? 0 : 1);
-        send(moves.isEmpty()
-                ? "position startpos"
-                : "position startpos moves " + moves);
+        send(moves.isEmpty() ? "position startpos" : "position startpos moves " + moves);
 
         searching = true;
         searchCancelled = false;
 
-        Thread timer = new Thread(() -> {
-            try {
-                Thread.sleep(TimeUnit.SECONDS.toMillis(SEARCH_TIMEOUT_SECONDS));
-            } catch (InterruptedException e) {
-                return;
-            }
-            if (searching) {
-                send("stop");
-            }
-        }, "xiangqi-search-timeout");
+        Thread timer = new Thread(
+                () -> {
+                    try {
+                        Thread.sleep(TimeUnit.SECONDS.toMillis(SEARCH_TIMEOUT_SECONDS));
+                    } catch (InterruptedException e) {
+                        return;
+                    }
+                    if (searching) {
+                        send("stop");
+                    }
+                },
+                "xiangqi-search-timeout");
         timer.setDaemon(true);
         timer.start();
 
@@ -123,8 +122,7 @@ public final class EnginePlayer {
         }
         searching = false;
 
-        return !searchCancelled ? MoveUciConverter.UciToMove(bestMove, model.equalsIgnoreCase("pikafish") ? 0 : 1)
-                : null;
+        return !searchCancelled ? MoveUciConverter.UciToMove(bestMove, model.equalsIgnoreCase("pikafish") ? 0 : 1) : null;
     }
 
     public void cancel() {
@@ -140,8 +138,9 @@ public final class EnginePlayer {
     }
 
     private void ensureStarted() {
-        if (process != null && process.isAlive())
+        if (process != null && process.isAlive()) {
             return;
+        }
 
         ProcessBuilder builder = new ProcessBuilder(executable.toString());
         builder.directory(executable.getParent().toFile());
@@ -151,20 +150,18 @@ public final class EnginePlayer {
             throw new RuntimeException(e);
         }
 
-        writer = new BufferedWriter(new OutputStreamWriter(
-                process.getOutputStream(), StandardCharsets.UTF_8));
-        reader = new BufferedReader(new InputStreamReader(
-                process.getInputStream(), StandardCharsets.UTF_8));
+        writer = new BufferedWriter(new OutputStreamWriter(process.getOutputStream(), StandardCharsets.UTF_8));
+        reader = new BufferedReader(new InputStreamReader(process.getInputStream(), StandardCharsets.UTF_8));
 
         new Thread(() -> {
-            try (BufferedReader error = new BufferedReader(new InputStreamReader(
-                    process.getErrorStream(), StandardCharsets.UTF_8))) {
-                while (error.readLine() != null) {
-                }
+            try (BufferedReader error = new BufferedReader(new InputStreamReader(process.getErrorStream(), StandardCharsets.UTF_8))) {
+                while (error.readLine() != null) {}
             } catch (IOException e) {
                 throw new RuntimeException(e);
             }
-        }, "engine-stderr").start();
+        },
+                "engine-stderr")
+                .start();
 
         send("uci");
         await("uciok");

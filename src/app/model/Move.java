@@ -34,14 +34,16 @@ public final class Move {
     /**
      * 创建玩家或引擎提交的走子；这类走子还没有关联棋子。
      */
-    public Move(int fromRow, int fromCol, int toRow, int toCol) {
+    public Move(int fromRow, int fromCol, int toRow,
+                int toCol) {
         this(fromRow, fromCol, toRow, toCol, null);
     }
 
     /**
      * 创建带走子棋子的走子，用于棋谱记录与存档编码。
      */
-    public Move(int fromRow, int fromCol, int toRow, int toCol, Piece movingPiece) {
+    public Move(int fromRow, int fromCol, int toRow,
+                int toCol, Piece movingPiece) {
         this.fromRow = fromRow;
         this.fromCol = fromCol;
         this.toRow = toRow;
@@ -53,8 +55,7 @@ public final class Move {
         if (movingPiece == null) {
             throw new IllegalStateException("走子尚未关联棋子，无法编码存档走法。");
         }
-        return (movingPiece.isRed ? 1 : -1)
-                * (((fromRow * 10 + fromCol) * 10 + toRow) * 10 + toCol);
+        return (movingPiece.isRed ? 1 : -1) * (((fromRow * 10 + fromCol) * 10 + toRow) * 10 + toCol);
     }
 
     @Override
@@ -68,9 +69,7 @@ public final class Move {
             return name + fromFile + "平" + fileNumber(toCol, movingPiece.isRed);
         }
         boolean forward = movingPiece.isRed ? toRow < fromRow : toRow > fromRow;
-        String number = usesTargetFile(movingPiece)
-                ? fileNumber(toCol, movingPiece.isRed)
-                : numeral(Math.abs(toRow - fromRow), movingPiece.isRed);
+        String number = usesTargetFile(movingPiece) ? fileNumber(toCol, movingPiece.isRed) : numeral(Math.abs(toRow - fromRow), movingPiece.isRed);
         return name + fromFile + (forward ? "进" : "退") + number;
     }
 
@@ -97,7 +96,8 @@ public final class Move {
         if (value < 1 || value > 9) {
             return "?";
         }
-        return red ? new String[] {"一", "二", "三", "四", "五", "六", "七", "八", "九"}[value - 1]
+        return red ? new String[] {"一", "二", "三", "四", "五", "六",
+                "七", "八", "九"}[value - 1]
                 : Integer.toString(value);
     }
 }

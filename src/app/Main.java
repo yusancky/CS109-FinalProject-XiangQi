@@ -22,14 +22,14 @@ import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 
-import app.gui.BoardPanel;
-import app.gui.ChessController;
-import app.gui.ChessFXMLController;
-import app.gui.LandingFrame;
 import app.engine.EngineDifficulty;
 import app.engine.EngineFileResolver;
 import app.engine.EnginePlayer;
 import app.engine.PveOptions;
+import app.gui.BoardPanel;
+import app.gui.ChessController;
+import app.gui.ChessFXMLController;
+import app.gui.LandingFrame;
 import app.model.Board;
 import app.model.UserSession;
 import app.util.AppSettings;
@@ -93,9 +93,9 @@ public class Main extends Application {
 
         Board board = new Board();
         BoardPanel panel = new BoardPanel(board);
-        
+
         ChessController chessController = new ChessController(board, panel, fxmlController::resetTimer);
-        
+
         fxmlController.setupBoardPanel(panel, chessController, false, List.of());
 
         Stage stage = new Stage();
@@ -121,11 +121,11 @@ public class Main extends Application {
         BoardPanel panel = new BoardPanel(board);
 
         PveOptions options = PveOptions.fromJson(JsonStore.data());
-        EnginePlayer enginePlayer = new EnginePlayer(
-                EngineFileResolver.find(options.model, Path.of("engines")),
-                options.model,
+        EnginePlayer enginePlayer = new EnginePlayer(EngineFileResolver.find(options.model, Path.of("engines")), options.model,
                 EngineDifficulty.valueOf(options.effort.trim().toUpperCase()));
-        ChessController chessController = new ChessController(board, panel,
+        ChessController chessController = new ChessController(
+                board,
+                panel,
                 () -> {
                     panel.syncPieces();
                     fxmlController.resetTimer();
