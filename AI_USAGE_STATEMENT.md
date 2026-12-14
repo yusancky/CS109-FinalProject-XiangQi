@@ -1,6 +1,6 @@
 # AI Usage Statement
 
-## AI Agents
+## Coding Agents
 
 This project uses AI agents as development assistants. Specifically, we have used [GitHub Copilot](https://github.com/features/copilot) and [Codex](https://chatgpt.com/codex/) to:
 

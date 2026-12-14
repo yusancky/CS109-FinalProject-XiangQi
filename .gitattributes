@@ -1,6 +1,4 @@
 *.fxml linguist-detectable
 
 src/main/resources/app/view/html/weui/weui.css linguist-vendored
-src/main/resources/app/view/react/chess-mode-select/dist/index.html linguist-vendored
-src/main/resources/app/view/react/chess-mode-select/src/components/ai/** linguist-vendored
-src/main/resources/app/view/react/chess-mode-select/src/components/ui/** linguist-vendored
+src/main/resources/app/view/react/chess-mode-select/** linguist-vendored
