@@ -2,13 +2,6 @@ CS109-FinalProject-XiangQi
 Copyright 2026 yusancky
 Copyright 2026 li-ziliu
 
-This project uses the following third-party page licensed under the MIT License:
-
-- chess-mode-select
-  Copyright: 2026 yusancky
-  Resource: src/main/resources/app/view/react/chess-mode-select/*
-  License: src/main/resources/app/view/react/chess-mode-select/LICENSE
-
 This project uses the following third-party CSS binary licensed under the MIT License:
 
 - WeUI v2.6.26
@@ -19,12 +12,14 @@ This project uses the following third-party CSS binary licensed under the MIT Li
   License: src/main/resources/app/view/html/weui/LICENSE.txt
   LicenseWeb: https://github.com/Tencent/weui/blob/v2.6.26/LICENSE.txt
 
-This project uses the following third-party resource dedicated to the public domain:
+This project uses the following third-party resource licensed under the MIT License:
 
-- Pieces for Xiangqi
-  Source: Wikimedia Commons
-  Resource: src/main/resources/images/pieces/*
-  Changes: Split each file into 2 files, one for black pieces, one for white pieces.
+- react-chess-mode-select
+  Source: https://github.com/yusancky/react-chess-mode-select
+  Creator: yusancky
+  Resource: src/main/resources/app/view/react/chess-mode-select/*
+  License: src/main/resources/app/view/react/chess-mode-select/LICENSE
+  LicenseWeb: https://github.com/yusancky/react-chess-mode-select/blob/main/LICENSE
 
 This project uses the following third-party resource dedicated to the public domain via CC0 1.0 Universal:
 
@@ -33,6 +28,13 @@ This project uses the following third-party resource dedicated to the public dom
   Resource: src/main/resources/images/icons/*
   License: src/main/resources/images/icons/license
   LicenseWeb: https://creativecommons.org/publicdomain/zero/1.0/
+
+This project uses the following third-party resource dedicated to the public domain:
+
+- Pieces for Xiangqi
+  Source: Wikimedia Commons
+  Resource: src/main/resources/images/pieces/*
+  Changes: Split each file into 2 files, one for black pieces, one for white pieces.
 
 This project uses the following third-party resource licensed under Attribution 4.0 International:
 

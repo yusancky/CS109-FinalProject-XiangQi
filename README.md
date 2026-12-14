@@ -8,6 +8,8 @@ This project implements a JavaFX XiangQi (Chinese chess) game. It is our Final P
 ./gradlew run
 ```
 
+Please refer to [engines/README.md](engines/README.md) for information about the game engines.
+
 ## Third-Party Libraries
 
 This project uses the following third-party libraries, declared in `build.gradle`:

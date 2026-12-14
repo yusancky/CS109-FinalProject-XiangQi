@@ -11,12 +11,12 @@ Engine binaries are not included in this project. Download the build for your pl
 
 The resolver currently recognizes these filenames:
 
-| Engine | Platform | Exact filename |
-|:---:|:---:|:---:|
-| Fairy-Stockfish | _supported platforms_ | `fairy-stockfish*` |
-| Pikafish | Windows x86-64 | `Pikafish-Windows-x86-64-universal` |
-| Pikafish | macOS | `Pikafish-MacOS-universal` |
-| Pikafish | Linux x86-64 | `Pikafish-Linux-x86-64-universal` |
+|     Engine      |       Platform        |           Exact filename            |
+| :-------------: | :-------------------: | :---------------------------------: |
+| Fairy-Stockfish | _supported platforms_ |         `fairy-stockfish*`          |
+|    Pikafish     |    Windows x86-64     | `Pikafish-Windows-x86-64-universal` |
+|    Pikafish     |         macOS         |     `Pikafish-MacOS-universal`      |
+|    Pikafish     |     Linux x86-64      |  `Pikafish-Linux-x86-64-universal`  |
 
 > [!TIP]
 > On macOS/Linux, downloaded executables may need execute permission. From this directory, run `chmod +x engines/<filename>` (replace the filename with the one you downloaded).
