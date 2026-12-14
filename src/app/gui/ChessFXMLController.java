@@ -364,9 +364,11 @@ public class ChessFXMLController {
     }
 
     private void stopTimer() {
-        timer.stop();
-        TimerSoundManager.getInstance().stop();
-        animateTimerBox(false);
+        if (timer != null) {
+            timer.stop();
+            TimerSoundManager.getInstance().stop();
+            animateTimerBox(false);
+        }
     }
 
     private void animateTimerBox(boolean show) {
