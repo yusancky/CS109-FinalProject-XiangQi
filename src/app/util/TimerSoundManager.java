@@ -42,7 +42,6 @@ public final class TimerSoundManager {
         p.setVolume(BgmManager.getInstance().getVolume());
         p.play();
         player = p;
-
     }
 
     public void stop() {
