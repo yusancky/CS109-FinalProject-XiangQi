@@ -78,7 +78,6 @@
             <Button fx:id="undoButton" text="悔棋" prefWidth="160" onAction="#undo"/>
             <Button fx:id="offerDrawButton" text="提议和棋" prefWidth="160" onAction="#offerDraw"/>
             <Button fx:id="resignButton" text="认输" prefWidth="160" onAction="#resign"/>
-            <Button fx:id="saveButton" text="保存" prefWidth="160" onAction="#save"/>
             <Button fx:id="previousMoveButton" text="上一步" prefWidth="160" onAction="#previousMove" visible="false" managed="false"/>
             <Button fx:id="nextMoveButton" text="下一步" prefWidth="160" onAction="#nextMove" visible="false" managed="false"/>
             <Button fx:id="backToMenuButton" text="回到主界面" prefWidth="160" onAction="#backToMenu"/>
