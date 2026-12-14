@@ -149,9 +149,6 @@ public class ChessFXMLController {
     private Button resignButton;
 
     @FXML
-    private Button saveButton;
-
-    @FXML
     private Button backToMenuButton;
 
     @FXML
@@ -202,7 +199,7 @@ public class ChessFXMLController {
     public void setupReplay(BoardPanel boardPanel, ChessController chessController, List<Integer> moves) {
         setupBoardPanel(boardPanel, chessController, true, moves);
 
-        for (Node node : List.<Node>of(timerBox, newGameButton, undoButton, offerDrawButton, resignButton, saveButton)) {
+        for (Node node : List.<Node>of(timerBox, newGameButton, undoButton, offerDrawButton, resignButton)) {
             node.setVisible(false);
             node.setManaged(false);
         }
@@ -472,9 +469,6 @@ public class ChessFXMLController {
         refreshGameActionButtons();
         gameEndHandler.onBoardUpdated();
     }
-
-    @FXML
-    private void save() {}
 
     @FXML
     private void backToMenu() {
