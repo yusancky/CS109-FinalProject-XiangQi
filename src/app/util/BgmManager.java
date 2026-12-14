@@ -17,7 +17,6 @@
 package app.util;
 
 import javafx.scene.media.Media;
-import javafx.scene.media.MediaException;
 import javafx.scene.media.MediaPlayer;
 import javafx.scene.media.MediaPlayer.Status;
 
@@ -34,39 +33,23 @@ public final class BgmManager {
     private MediaPlayer player;
     private double volume = 0.6;
 
-    private BgmManager() {}
-
     public static BgmManager getInstance() {
         return Holder.INSTANCE;
     }
 
-    /** 播放内置默认背景音乐。 */
-    public void playDefaultBgm() {
-        play(DEFAULT_BGM);
+    public boolean isPlaying() {
+        return player != null && player.getStatus() == Status.PLAYING;
     }
 
-    public void play(String path) {
+    public void play() {
+        String path = DEFAULT_BGM;
         var url = BgmManager.class.getResource(path);
-        if (url == null) {
-            System.err.println("警告: 找不到音频资源: " + path);
-            return;
-        }
         stop();
-        MediaPlayer created = null;
-        try {
-            var p = new MediaPlayer(new Media(url.toExternalForm()));
-            created = p;
-            p.setCycleCount(MediaPlayer.INDEFINITE);
-            p.setVolume(volume);
-            p.setOnError(() -> System.err.println("警告: 音频错误: " + p.getError()));
-            p.play();
-            player = p;
-        } catch (MediaException e) {
-            if (created != null) {
-                created.dispose();
-            }
-            System.err.println("警告: 无法播放音频资源: " + path + " - " + e.getMessage());
-        }
+        var p = new MediaPlayer(new Media(url.toExternalForm()));
+        p.setCycleCount(MediaPlayer.INDEFINITE);
+        p.setVolume(volume);
+        p.play();
+        player = p;
     }
 
     public void stop() {
@@ -87,10 +70,6 @@ public final class BgmManager {
         if (player != null) {
             player.play();
         }
-    }
-
-    public boolean isPlaying() {
-        return player != null && player.getStatus() == Status.PLAYING;
     }
 
     public double getVolume() {

@@ -25,6 +25,7 @@ import app.model.Board.GameEndReason;
 import app.model.Board.GameResult;
 import app.model.GameArchive;
 import app.util.Svg;
+import app.util.TimerSoundManager;
 import javafx.animation.Interpolator;
 import javafx.animation.KeyFrame;
 import javafx.animation.KeyValue;
@@ -332,6 +333,7 @@ public class ChessFXMLController {
         if (board.isGameOver()) {
             return;
         }
+        TimerSoundManager.getInstance().stop();
         remainingSeconds = MOVE_TIME_SECONDS;
         updateTimerDisplay();
         animateTimerBox(true);
@@ -348,6 +350,9 @@ public class ChessFXMLController {
         }
         remainingSeconds--;
         updateTimerDisplay();
+        if (remainingSeconds == 4) {
+            TimerSoundManager.getInstance().play();
+        }
         if (remainingSeconds <= 0) {
             stopTimer();
             boardPanel.syncPieces();
@@ -360,6 +365,7 @@ public class ChessFXMLController {
 
     private void stopTimer() {
         timer.stop();
+        TimerSoundManager.getInstance().stop();
         animateTimerBox(false);
     }
 
@@ -473,6 +479,7 @@ public class ChessFXMLController {
     @FXML
     private void backToMenu() {
         chessController.engineCancelGame();
+        stopTimer();
         Stage currentStage = (Stage) boardPanel.getScene().getWindow();
         currentStage.close();
         Main.showLandingFrame();

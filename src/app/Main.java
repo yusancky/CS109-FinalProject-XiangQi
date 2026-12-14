@@ -35,6 +35,7 @@ import app.model.UserSession;
 import app.util.AppSettings;
 import app.util.BgmManager;
 import app.util.JsonStore;
+import app.util.TimerSoundManager;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
@@ -51,7 +52,7 @@ public class Main extends Application {
     public void start(Stage primaryStage) {
         AppSettings.ensureExists();
         AppSettings.applyVolume();
-        BgmManager.getInstance().playDefaultBgm();
+        BgmManager.getInstance().play();
         UserSession.guestSession = false;
         landingFrame = new LandingFrame(Main::startGame, Main::startPvpGame);
         landingFrame.show();
@@ -65,6 +66,7 @@ public class Main extends Application {
     @Override
     public void stop() {
         BgmManager.getInstance().stop();
+        TimerSoundManager.getInstance().stop();
     }
 
     public static void startGame() {
