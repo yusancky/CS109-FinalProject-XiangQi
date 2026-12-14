@@ -39,7 +39,6 @@ public final class TimerSoundManager {
         var url = TimerSoundManager.class.getResource(COUNTDOWN);
         stop();
         var p = new MediaPlayer(new Media(url.toExternalForm()));
-        p.setCycleCount(MediaPlayer.INDEFINITE);
         p.setVolume(BgmManager.getInstance().getVolume());
         p.play();
         player = p;
