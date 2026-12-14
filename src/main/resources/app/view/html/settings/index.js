@@ -83,9 +83,7 @@ form.addEventListener("submit", (event) => {
   close();
 });
 
-document
-  .getElementById("exit-without-saving")
-  .addEventListener("click", close);
+document.getElementById("exit-without-saving").addEventListener("click", close);
 
 document.getElementById("logout").addEventListener("click", () => {
   const data = readJson();
