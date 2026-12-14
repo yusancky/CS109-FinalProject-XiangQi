@@ -20,6 +20,7 @@ import app.model.Board;
 import app.model.Board.GameEndReason;
 import app.model.Board.GameResult;
 import app.model.GameArchive;
+import javafx.application.Platform;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Alert.AlertType;
 import javafx.scene.control.ButtonBar.ButtonData;
@@ -28,6 +29,7 @@ import javafx.scene.control.ButtonType;
 public final class GameEndHandler {
     private final Board board;
     private final boolean isPvp;
+    private boolean gameOverNotified;
 
     public GameEndHandler(Board board, boolean isPvp) {
         this.board = board;
@@ -36,12 +38,19 @@ public final class GameEndHandler {
 
     public void onBoardUpdated() {
         if (!board.isGameOver()) {
+            gameOverNotified = false;
             return;
         }
+        if (gameOverNotified) {
+            return;
+        }
+        gameOverNotified = true;
         if (isPvp) {
             GameArchive.whenGameFinish(board.getEncodedMoves());
         }
-        showFinishingAlert(board.getGameResult(), board.getEndReason());
+        GameResult result = board.getGameResult();
+        GameEndReason reason = board.getEndReason();
+        Platform.runLater(() -> showFinishingAlert(result, reason));
     }
 
     private static void showFinishingAlert(GameResult gameResult, GameEndReason gameEndReason) {
