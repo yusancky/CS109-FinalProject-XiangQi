@@ -23,6 +23,7 @@ import app.Main;
 import app.model.Board;
 import app.model.Board.GameEndReason;
 import app.model.Board.GameResult;
+import app.model.GameArchive;
 import app.util.Svg;
 import javafx.animation.Interpolator;
 import javafx.animation.KeyFrame;
@@ -175,7 +176,7 @@ public class ChessFXMLController {
         this.boardPanel = boardPanel;
         this.board = boardPanel.getBoard();
         this.chessController = chessController;
-        this.gameEndHandler = new GameEndHandler(board, isReplay);
+        this.gameEndHandler = new GameEndHandler(board, !isReplay && !chessController.isPve());
         chessController.setIsReplay(isReplay);
         boardPanel.setOnMouseClicked(this.chessController);
         boardPanel.autosize();
@@ -240,6 +241,9 @@ public class ChessFXMLController {
         board.moveHistory.addListener((ListChangeListener<Object>) change -> {
             refreshMoveHistoryTable();
             refreshGameActionButtons();
+            if (!isReplay && !chessController.isPve()) {
+                GameArchive.saveOngoing(board.getEncodedMoves());
+            }
         });
         refreshMoveHistoryTable();
         refreshGameActionButtons();

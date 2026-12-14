@@ -19,53 +19,29 @@ package app.gui;
 import app.model.Board;
 import app.model.Board.GameEndReason;
 import app.model.Board.GameResult;
-import app.model.UserSession;
-import app.util.JsonStore;
+import app.model.GameArchive;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Alert.AlertType;
 import javafx.scene.control.ButtonBar.ButtonData;
 import javafx.scene.control.ButtonType;
-import org.json.JSONArray;
-import org.json.JSONObject;
 
 public final class GameEndHandler {
     private final Board board;
-    private final boolean isReplay;
+    private final boolean isPvp;
 
-    public GameEndHandler(Board board, boolean isReplay) {
+    public GameEndHandler(Board board, boolean isPvp) {
         this.board = board;
-        this.isReplay = isReplay;
+        this.isPvp = isPvp;
     }
 
     public void onBoardUpdated() {
         if (!board.isGameOver()) {
             return;
         }
-        if (!isReplay) {
-            archiveGame();
+        if (isPvp) {
+            GameArchive.whenGameFinish(board.getEncodedMoves());
         }
         showFinishingAlert(board.getGameResult(), board.getEndReason());
-    }
-
-    private void archiveGame() {
-        if (!UserSession.isLoggedIn()) {
-            return;
-        }
-        JSONObject root = JsonStore.data();
-        JSONObject archives = root.optJSONObject("archives");
-        if (archives == null) {
-            archives = new JSONObject();
-            root.put("archives", archives);
-        }
-        JSONObject userArchives = archives.optJSONObject(UserSession.username);
-        if (userArchives == null) {
-            userArchives = new JSONObject();
-            archives.put(UserSession.username, userArchives);
-        }
-        int cnt = userArchives.optInt("cnt", 0);
-        userArchives.put(Integer.toString(cnt + 1), new JSONArray(board.getEncodedMoves()));
-        userArchives.put("cnt", cnt + 1);
-        JsonStore.write();
     }
 
     private static void showFinishingAlert(GameResult gameResult, GameEndReason gameEndReason) {

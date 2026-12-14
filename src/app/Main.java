@@ -19,7 +19,6 @@ package app;
 import java.io.IOException;
 import java.io.UncheckedIOException;
 import java.nio.file.Path;
-import java.util.ArrayList;
 import java.util.List;
 
 import app.engine.EngineDifficulty;
@@ -31,6 +30,7 @@ import app.gui.ChessController;
 import app.gui.ChessFXMLController;
 import app.gui.LandingFrame;
 import app.model.Board;
+import app.model.GameArchive;
 import app.model.UserSession;
 import app.util.AppSettings;
 import app.util.BgmManager;
@@ -40,8 +40,6 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
-import org.json.JSONArray;
-import org.json.JSONObject;
 
 /**
  * 程序入口，展示着陆页。
@@ -92,6 +90,9 @@ public class Main extends Application {
         }
 
         Board board = new Board();
+        for (int encoded : GameArchive.loadOngoing()) {
+            board.restoreMove(encoded);
+        }
         BoardPanel panel = new BoardPanel(board);
 
         ChessController chessController = new ChessController(board, panel, fxmlController::resetTimer);
@@ -160,7 +161,7 @@ public class Main extends Application {
 
         ChessController chessController = new ChessController(board, panel, () -> {});
 
-        fxmlController.setupReplay(panel, chessController, loadArchive());
+        fxmlController.setupReplay(panel, chessController, GameArchive.loadArchive());
 
         Stage stage = new Stage();
         stage.setTitle("中国象棋 - 棋谱复盘");
@@ -168,20 +169,6 @@ public class Main extends Application {
         stage.setResizable(false);
         stage.centerOnScreen();
         stage.show();
-    }
-
-    private static List<Integer> loadArchive() {
-        JSONObject archives = JsonStore.data().optJSONObject("archives");
-        JSONObject userArchives = archives == null ? null : archives.optJSONObject(UserSession.username);
-        // TODO: 未来改为让用户选择要复盘的存档，目前直接取当前用户名下 cnt 对应的那份。无存档时暂不处理，未来给出提示并返回主菜单。
-        JSONArray encoded = userArchives == null ? null : userArchives.optJSONArray(Integer.toString(userArchives.optInt("cnt", 0)));
-        List<Integer> moves = new ArrayList<>();
-        if (encoded != null) {
-            for (int i = 0; i < encoded.length(); i++) {
-                moves.add(encoded.optInt(i, 0));
-            }
-        }
-        return moves;
     }
 
     public static void main(String[] args) {
