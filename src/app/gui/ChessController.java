@@ -40,7 +40,12 @@ public class ChessController implements EventHandler<MouseEvent> {
     private final Runnable onMoveCompleted;
     private final EnginePlayer enginePlayer;
     private final boolean aiRed;
-    private final ExecutorService worker = Executors.newSingleThreadExecutor();
+    // 线程池在后台请求模型走子，避免阻塞 JavaFX UI 线程。
+    private final ExecutorService worker = Executors.newSingleThreadExecutor(task -> {
+        Thread thread = new Thread(task, "xiangqi-engine");
+        thread.setDaemon(true);
+        return thread;
+    });
     private boolean isReplay;
     private int selectedRow = Board.NO_SELECTION;
     private int selectedCol = Board.NO_SELECTION;
