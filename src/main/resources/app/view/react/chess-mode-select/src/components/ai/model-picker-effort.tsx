@@ -277,9 +277,40 @@ export function EffortPicker({
   disabled = false,
 }: EffortPickerProps) {
   const [view, setView] = useState<View>("closed");
+  const [message, setMessage] = useState("");
+  const messageTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const root = useRef<HTMLDivElement>(null);
   const current = models.find((m) => m.id === model) ?? models[0];
   const index = levelIndex(effort);
+
+  function showMessage(nextMessage: string) {
+    if (messageTimer.current) clearTimeout(messageTimer.current);
+    setMessage(nextMessage);
+    messageTimer.current = setTimeout(() => {
+      setMessage("");
+      messageTimer.current = null;
+    }, 1500);
+  }
+
+  function handleEffortChange(nextEffort: EffortLevel) {
+    onEffortChange(nextEffort);
+    if (nextEffort === "Ultra") {
+      showMessage("模型思考需要更长时间");
+    }
+  }
+
+  function handleFastChange(nextFast: boolean) {
+    onFastChange(nextFast);
+    showMessage(nextFast ? "模型为先手" : "模型为后手");
+  }
+
+  useEffect(
+    () => () => {
+      if (messageTimer.current) clearTimeout(messageTimer.current);
+    },
+    [],
+  );
+
   // 窄屏时把弹层限制在最近的 [data-popover-bounds]（或视口）内。
   const [fit, setFit] = useState({ max: Infinity, shift: 0 });
   const want = view === "effort" ? 280 : 250;
@@ -397,7 +428,7 @@ export function EffortPicker({
                         type="button"
                         aria-pressed={fast}
                         aria-label="切换 fast 模式"
-                        onClick={() => onFastChange(!fast)}
+                        onClick={() => handleFastChange(!fast)}
                         className={cn(
                           "grid size-7 shrink-0 place-items-center rounded-lg transition hover:bg-[#f8eedb] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ED6C00]/40",
                           fast
@@ -426,20 +457,22 @@ export function EffortPicker({
                         >
                           <AnimatePresence mode="popLayout" initial={false}>
                             <motion.span
-                              key={effort}
+                              key={message ? `message-${message}` : `effort-${effort}`}
                               initial={{ opacity: 0, y: 6 }}
                               animate={{ opacity: 1, y: 0 }}
                               exit={{ opacity: 0, y: -6 }}
                               transition={{ duration: 0.16 }}
                               className={cn(
                                 "block text-[15px] font-semibold",
-                                index >= 3
-                                  ? labelTone(index)
-                                  : "text-[#2b1d0e]",
+                                message
+                                  ? "text-[#D96200]"
+                                  : index >= 3
+                                    ? labelTone(index)
+                                    : "text-[#2b1d0e]",
                               )}
                               aria-live="polite"
                             >
-                              {effort}
+                              {message || effort}
                             </motion.span>
                           </AnimatePresence>
                           <span className="mt-0.5 inline-flex items-center gap-0.5 text-[12.5px] text-[#6b543a] transition group-hover:text-[#2b1d0e]">
@@ -452,7 +485,7 @@ export function EffortPicker({
                       <button
                         type="button"
                         aria-label="重置思考强度"
-                        onClick={() => onEffortChange(defaultEffort)}
+                        onClick={() => handleEffortChange(defaultEffort)}
                         className="grid size-7 shrink-0 place-items-center rounded-lg text-[#8a6d4a] transition hover:bg-[#f8eedb] hover:text-[#2b1d0e] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ED6C00]/40"
                       >
                         <RotateCcw className="size-3.5" />
@@ -461,7 +494,7 @@ export function EffortPicker({
                     <div className="mt-3">
                       <EffortSlider
                         effort={effort}
-                        onEffortChange={onEffortChange}
+                        onEffortChange={handleEffortChange}
                         fast={fast}
                       />
                     </div>
