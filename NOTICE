@@ -16,7 +16,7 @@ This project uses the following third-party resource licensed under the MIT Lice
 
 - react-chess-mode-select
   Source: https://github.com/yusancky/react-chess-mode-select
-  Creator: yusancky
+  Copyright: 2026 yusancky
   Resource: src/main/resources/app/view/react/chess-mode-select/*
   License: src/main/resources/app/view/react/chess-mode-select/LICENSE
   LicenseWeb: https://github.com/yusancky/react-chess-mode-select/blob/main/LICENSE
@@ -44,4 +44,14 @@ This project uses the following third-party resource licensed under Attribution 
   Resource: src/main/resources/audio/bgm/ThreeVariationsOfPlumBlossom.wav
   Changes: Used FFmpeg to convert to 22050 Hz, 16-bit PCM.
   License: src/main/resources/audio/bgm/LICENSE
+  LicenseWeb: https://creativecommons.org/licenses/by/4.0/
+
+This project uses the following third-party resource licensed under Attribution 4.0 International:
+
+- sil_drcls_dpa.flac
+  Source: https://freesound.org/people/hkmtrhah/sounds/371931/
+  Creator: hkmtrhah
+  Resource: src/main/resources/audio/timer/sil_drcls_dpa.wav
+  Changes: Used ffmpeg to extract seconds 10 to 14 and convert to 22050 Hz, 16-bit PCM.
+  License: src/main/resources/audio/timer/LICENSE
   LicenseWeb: https://creativecommons.org/licenses/by/4.0/
