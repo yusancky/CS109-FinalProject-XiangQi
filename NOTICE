@@ -8,8 +8,8 @@ This project uses the following third-party CSS binary licensed under the MIT Li
   Source: https://github.com/Tencent/weui/blob/v2.6.26/dist/style/weui.css
   Copyright: 2017 THL A29 Limited, a Tencent company
   Copyright: 2026 Tencent, Inc.
-  Resource: src/main/resources/app/view/html/weui/weui.css
-  License: src/main/resources/app/view/html/weui/LICENSE.txt
+  Resource: src/app/resources/app/view/html/weui/weui.css
+  License: src/app/resources/app/view/html/weui/LICENSE.txt
   LicenseWeb: https://github.com/Tencent/weui/blob/v2.6.26/LICENSE.txt
 
 This project uses the following third-party resource licensed under the MIT License:
@@ -17,23 +17,23 @@ This project uses the following third-party resource licensed under the MIT Lice
 - react-chess-mode-select
   Source: https://github.com/yusancky/react-chess-mode-select
   Copyright: 2026 yusancky
-  Resource: src/main/resources/app/view/react/chess-mode-select/*
-  License: src/main/resources/app/view/react/chess-mode-select/LICENSE
+  Resource: src/app/resources/app/view/react/chess-mode-select/*
+  License: src/app/resources/app/view/react/chess-mode-select/LICENSE
   LicenseWeb: https://github.com/yusancky/react-chess-mode-select/blob/main/LICENSE
 
 This project uses the following third-party resource dedicated to the public domain via CC0 1.0 Universal:
 
 - Game Icon Pack v1.4
   Source: https://github.com/Nieobie/game-icon-pack/tree/v1.4
-  Resource: src/main/resources/images/icons/*
-  License: src/main/resources/images/icons/license
+  Resource: src/app/resources/images/icons/*
+  License: src/app/resources/images/icons/license
   LicenseWeb: https://creativecommons.org/publicdomain/zero/1.0/
 
 This project uses the following third-party resource dedicated to the public domain:
 
 - Pieces for Xiangqi
   Source: Wikimedia Commons
-  Resource: src/main/resources/images/pieces/*
+  Resource: src/app/resources/images/pieces/*
   Changes: Split each file into 2 files, one for black pieces, one for white pieces.
 
 This project uses the following third-party resource licensed under Attribution 4.0 International:
@@ -41,9 +41,9 @@ This project uses the following third-party resource licensed under Attribution 
 - Guqin-song.wav
   Source: https://freesound.org/people/RafaelCaro/sounds/176265/
   Creator: RafaelCaro
-  Resource: src/main/resources/audio/bgm/ThreeVariationsOfPlumBlossom.wav
+  Resource: src/app/resources/audio/bgm/ThreeVariationsOfPlumBlossom.wav
   Changes: Used FFmpeg to convert to 22050 Hz, 16-bit PCM.
-  License: src/main/resources/audio/bgm/LICENSE
+  License: src/app/resources/audio/bgm/LICENSE
   LicenseWeb: https://creativecommons.org/licenses/by/4.0/
 
 This project uses the following third-party resource licensed under Attribution 4.0 International:
@@ -51,7 +51,7 @@ This project uses the following third-party resource licensed under Attribution 
 - sil_drcls_dpa.flac
   Source: https://freesound.org/people/hkmtrhah/sounds/371931/
   Creator: hkmtrhah
-  Resource: src/main/resources/audio/timer/sil_drcls_dpa.wav
+  Resource: src/app/resources/audio/timer/sil_drcls_dpa.wav
   Changes: Used ffmpeg to extract seconds 10 to 14 and convert to 22050 Hz, 16-bit PCM.
-  License: src/main/resources/audio/timer/LICENSE
+  License: src/app/resources/audio/timer/LICENSE
   LicenseWeb: https://creativecommons.org/licenses/by/4.0/
