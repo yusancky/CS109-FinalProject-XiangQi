@@ -28,11 +28,13 @@ import javafx.scene.control.ButtonType;
 
 public final class GameEndHandler {
     private final Board board;
+    private final ChessController chessController;
     private final boolean isPvp;
     private boolean gameOverNotified;
 
-    public GameEndHandler(Board board, boolean isPvp) {
+    public GameEndHandler(Board board, ChessController chessController, boolean isPvp) {
         this.board = board;
+        this.chessController = chessController;
         this.isPvp = isPvp;
     }
 
@@ -41,6 +43,7 @@ public final class GameEndHandler {
             gameOverNotified = false;
             return;
         }
+        chessController.clearSelection();
         if (gameOverNotified) {
             return;
         }

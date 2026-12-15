@@ -174,7 +174,7 @@ public class ChessFXMLController {
         this.boardPanel = boardPanel;
         this.board = boardPanel.getBoard();
         this.chessController = chessController;
-        this.gameEndHandler = new GameEndHandler(board, !isReplay && !chessController.isPve());
+        this.gameEndHandler = new GameEndHandler(board, chessController, !isReplay && !chessController.isPve());
         chessController.setIsReplay(isReplay);
         boardPanel.setOnMouseClicked(this.chessController);
         boardPanel.autosize();
@@ -409,6 +409,7 @@ public class ChessFXMLController {
     @FXML
     private void newGame() {
         chessController.engineCancelGame();
+        chessController.clearSelection();
         while (!board.moveHistory.isEmpty()) {
             board.withdrawMove();
         }
