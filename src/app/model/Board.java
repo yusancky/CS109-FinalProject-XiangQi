@@ -412,7 +412,9 @@ public class Board {
         capturedPieces.add(eatenPiece);
         isRedTurn = !isRedTurn;
         afterMove.run();
-        if (!hasAnySafeMove()) {
+        if (eatenPiece instanceof General) {
+            finishGame(!isRedTurn, GameEndReason.CHECKMATE);
+        } else if (!hasAnySafeMove()) {
             boolean inCheck = isInCheck(isRedTurn);
             finishGame(!isRedTurn, inCheck ? GameEndReason.CHECKMATE : GameEndReason.STALEMATE);
         }
