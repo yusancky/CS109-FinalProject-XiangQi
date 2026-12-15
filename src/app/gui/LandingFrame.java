@@ -162,7 +162,7 @@ public final class LandingFrame extends Stage {
     }
 
     /**
-     * 关闭着陆页并开始本地双人对局。
+     * 关闭着陆页并开始双人对弈。
      */
     private void quickStart() {
         close();

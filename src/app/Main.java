@@ -140,7 +140,7 @@ public class Main extends Application {
         fxmlController.setupBoardPanel(panel, chessController, false, List.of());
 
         Stage stage = new Stage();
-        stage.setTitle("中国象棋 - 双人对弈");
+        stage.setTitle("中国象棋 - 人机对弈");
         stage.setScene(new Scene(root, 1200, 800));
         stage.setResizable(false);
         stage.centerOnScreen();
