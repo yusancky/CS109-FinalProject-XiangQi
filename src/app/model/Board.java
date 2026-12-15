@@ -236,6 +236,32 @@ public class Board {
         return pieces[row][col];
     }
 
+    private boolean isInCheck(boolean isRed) {
+        int generalRow = NO_SELECTION;
+        int generalCol = NO_SELECTION;
+        for (int row = 0; row < ROWS; row++) {
+            for (int col = 0; col < COLS; col++) {
+                Piece piece = pieces[row][col];
+                if (piece instanceof General && piece.isRed == isRed) {
+                    generalRow = row;
+                    generalCol = col;
+                }
+            }
+        }
+        if (generalRow == NO_SELECTION) {
+            return false;
+        }
+        for (int row = 0; row < ROWS; row++) {
+            for (int col = 0; col < COLS; col++) {
+                Piece piece = pieces[row][col];
+                if (piece != null && piece.isRed != isRed && piece.canMove(this, row, col, generalRow, generalCol)) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
     /**
      * 判断指定走子后的局面中，movingSide 的将是否能被对方棋子直接吃到。
      * 此方法会临时应用走子并恢复原局面，因此不会改变棋盘状态或走子历史。
@@ -247,29 +273,7 @@ public class Board {
         pieces[fromRow][fromCol] = null;
         pieces[toRow][toCol] = movingPiece;
         try {
-            int generalRow = NO_SELECTION;
-            int generalCol = NO_SELECTION;
-            for (int row = 0; row < ROWS; row++) {
-                for (int col = 0; col < COLS; col++) {
-                    Piece piece = pieces[row][col];
-                    if (piece instanceof General && piece.isRed == movingPiece.isRed) {
-                        generalRow = row;
-                        generalCol = col;
-                    }
-                }
-            }
-            if (generalRow == NO_SELECTION) {
-                return false;
-            }
-            for (int row = 0; row < ROWS; row++) {
-                for (int col = 0; col < COLS; col++) {
-                    Piece piece = pieces[row][col];
-                    if (piece != null && piece.isRed != movingPiece.isRed && piece.canMove(this, row, col, generalRow, generalCol)) {
-                        return true;
-                    }
-                }
-            }
-            return false;
+            return isInCheck(movingPiece.isRed);
         } finally {
             pieces[fromRow][fromCol] = movingPiece;
             pieces[toRow][toCol] = capturedPiece;
@@ -411,7 +415,8 @@ public class Board {
         if (eatenPiece instanceof General) {
             finishGame(!isRedTurn, GameEndReason.CHECKMATE);
         } else if (!hasAnySafeMove()) {
-            finishGame(!isRedTurn, GameEndReason.STALEMATE);
+            boolean inCheck = isInCheck(isRedTurn);
+            finishGame(!isRedTurn, inCheck ? GameEndReason.CHECKMATE : GameEndReason.STALEMATE);
         }
         return true;
     }
